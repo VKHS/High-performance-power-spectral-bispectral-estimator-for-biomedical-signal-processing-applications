@@ -12,7 +12,7 @@ help:
 	@echo "matrix       RTL against the model for 25 word-length, window, rounding and squarer variants (Icarus Verilog)"
 	@echo "vectors      regenerate rtl/cru_rom.v, rtl/btpsd_consts.vh and sim/vectors/*"
 	@echo "experiments  regenerate results/*.csv (about half a minute)"
-	@echo "figures      regenerate docs/figures/* (31 sheets; fig19, fig20, fig23 and fig31 read results/rtl_*.csv)"
+	@echo "figures      regenerate docs/figures/* (31 sheets; fig19, fig20, fig23 and fig31 read results/rtl_*.csv) and the README's large single plots"
 	@echo "check        test + lint"
 
 test:
@@ -49,3 +49,4 @@ figures:
 	$(PY) python/scripts/make_fft_figures.py
 	$(PY) python/scripts/make_spectral_figures.py
 	$(PY) python/scripts/make_mc_figures.py
+	$(PY) python/scripts/make_readme_panels.py

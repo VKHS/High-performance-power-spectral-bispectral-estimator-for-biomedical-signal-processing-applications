@@ -16,6 +16,12 @@ carries an Elsevier B.V. copyright notice (2024) that reserves all rights, inclu
 its figures is governed by the publisher's author-rights terms. Check them before keeping or redistributing the images in a
 public repository.
 
+`panels/` holds Figs. 18-20 and 24-32 cut into their single plots for the README (`paperfigNN_a_signal`, `_b_psd`;
+`_a_cumulant`, `_b_magnitude`, `_c_phase`), made by `python/scripts/make_readme_panels.py`. The bispectra are cut at the white
+gaps between their plots. In Figs. 18-20 the PSD's axis label touches the signal plot, so the cut follows the signal plot's
+frame and the stray piece of the other plot on each side is painted white; nothing else is changed. The rights note above
+applies to them as to the uncut figures.
+
 File names are `paperfigNN_<slug>`, `NN` being the figure number in the article. "Page" is the page of the
 published PDF that carries the caption.
 

@@ -13,7 +13,7 @@ The design computes a 1024-bin power spectrum from overlapping 512-sample chunks
 memory-based radix-8 FFT, a 6-tap fractional-delay merge of the chunk spectra, a frequency-domain window and a
 sum-of-odds squarer, and a direct bispectrum `B(f1, f2) = F(f1) F(f2) F*(f1 + f2)` from the same FFT core.
 
-**Status.** The Python model is tested (380 tests). The RTL is simulated: `make -C sim all` compiles it with Icarus
+**Status.** The Python model is tested (508 tests). The RTL is simulated: `make -C sim all` compiles it with Icarus
 Verilog (`iverilog -g2005 -Wall`) and runs nine self-checking testbenches, which match the golden vectors of the model bit
 for bit: six for the estimator (rotator 9216 vectors, butterfly 2048, squarer 1024, FFT 4 chunks, PSD 1024 bins, bispectrum
 32 x 32 bins) and three for the Model Composer pack (record-and-replay wrapper, test-signal generator, in-fabric self-test).
@@ -53,7 +53,7 @@ make smoke         # whole-repository check in seconds; with Icarus Verilog inst
 make sim           # RTL testbenches (Icarus Verilog); prints TB_RESULT: PASS/FAIL per testbench
 make matrix        # both top levels against the model for 25 configurations (Icarus Verilog; about ten minutes on a CI runner)
 make experiments   # results/*.csv from the models (about half a minute)
-make figures       # docs/figures/* (31 sheets; fig19, fig20, fig23 and fig31 read results/rtl_*.csv)
+make figures       # docs/figures/* (31 sheets; fig19, fig20, fig23 and fig31 read results/rtl_*.csv) and the README's large plots
 ```
 
 ```python
@@ -136,12 +136,23 @@ based on the model, on the Verilog sources or on the simulation traces, never on
 (`docs/figures/README.md` lists script and basis of every sheet). The paper's own figures are in `docs/paper_figures/`
 (manifest and rights note in that folder's `README.md`).
 
-Click a figure to open it at full resolution.
+The plots of signals, spectra and bispectra are shown a second time below their sheets, one plot per row and drawn
+large with readable labels by `python/scripts/make_readme_panels.py` (`docs/figures/panels/`, same data and curves as the
+sheet); the paper's figures of the recorded signals are shown the same way at the end. Click a figure to open it at full
+resolution.
 
 ### Architecture and datapath
 
 ![System overview](docs/figures/fig01_system_overview.png)\
 `fig01` system overview
+
+Plots (b) and (c) of `fig01`, drawn large:
+
+<img src="docs/figures/panels/fig01_b_psd.png" width="772" alt="fig01 (b): PSD of a synthetic record, the floating-point Welch average and the model at WL = 12">\
+`fig01` (b): PSD of a synthetic record, the floating-point Welch average and the model at WL = 12
+
+<img src="docs/figures/panels/fig01_c_bispectrum.png" width="569" alt="fig01 (c): |B(f1, f2)| in dB of the same kind of record, model at WL = 14">\
+`fig01` (c): |B(f1, f2)| in dB of the same kind of record, model at WL = 14
 
 ![Memory FFT architecture](docs/figures/fig02_memory_fft_architecture.png)\
 `fig02` memory-based FFT architecture
@@ -187,11 +198,69 @@ Computed by the Python model on synthetic signals.
 ![Bispectrum atlas](docs/figures/fig13_bispectrum_atlas.png)\
 `fig13` 2-D bispectrum atlas, three windows
 
+The twelve maps of `fig13`, drawn large (colour: |B(f1, f2)| in dB relative to the peak of the floating-point estimator with the same window; rings: the coupled bin pairs of the signal; SQNR: model against the floating-point estimator):
+
+<img src="docs/figures/panels/fig13_eeg_overview.png" width="672" alt="fig13 EEG-like with a phase-locked harmonic: overview, Hann window">\
+`fig13` EEG-like with a phase-locked harmonic: overview, Hann window
+
+<img src="docs/figures/panels/fig13_eeg_rect.png" width="650" alt="fig13 EEG-like with a phase-locked harmonic: zoom, rectangular window">\
+`fig13` EEG-like with a phase-locked harmonic: zoom, rectangular window
+
+<img src="docs/figures/panels/fig13_eeg_hann.png" width="650" alt="fig13 EEG-like with a phase-locked harmonic: zoom, Hann window">\
+`fig13` EEG-like with a phase-locked harmonic: zoom, Hann window
+
+<img src="docs/figures/panels/fig13_eeg_hamming.png" width="650" alt="fig13 EEG-like with a phase-locked harmonic: zoom, Hamming window">\
+`fig13` EEG-like with a phase-locked harmonic: zoom, Hamming window
+
+<img src="docs/figures/panels/fig13_qpc_overview.png" width="672" alt="fig13 quadratic phase coupling: overview, Hann window">\
+`fig13` quadratic phase coupling: overview, Hann window
+
+<img src="docs/figures/panels/fig13_qpc_rect.png" width="656" alt="fig13 quadratic phase coupling: zoom, rectangular window">\
+`fig13` quadratic phase coupling: zoom, rectangular window
+
+<img src="docs/figures/panels/fig13_qpc_hann.png" width="656" alt="fig13 quadratic phase coupling: zoom, Hann window">\
+`fig13` quadratic phase coupling: zoom, Hann window
+
+<img src="docs/figures/panels/fig13_qpc_hamming.png" width="656" alt="fig13 quadratic phase coupling: zoom, Hamming window">\
+`fig13` quadratic phase coupling: zoom, Hamming window
+
+<img src="docs/figures/panels/fig13_pink_overview.png" width="672" alt="fig13 pink noise, no coupling: overview, Hann window">\
+`fig13` pink noise, no coupling: overview, Hann window
+
+<img src="docs/figures/panels/fig13_pink_rect.png" width="646" alt="fig13 pink noise, no coupling: zoom, rectangular window">\
+`fig13` pink noise, no coupling: zoom, rectangular window
+
+<img src="docs/figures/panels/fig13_pink_hann.png" width="646" alt="fig13 pink noise, no coupling: zoom, Hann window">\
+`fig13` pink noise, no coupling: zoom, Hann window
+
+<img src="docs/figures/panels/fig13_pink_hamming.png" width="646" alt="fig13 pink noise, no coupling: zoom, Hamming window">\
+`fig13` pink noise, no coupling: zoom, Hamming window
+
 ![Window responses](docs/figures/fig21_window_responses.png)\
 `fig21` the four windows: kernels, responses, figures of merit
 
 ![PSD examples](docs/figures/fig22_psd_examples.png)\
 `fig22` records and WL = 10 PSD against the float Welch average
+
+The records and PSDs of `fig22`, drawn large:
+
+<img src="docs/figures/panels/fig22_a_record.png" width="803" alt="fig22 (a) EEG-like: the record">\
+`fig22` (a) EEG-like: the record
+
+<img src="docs/figures/panels/fig22_a_psd.png" width="815" alt="fig22 (a) EEG-like: PSD of the model at WL = 10 against the floating-point Welch average">\
+`fig22` (a) EEG-like: PSD of the model at WL = 10 against the floating-point Welch average
+
+<img src="docs/figures/panels/fig22_b_record.png" width="803" alt="fig22 (b) AR(2) narrow-band: the record">\
+`fig22` (b) AR(2) narrow-band: the record
+
+<img src="docs/figures/panels/fig22_b_psd.png" width="816" alt="fig22 (b) AR(2) narrow-band: PSD">\
+`fig22` (b) AR(2) narrow-band: PSD
+
+<img src="docs/figures/panels/fig22_c_record.png" width="803" alt="fig22 (c) white noise: the record">\
+`fig22` (c) white noise: the record
+
+<img src="docs/figures/panels/fig22_c_psd.png" width="815" alt="fig22 (c) white noise: PSD">\
+`fig22` (c) white noise: PSD
 
 ### The FFT
 
@@ -215,6 +284,26 @@ Explained step by step in [`docs/FFT.md`](docs/FFT.md).
 ![Spectral study](docs/figures/fig29_spectral_study.png)\
 `fig29` tone between bins, leakage, two-tone resolution, the hardware model against the exact Welch average
 
+The plots of `fig29`, drawn large (the numbers in the cards of the sheet are not repeated here):
+
+<img src="docs/figures/panels/fig29_a_tone_zoom.png" width="841" alt="fig29 (a) a tone between two bins: bins 276 to 326">\
+`fig29` (a) a tone between two bins: bins 276 to 326
+
+<img src="docs/figures/panels/fig29_a_tone_band.png" width="860" alt="fig29 (a) a tone between two bins: the whole one-sided band">\
+`fig29` (a) a tone between two bins: the whole one-sided band
+
+<img src="docs/figures/panels/fig29_b_leakage.png" width="792" alt="fig29 (b) leakage floor against tone position (solid: hardware, dashed: exact)">\
+`fig29` (b) leakage floor against tone position (solid: hardware, dashed: exact)
+
+<img src="docs/figures/panels/fig29_c_equal.png" width="714" alt="fig29 (c) resolving two tones of equal amplitude: valley depth between the peaks">\
+`fig29` (c) resolving two tones of equal amplitude: valley depth between the peaks
+
+<img src="docs/figures/panels/fig29_c_20db.png" width="718" alt="fig29 (c) resolving two tones, the second 20 dB lower: valley depth between the peaks">\
+`fig29` (c) resolving two tones, the second 20 dB lower: valley depth between the peaks
+
+<img src="docs/figures/panels/fig29_d_averaging.png" width="770" alt="fig29 (d) averaging: spread of the PSD estimate of white noise, Hann window">\
+`fig29` (d) averaging: spread of the PSD estimate of white noise, Hann window
+
 ### Model Composer
 
 Explained in [`docs/MODEL_COMPOSER.md`](docs/MODEL_COMPOSER.md).
@@ -225,41 +314,129 @@ Explained in [`docs/MODEL_COMPOSER.md`](docs/MODEL_COMPOSER.md).
 ![Wrapper and generator](docs/figures/fig31_mc_wrapper_generator.png)\
 `fig31` record-and-replay wrapper, predicted cycle timeline, in-fabric generator and its spectrum
 
+Plots (d) and (e) of `fig31`, drawn large:
+
+<img src="docs/figures/panels/fig31_d_record.png" width="850" alt="fig31 (d) the self-test record of the in-fabric generator (first 160 samples)">\
+`fig31` (d) the self-test record of the in-fabric generator (first 160 samples)
+
+<img src="docs/figures/panels/fig31_e_spectrum.png" width="836" alt="fig31 (e) its spectrum: exact Welch average, floating-point six-tap merge and the model&#x27;s words">\
+`fig31` (e) its spectrum: exact Welch average, floating-point six-tap merge and the model's words
+
 Also in `docs/figures/`: `fig03` radix-8 butterfly network, `fig04` segment merge, `fig05` six-tap filter, `fig06`
 rotator, `fig07` window, squarer and accumulator, `fig08` bispectrum datapath, `fig11` fractional-delay kernels,
 `fig14` bispectrum views.
 
-### Bispectra from the paper
+### Recorded signals from the paper
 
-Figs. 24 to 32 of the paper: bispectra of the recorded EEG-1, EOG-1 and EMG-1 signals with the rectangular, Hann
-and Hamming windows.
+Figs. 18 to 20 and 24 to 32 of the paper: the recorded EEG-1, EOG-1 and EMG-1 signals, their PSDs and their bispectra
+with the rectangular, Hann and Hamming windows, cut into their single plots (`docs/paper_figures/panels/`). They are the
+paper's figures (paper-reported, not produced by this repository); the uncut figures and their rights note are in
+`docs/paper_figures/`.
 
-![Bispectrum of EEG-1, rectangular window](docs/paper_figures/paperfig24_bispectrum_eeg1_rectangular.jpg)\
-Paper Fig. 24: EEG-1, rectangular window
+#### EEG-1
 
-![Bispectrum of EEG-1, Hann window](docs/paper_figures/paperfig25_bispectrum_eeg1_hann.jpg)\
-Paper Fig. 25: EEG-1, Hann window
+<img src="docs/paper_figures/panels/paperfig18_a_signal.jpg" width="880" alt="Paper Fig. 18: the recorded EEG-1 signal">\
+Paper Fig. 18: the recorded EEG-1 signal
 
-![Bispectrum of EEG-1, Hamming window](docs/paper_figures/paperfig26_bispectrum_eeg1_hamming.jpg)\
-Paper Fig. 26: EEG-1, Hamming window
+<img src="docs/paper_figures/panels/paperfig18_b_psd.jpg" width="880" alt="Paper Fig. 18: PSD of EEG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator">\
+Paper Fig. 18: PSD of EEG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator
 
-![Bispectrum of EOG-1, rectangular window](docs/paper_figures/paperfig27_bispectrum_eog1_rectangular.jpg)\
-Paper Fig. 27: EOG-1, rectangular window
+<img src="docs/paper_figures/panels/paperfig24_a_cumulant.jpg" width="640" alt="Paper Fig. 24: EEG-1, rectangular window: third-order cumulant">\
+Paper Fig. 24: EEG-1, rectangular window: third-order cumulant
 
-![Bispectrum of EOG-1, Hann window](docs/paper_figures/paperfig28_bispectrum_eog1_hann.jpg)\
-Paper Fig. 28: EOG-1, Hann window
+<img src="docs/paper_figures/panels/paperfig24_b_magnitude.jpg" width="640" alt="Paper Fig. 24: EEG-1, rectangular window: bispectrum magnitude">\
+Paper Fig. 24: EEG-1, rectangular window: bispectrum magnitude
 
-![Bispectrum of EOG-1, Hamming window](docs/paper_figures/paperfig29_bispectrum_eog1_hamming.jpg)\
-Paper Fig. 29: EOG-1, Hamming window
+<img src="docs/paper_figures/panels/paperfig24_c_phase.jpg" width="640" alt="Paper Fig. 24: EEG-1, rectangular window: bispectrum phase">\
+Paper Fig. 24: EEG-1, rectangular window: bispectrum phase
 
-![Bispectrum of EMG-1, rectangular window](docs/paper_figures/paperfig30_bispectrum_emg1_rectangular.jpg)\
-Paper Fig. 30: EMG-1, rectangular window
+<img src="docs/paper_figures/panels/paperfig25_a_cumulant.jpg" width="640" alt="Paper Fig. 25: EEG-1, Hann window: third-order cumulant">\
+Paper Fig. 25: EEG-1, Hann window: third-order cumulant
 
-![Bispectrum of EMG-1, Hann window](docs/paper_figures/paperfig31_bispectrum_emg1_hann.jpg)\
-Paper Fig. 31: EMG-1, Hann window
+<img src="docs/paper_figures/panels/paperfig25_b_magnitude.jpg" width="640" alt="Paper Fig. 25: EEG-1, Hann window: bispectrum magnitude">\
+Paper Fig. 25: EEG-1, Hann window: bispectrum magnitude
 
-![Bispectrum of EMG-1, Hamming window](docs/paper_figures/paperfig32_bispectrum_emg1_hamming.jpg)\
-Paper Fig. 32: EMG-1, Hamming window
+<img src="docs/paper_figures/panels/paperfig25_c_phase.jpg" width="640" alt="Paper Fig. 25: EEG-1, Hann window: bispectrum phase">\
+Paper Fig. 25: EEG-1, Hann window: bispectrum phase
+
+<img src="docs/paper_figures/panels/paperfig26_a_cumulant.jpg" width="640" alt="Paper Fig. 26: EEG-1, Hamming window: third-order cumulant">\
+Paper Fig. 26: EEG-1, Hamming window: third-order cumulant
+
+<img src="docs/paper_figures/panels/paperfig26_b_magnitude.jpg" width="640" alt="Paper Fig. 26: EEG-1, Hamming window: bispectrum magnitude">\
+Paper Fig. 26: EEG-1, Hamming window: bispectrum magnitude
+
+<img src="docs/paper_figures/panels/paperfig26_c_phase.jpg" width="640" alt="Paper Fig. 26: EEG-1, Hamming window: bispectrum phase">\
+Paper Fig. 26: EEG-1, Hamming window: bispectrum phase
+
+#### EOG-1
+
+<img src="docs/paper_figures/panels/paperfig19_a_signal.jpg" width="880" alt="Paper Fig. 19: the recorded EOG-1 signal">\
+Paper Fig. 19: the recorded EOG-1 signal
+
+<img src="docs/paper_figures/panels/paperfig19_b_psd.jpg" width="880" alt="Paper Fig. 19: PSD of EOG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator">\
+Paper Fig. 19: PSD of EOG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator
+
+<img src="docs/paper_figures/panels/paperfig27_a_cumulant.jpg" width="640" alt="Paper Fig. 27: EOG-1, rectangular window: third-order cumulant">\
+Paper Fig. 27: EOG-1, rectangular window: third-order cumulant
+
+<img src="docs/paper_figures/panels/paperfig27_b_magnitude.jpg" width="640" alt="Paper Fig. 27: EOG-1, rectangular window: bispectrum magnitude">\
+Paper Fig. 27: EOG-1, rectangular window: bispectrum magnitude
+
+<img src="docs/paper_figures/panels/paperfig27_c_phase.jpg" width="640" alt="Paper Fig. 27: EOG-1, rectangular window: bispectrum phase">\
+Paper Fig. 27: EOG-1, rectangular window: bispectrum phase
+
+<img src="docs/paper_figures/panels/paperfig28_a_cumulant.jpg" width="640" alt="Paper Fig. 28: EOG-1, Hann window: third-order cumulant">\
+Paper Fig. 28: EOG-1, Hann window: third-order cumulant
+
+<img src="docs/paper_figures/panels/paperfig28_b_magnitude.jpg" width="640" alt="Paper Fig. 28: EOG-1, Hann window: bispectrum magnitude">\
+Paper Fig. 28: EOG-1, Hann window: bispectrum magnitude
+
+<img src="docs/paper_figures/panels/paperfig28_c_phase.jpg" width="640" alt="Paper Fig. 28: EOG-1, Hann window: bispectrum phase">\
+Paper Fig. 28: EOG-1, Hann window: bispectrum phase
+
+<img src="docs/paper_figures/panels/paperfig29_a_cumulant.jpg" width="640" alt="Paper Fig. 29: EOG-1, Hamming window: third-order cumulant">\
+Paper Fig. 29: EOG-1, Hamming window: third-order cumulant
+
+<img src="docs/paper_figures/panels/paperfig29_b_magnitude.jpg" width="640" alt="Paper Fig. 29: EOG-1, Hamming window: bispectrum magnitude">\
+Paper Fig. 29: EOG-1, Hamming window: bispectrum magnitude
+
+<img src="docs/paper_figures/panels/paperfig29_c_phase.jpg" width="640" alt="Paper Fig. 29: EOG-1, Hamming window: bispectrum phase">\
+Paper Fig. 29: EOG-1, Hamming window: bispectrum phase
+
+#### EMG-1
+
+<img src="docs/paper_figures/panels/paperfig20_a_signal.jpg" width="880" alt="Paper Fig. 20: the recorded EMG-1 signal">\
+Paper Fig. 20: the recorded EMG-1 signal
+
+<img src="docs/paper_figures/panels/paperfig20_b_psd.jpg" width="880" alt="Paper Fig. 20: PSD of EMG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator">\
+Paper Fig. 20: PSD of EMG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator
+
+<img src="docs/paper_figures/panels/paperfig30_a_cumulant.jpg" width="640" alt="Paper Fig. 30: EMG-1, rectangular window: third-order cumulant">\
+Paper Fig. 30: EMG-1, rectangular window: third-order cumulant
+
+<img src="docs/paper_figures/panels/paperfig30_b_magnitude.jpg" width="640" alt="Paper Fig. 30: EMG-1, rectangular window: bispectrum magnitude">\
+Paper Fig. 30: EMG-1, rectangular window: bispectrum magnitude
+
+<img src="docs/paper_figures/panels/paperfig30_c_phase.jpg" width="640" alt="Paper Fig. 30: EMG-1, rectangular window: bispectrum phase">\
+Paper Fig. 30: EMG-1, rectangular window: bispectrum phase
+
+<img src="docs/paper_figures/panels/paperfig31_a_cumulant.jpg" width="640" alt="Paper Fig. 31: EMG-1, Hann window: third-order cumulant">\
+Paper Fig. 31: EMG-1, Hann window: third-order cumulant
+
+<img src="docs/paper_figures/panels/paperfig31_b_magnitude.jpg" width="640" alt="Paper Fig. 31: EMG-1, Hann window: bispectrum magnitude">\
+Paper Fig. 31: EMG-1, Hann window: bispectrum magnitude
+
+<img src="docs/paper_figures/panels/paperfig31_c_phase.jpg" width="640" alt="Paper Fig. 31: EMG-1, Hann window: bispectrum phase">\
+Paper Fig. 31: EMG-1, Hann window: bispectrum phase
+
+<img src="docs/paper_figures/panels/paperfig32_a_cumulant.jpg" width="640" alt="Paper Fig. 32: EMG-1, Hamming window: third-order cumulant">\
+Paper Fig. 32: EMG-1, Hamming window: third-order cumulant
+
+<img src="docs/paper_figures/panels/paperfig32_b_magnitude.jpg" width="640" alt="Paper Fig. 32: EMG-1, Hamming window: bispectrum magnitude">\
+Paper Fig. 32: EMG-1, Hamming window: bispectrum magnitude
+
+<img src="docs/paper_figures/panels/paperfig32_c_phase.jpg" width="640" alt="Paper Fig. 32: EMG-1, Hamming window: bispectrum phase">\
+Paper Fig. 32: EMG-1, Hamming window: bispectrum phase
 
 ## Repository layout
 
@@ -268,10 +445,11 @@ python/btpsd/        models: fixedpoint, windows, fdfilter, reference (Welch), c
                      squarer, estimator (PSD), bispectrum, rtlmodel (transliteration of the RTL), vectors, signals,
                      metrics, paperdata, rtlparse (reads the Verilog), viz; fftstudy, spectralstudy (the studies behind
                      fig24 to fig29); mcmodel, siggen (Model Composer wrapper and test-signal generator); smoke
-python/tests/        380 tests: model, RTL transliteration, structure of the Verilog, simulation results, figure data,
-                     configuration matrix, Model Composer pack and its guide, smoke test
+python/tests/        508 tests: model, RTL transliteration, structure of the Verilog, simulation results, figure data,
+                     configuration matrix, Model Composer pack and its guide, smoke test, the README's large plots
 python/scripts/      run_experiments; make_diagrams_a/b/c, make_plots, make_rtl_figures, make_sim_figures,
                      make_signal_figures, make_fft_figures, make_spectral_figures, make_mc_figures (the figure sheets);
+                     make_readme_panels (the large single plots of this README);
                      run_rtl_matrix (25 configurations against the model); smoke_test;
                      ingest_ci_traces, ingest_ci_matrix (simulation output -> results/);
                      gen_mc, export_mc_stimulus, compare_mc_result (Model Composer pack);
@@ -286,8 +464,8 @@ scripts/lint_rtl.py  structural check of the Verilog sources
 fpga/                out-of-context Vivado synthesis script (untested)
 data/                the ten tables of the paper as printed, values read from its figures, generated ROM tables
 results/             model experiments (provenance.json) and RTL simulation data (rtl_*.csv, rtl_sim_provenance.json)
-docs/                ARCHITECTURE.md, FFT.md, MODEL_COMPOSER.md, PAPER_NOTES.md, PAPER_TO_CODE.md, figures/ (31 sheets),
-                     paper_figures/ (32)
+docs/                ARCHITECTURE.md, FFT.md, MODEL_COMPOSER.md, PAPER_NOTES.md, PAPER_TO_CODE.md, figures/ (31 sheets;
+                     panels/: their signal plots drawn large), paper_figures/ (32; panels/: Figs. 18-20 and 24-32 cut into plots)
 CITATION.cff         how to cite this repository (author: Abdolvahab Khalili Sadaghiani) and the article it implements
 legacy/              the original files of the repository, unchanged (legacy/README.md)
 ```

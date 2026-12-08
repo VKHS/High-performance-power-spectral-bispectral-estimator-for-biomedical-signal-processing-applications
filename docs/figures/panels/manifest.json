@@ -1,0 +1,429 @@
+[
+ {
+  "file": "docs/figures/panels/fig01_b_psd.png",
+  "source": "docs/figures/fig01_system_overview.png",
+  "caption": "`fig01` (b): PSD of a synthetic record, the floating-point Welch average and the model at WL = 12",
+  "width": 772,
+  "height": 468
+ },
+ {
+  "file": "docs/figures/panels/fig01_c_bispectrum.png",
+  "source": "docs/figures/fig01_system_overview.png",
+  "caption": "`fig01` (c): |B(f1, f2)| in dB of the same kind of record, model at WL = 14",
+  "width": 569,
+  "height": 562
+ },
+ {
+  "file": "docs/figures/panels/fig22_a_record.png",
+  "source": "docs/figures/fig22_psd_examples.png",
+  "caption": "`fig22` (a) EEG-like: the record",
+  "width": 803,
+  "height": 424
+ },
+ {
+  "file": "docs/figures/panels/fig22_a_psd.png",
+  "source": "docs/figures/fig22_psd_examples.png",
+  "caption": "`fig22` (a) EEG-like: PSD of the model at WL = 10 against the floating-point Welch average",
+  "width": 815,
+  "height": 424
+ },
+ {
+  "file": "docs/figures/panels/fig22_b_record.png",
+  "source": "docs/figures/fig22_psd_examples.png",
+  "caption": "`fig22` (b) AR(2) narrow-band: the record",
+  "width": 803,
+  "height": 424
+ },
+ {
+  "file": "docs/figures/panels/fig22_b_psd.png",
+  "source": "docs/figures/fig22_psd_examples.png",
+  "caption": "`fig22` (b) AR(2) narrow-band: PSD",
+  "width": 816,
+  "height": 424
+ },
+ {
+  "file": "docs/figures/panels/fig22_c_record.png",
+  "source": "docs/figures/fig22_psd_examples.png",
+  "caption": "`fig22` (c) white noise: the record",
+  "width": 803,
+  "height": 424
+ },
+ {
+  "file": "docs/figures/panels/fig22_c_psd.png",
+  "source": "docs/figures/fig22_psd_examples.png",
+  "caption": "`fig22` (c) white noise: PSD",
+  "width": 815,
+  "height": 424
+ },
+ {
+  "file": "docs/figures/panels/fig13_eeg_overview.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` EEG-like with a phase-locked harmonic: overview, Hann window",
+  "width": 672,
+  "height": 551
+ },
+ {
+  "file": "docs/figures/panels/fig13_eeg_rect.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` EEG-like with a phase-locked harmonic: zoom, rectangular window",
+  "width": 650,
+  "height": 551
+ },
+ {
+  "file": "docs/figures/panels/fig13_eeg_hann.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` EEG-like with a phase-locked harmonic: zoom, Hann window",
+  "width": 650,
+  "height": 551
+ },
+ {
+  "file": "docs/figures/panels/fig13_eeg_hamming.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` EEG-like with a phase-locked harmonic: zoom, Hamming window",
+  "width": 650,
+  "height": 551
+ },
+ {
+  "file": "docs/figures/panels/fig13_qpc_overview.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` quadratic phase coupling: overview, Hann window",
+  "width": 672,
+  "height": 551
+ },
+ {
+  "file": "docs/figures/panels/fig13_qpc_rect.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` quadratic phase coupling: zoom, rectangular window",
+  "width": 656,
+  "height": 551
+ },
+ {
+  "file": "docs/figures/panels/fig13_qpc_hann.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` quadratic phase coupling: zoom, Hann window",
+  "width": 656,
+  "height": 551
+ },
+ {
+  "file": "docs/figures/panels/fig13_qpc_hamming.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` quadratic phase coupling: zoom, Hamming window",
+  "width": 656,
+  "height": 551
+ },
+ {
+  "file": "docs/figures/panels/fig13_pink_overview.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` pink noise, no coupling: overview, Hann window",
+  "width": 672,
+  "height": 568
+ },
+ {
+  "file": "docs/figures/panels/fig13_pink_rect.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` pink noise, no coupling: zoom, rectangular window",
+  "width": 646,
+  "height": 568
+ },
+ {
+  "file": "docs/figures/panels/fig13_pink_hann.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` pink noise, no coupling: zoom, Hann window",
+  "width": 646,
+  "height": 568
+ },
+ {
+  "file": "docs/figures/panels/fig13_pink_hamming.png",
+  "source": "docs/figures/fig13_bispectrum_atlas.png",
+  "caption": "`fig13` pink noise, no coupling: zoom, Hamming window",
+  "width": 646,
+  "height": 568
+ },
+ {
+  "file": "docs/figures/panels/fig29_a_tone_zoom.png",
+  "source": "docs/figures/fig29_spectral_study.png",
+  "caption": "`fig29` (a) a tone between two bins: bins 276 to 326",
+  "width": 841,
+  "height": 424
+ },
+ {
+  "file": "docs/figures/panels/fig29_a_tone_band.png",
+  "source": "docs/figures/fig29_spectral_study.png",
+  "caption": "`fig29` (a) a tone between two bins: the whole one-sided band",
+  "width": 860,
+  "height": 424
+ },
+ {
+  "file": "docs/figures/panels/fig29_b_leakage.png",
+  "source": "docs/figures/fig29_spectral_study.png",
+  "caption": "`fig29` (b) leakage floor against tone position (solid: hardware, dashed: exact)",
+  "width": 792,
+  "height": 512
+ },
+ {
+  "file": "docs/figures/panels/fig29_c_equal.png",
+  "source": "docs/figures/fig29_spectral_study.png",
+  "caption": "`fig29` (c) resolving two tones of equal amplitude: valley depth between the peaks",
+  "width": 714,
+  "height": 505
+ },
+ {
+  "file": "docs/figures/panels/fig29_c_20db.png",
+  "source": "docs/figures/fig29_spectral_study.png",
+  "caption": "`fig29` (c) resolving two tones, the second 20 dB lower: valley depth between the peaks",
+  "width": 718,
+  "height": 505
+ },
+ {
+  "file": "docs/figures/panels/fig29_d_averaging.png",
+  "source": "docs/figures/fig29_spectral_study.png",
+  "caption": "`fig29` (d) averaging: spread of the PSD estimate of white noise, Hann window",
+  "width": 770,
+  "height": 505
+ },
+ {
+  "file": "docs/figures/panels/fig31_d_record.png",
+  "source": "docs/figures/fig31_mc_wrapper_generator.png",
+  "caption": "`fig31` (d) the self-test record of the in-fabric generator (first 160 samples)",
+  "width": 850,
+  "height": 405
+ },
+ {
+  "file": "docs/figures/panels/fig31_e_spectrum.png",
+  "source": "docs/figures/fig31_mc_wrapper_generator.png",
+  "caption": "`fig31` (e) its spectrum: exact Welch average, floating-point six-tap merge and the model's words",
+  "width": 836,
+  "height": 405
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig18_a_signal.jpg",
+  "source": "docs/paper_figures/paperfig18_psd_eeg1.jpg",
+  "caption": "Paper Fig. 18: the recorded EEG-1 signal",
+  "width": 880,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig18_b_psd.jpg",
+  "source": "docs/paper_figures/paperfig18_psd_eeg1.jpg",
+  "caption": "Paper Fig. 18: PSD of EEG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator",
+  "width": 880,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig19_a_signal.jpg",
+  "source": "docs/paper_figures/paperfig19_psd_eog1.jpg",
+  "caption": "Paper Fig. 19: the recorded EOG-1 signal",
+  "width": 880,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig19_b_psd.jpg",
+  "source": "docs/paper_figures/paperfig19_psd_eog1.jpg",
+  "caption": "Paper Fig. 19: PSD of EOG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator",
+  "width": 880,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig20_a_signal.jpg",
+  "source": "docs/paper_figures/paperfig20_psd_emg1.jpg",
+  "caption": "Paper Fig. 20: the recorded EMG-1 signal",
+  "width": 880,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig20_b_psd.jpg",
+  "source": "docs/paper_figures/paperfig20_psd_emg1.jpg",
+  "caption": "Paper Fig. 20: PSD of EMG-1: 64-bit floating-point periodogram, the proposed Blackman-Tukey estimator at WL = 10 and a floating-point ARMA(18,20) estimator",
+  "width": 880,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig24_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig24_bispectrum_eeg1_rectangular.jpg",
+  "caption": "Paper Fig. 24: EEG-1, rectangular window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig24_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig24_bispectrum_eeg1_rectangular.jpg",
+  "caption": "Paper Fig. 24: EEG-1, rectangular window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig24_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig24_bispectrum_eeg1_rectangular.jpg",
+  "caption": "Paper Fig. 24: EEG-1, rectangular window: bispectrum phase",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig25_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig25_bispectrum_eeg1_hann.jpg",
+  "caption": "Paper Fig. 25: EEG-1, Hann window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig25_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig25_bispectrum_eeg1_hann.jpg",
+  "caption": "Paper Fig. 25: EEG-1, Hann window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig25_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig25_bispectrum_eeg1_hann.jpg",
+  "caption": "Paper Fig. 25: EEG-1, Hann window: bispectrum phase",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig26_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig26_bispectrum_eeg1_hamming.jpg",
+  "caption": "Paper Fig. 26: EEG-1, Hamming window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig26_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig26_bispectrum_eeg1_hamming.jpg",
+  "caption": "Paper Fig. 26: EEG-1, Hamming window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig26_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig26_bispectrum_eeg1_hamming.jpg",
+  "caption": "Paper Fig. 26: EEG-1, Hamming window: bispectrum phase",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig27_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig27_bispectrum_eog1_rectangular.jpg",
+  "caption": "Paper Fig. 27: EOG-1, rectangular window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig27_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig27_bispectrum_eog1_rectangular.jpg",
+  "caption": "Paper Fig. 27: EOG-1, rectangular window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig27_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig27_bispectrum_eog1_rectangular.jpg",
+  "caption": "Paper Fig. 27: EOG-1, rectangular window: bispectrum phase",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig28_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig28_bispectrum_eog1_hann.jpg",
+  "caption": "Paper Fig. 28: EOG-1, Hann window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig28_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig28_bispectrum_eog1_hann.jpg",
+  "caption": "Paper Fig. 28: EOG-1, Hann window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig28_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig28_bispectrum_eog1_hann.jpg",
+  "caption": "Paper Fig. 28: EOG-1, Hann window: bispectrum phase",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig29_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig29_bispectrum_eog1_hamming.jpg",
+  "caption": "Paper Fig. 29: EOG-1, Hamming window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig29_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig29_bispectrum_eog1_hamming.jpg",
+  "caption": "Paper Fig. 29: EOG-1, Hamming window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig29_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig29_bispectrum_eog1_hamming.jpg",
+  "caption": "Paper Fig. 29: EOG-1, Hamming window: bispectrum phase",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig30_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig30_bispectrum_emg1_rectangular.jpg",
+  "caption": "Paper Fig. 30: EMG-1, rectangular window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig30_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig30_bispectrum_emg1_rectangular.jpg",
+  "caption": "Paper Fig. 30: EMG-1, rectangular window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig30_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig30_bispectrum_emg1_rectangular.jpg",
+  "caption": "Paper Fig. 30: EMG-1, rectangular window: bispectrum phase",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig31_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig31_bispectrum_emg1_hann.jpg",
+  "caption": "Paper Fig. 31: EMG-1, Hann window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig31_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig31_bispectrum_emg1_hann.jpg",
+  "caption": "Paper Fig. 31: EMG-1, Hann window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig31_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig31_bispectrum_emg1_hann.jpg",
+  "caption": "Paper Fig. 31: EMG-1, Hann window: bispectrum phase",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig32_a_cumulant.jpg",
+  "source": "docs/paper_figures/paperfig32_bispectrum_emg1_hamming.jpg",
+  "caption": "Paper Fig. 32: EMG-1, Hamming window: third-order cumulant",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig32_b_magnitude.jpg",
+  "source": "docs/paper_figures/paperfig32_bispectrum_emg1_hamming.jpg",
+  "caption": "Paper Fig. 32: EMG-1, Hamming window: bispectrum magnitude",
+  "width": 640,
+  "height": null
+ },
+ {
+  "file": "docs/paper_figures/panels/paperfig32_c_phase.jpg",
+  "source": "docs/paper_figures/paperfig32_bispectrum_emg1_hamming.jpg",
+  "caption": "Paper Fig. 32: EMG-1, Hamming window: bispectrum phase",
+  "width": 640,
+  "height": null
+ }
+]
