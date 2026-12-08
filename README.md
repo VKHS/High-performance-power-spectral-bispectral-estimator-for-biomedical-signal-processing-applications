@@ -2,7 +2,9 @@
 
 [![ci](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications-u/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications-u/actions/workflows/ci.yml)
 
-Bit-accurate Python models, a reference RTL implementation, golden test vectors and figures for the estimator of
+Author of this repository: Abdolvahab Khalili Sadaghiani ([ORCID 0000-0003-4870-2768](https://orcid.org/0000-0003-4870-2768)).
+
+Bit-accurate Python models, a reference RTL implementation, golden test vectors and figures for the estimator published in
 
 > A. Khalili Sadaghiani, B. Forouzandeh, *High-performance power spectral/bispectral estimator for biomedical signal
 > processing applications using novel memory-based FFT processor*, Integration, the VLSI Journal 99 (2024) 102241.
@@ -286,7 +288,7 @@ data/                the ten tables of the paper as printed, values read from it
 results/             model experiments (provenance.json) and RTL simulation data (rtl_*.csv, rtl_sim_provenance.json)
 docs/                ARCHITECTURE.md, FFT.md, MODEL_COMPOSER.md, PAPER_NOTES.md, PAPER_TO_CODE.md, figures/ (31 sheets),
                      paper_figures/ (32)
-CITATION.cff         how to cite the article
+CITATION.cff         how to cite this repository (author: Abdolvahab Khalili Sadaghiani) and the article it implements
 legacy/              the original files of the repository, unchanged (legacy/README.md)
 ```
 
@@ -308,4 +310,5 @@ The original files of the repository are kept unchanged in `legacy/`; the mainta
 
 ## Citing
 
-Please cite the article above; `CITATION.cff` holds the reference (GitHub shows it under "Cite this repository").
+This repository is the work of Abdolvahab Khalili Sadaghiani. `CITATION.cff` holds its citation (GitHub shows it under
+"Cite this repository") and, under `references`, the article above that it implements; please cite both.

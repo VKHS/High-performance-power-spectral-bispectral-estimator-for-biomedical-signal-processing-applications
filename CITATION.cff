@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this repository, please cite the article below."
+message: "If you use this repository, please cite it as below, together with the article it implements (listed under references)."
 title: "Memory-based radix-8 FFT power spectral and bispectral estimator: models, reference RTL and figures"
 type: software
 authors:
@@ -14,15 +14,15 @@ keywords:
   - CORDIC
   - fixed-point
   - Verilog
-preferred-citation:
-  type: article
-  authors:
-    - family-names: "Khalili Sadaghiani"
-      given-names: "AbdolVahab"
-    - family-names: "Forouzandeh"
-      given-names: "Behjat"
-  title: "High-performance power spectral/bispectral estimator for biomedical signal processing applications using novel memory-based FFT processor"
-  journal: "Integration, the VLSI Journal"
-  volume: "99"
-  year: 2024
-  doi: "10.1016/j.vlsi.2024.102241"
+references:
+  - type: article
+    authors:
+      - family-names: "Khalili Sadaghiani"
+        given-names: "AbdolVahab"
+      - family-names: "Forouzandeh"
+        given-names: "Behjat"
+    title: "High-performance power spectral/bispectral estimator for biomedical signal processing applications using novel memory-based FFT processor"
+    journal: "Integration, the VLSI Journal"
+    volume: "99"
+    year: 2024
+    doi: "10.1016/j.vlsi.2024.102241"
