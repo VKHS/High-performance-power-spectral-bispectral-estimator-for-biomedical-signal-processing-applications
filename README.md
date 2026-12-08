@@ -134,66 +134,130 @@ based on the model, on the Verilog sources or on the simulation traces, never on
 (`docs/figures/README.md` lists script and basis of every sheet). The paper's own figures are in `docs/paper_figures/`
 (manifest and rights note in that folder's `README.md`).
 
-**Architecture and datapath**
+Click a figure to open it at full resolution.
 
-| | |
-|---|---|
-| ![System overview](docs/figures/fig01_system_overview.png) | ![Memory FFT architecture](docs/figures/fig02_memory_fft_architecture.png) |
-| `fig01` system overview | `fig02` memory-based FFT architecture |
-| ![Bank address map](docs/figures/fig09_bank_address_map.png) | ![FFT schedule](docs/figures/fig10_fft_schedule.png) |
-| `fig09` conflict-free bank and row map | `fig10` schedule, latency and the pass 0 to 1 stall |
+### Architecture and datapath
 
-**Reference RTL** (structure read from the Verilog; timing and cycle counts from the Icarus Verilog simulation)
+![System overview](docs/figures/fig01_system_overview.png)\
+`fig01` system overview
 
-| | |
-|---|---|
-| ![RTL hierarchy](docs/figures/fig15_rtl_hierarchy.png) | ![Top-level state machines](docs/figures/fig16_fsm_top_levels.png) |
-| `fig15` module hierarchy and interfaces | `fig16` state machines of the top levels and the FFT core |
-| ![Engine state machines](docs/figures/fig17_fsm_engines.png) | ![Pipeline timing](docs/figures/fig18_pipeline_timing.png) |
-| `fig17` state machines of the PSD and bispectrum engines | `fig18` rotator and butterfly pipelines, write-back hazard and slack |
-| ![Interface timing](docs/figures/fig19_interface_timing.png) | ![Cycle budget](docs/figures/fig20_cycle_budget.png) |
-| `fig19` simulated waveforms of the FFT core and the squarer | `fig20` simulated cycles per state and per phase |
-| ![RTL configuration matrix](docs/figures/fig23_rtl_config_matrix.png) | |
-| `fig23` the 25 simulated configurations of the two top levels, each bit-exact to the model | |
+![Memory FFT architecture](docs/figures/fig02_memory_fft_architecture.png)\
+`fig02` memory-based FFT architecture
 
-**Model results** (synthetic signals)
+![Bank address map](docs/figures/fig09_bank_address_map.png)\
+`fig09` conflict-free bank and row map
 
-| | |
-|---|---|
-| ![Word-length study](docs/figures/fig12_wordlength_study.png) | ![Bispectrum atlas](docs/figures/fig13_bispectrum_atlas.png) |
-| `fig12` word-length and error budget | `fig13` 2-D bispectrum atlas, three windows |
-| ![Window responses](docs/figures/fig21_window_responses.png) | ![PSD examples](docs/figures/fig22_psd_examples.png) |
-| `fig21` the four windows: kernels, responses, figures of merit | `fig22` records and WL = 10 PSD against the float Welch average |
+![FFT schedule](docs/figures/fig10_fft_schedule.png)\
+`fig10` schedule, latency and the pass 0 to 1 stall
 
-**The FFT** (`docs/FFT.md`)
+### Reference RTL
 
-| | |
-|---|---|
-| ![FFT index space](docs/figures/fig24_fft_index_space.png) | ![FFT pass snapshots](docs/figures/fig25_fft_pass_snapshots.png) |
-| `fig24` index cubes, address digits, bank map, factorisation | `fig25` memory contents after the load and after each pass |
-| ![FFT core block diagram](docs/figures/fig26_fft_core_blocks.png) | ![Twiddle atlas](docs/figures/fig27_twiddle_atlas.png) |
-| `fig26` block diagram of the FFT core at signal level, butterfly pipeline | `fig27` twiddle factors of each pass, rotation counts, ROM error |
-| ![FFT accuracy](docs/figures/fig28_fft_accuracy.png) | ![Spectral study](docs/figures/fig29_spectral_study.png) |
-| `fig28` fixed-point accuracy against word length, rounding and per-pass error | `fig29` tone between bins, leakage, two-tone resolution, the hardware model against the exact Welch average |
+Structure read from the Verilog; timing and cycle counts from the Icarus Verilog simulation.
 
-**Model Composer** (`docs/MODEL_COMPOSER.md`)
+![RTL hierarchy](docs/figures/fig15_rtl_hierarchy.png)\
+`fig15` module hierarchy and interfaces
 
-| | |
-|---|---|
-| ![Model Composer bench](docs/figures/fig30_mc_test_bench.png) | ![Wrapper and generator](docs/figures/fig31_mc_wrapper_generator.png) |
-| `fig30` the Simulink bench, how a run is checked, the Black Box interface | `fig31` record-and-replay wrapper, predicted cycle timeline, in-fabric generator and its spectrum |
+![Top-level state machines](docs/figures/fig16_fsm_top_levels.png)\
+`fig16` state machines of the top levels and the FFT core
+
+![Engine state machines](docs/figures/fig17_fsm_engines.png)\
+`fig17` state machines of the PSD and bispectrum engines
+
+![Pipeline timing](docs/figures/fig18_pipeline_timing.png)\
+`fig18` rotator and butterfly pipelines, write-back hazard and slack
+
+![Interface timing](docs/figures/fig19_interface_timing.png)\
+`fig19` simulated waveforms of the FFT core and the squarer
+
+![Cycle budget](docs/figures/fig20_cycle_budget.png)\
+`fig20` simulated cycles per state and per phase
+
+![RTL configuration matrix](docs/figures/fig23_rtl_config_matrix.png)\
+`fig23` the 25 simulated configurations of the two top levels, each bit-exact to the model
+
+### Model results
+
+Computed by the Python model on synthetic signals.
+
+![Word-length study](docs/figures/fig12_wordlength_study.png)\
+`fig12` word-length and error budget
+
+![Bispectrum atlas](docs/figures/fig13_bispectrum_atlas.png)\
+`fig13` 2-D bispectrum atlas, three windows
+
+![Window responses](docs/figures/fig21_window_responses.png)\
+`fig21` the four windows: kernels, responses, figures of merit
+
+![PSD examples](docs/figures/fig22_psd_examples.png)\
+`fig22` records and WL = 10 PSD against the float Welch average
+
+### The FFT
+
+Explained step by step in [`docs/FFT.md`](docs/FFT.md).
+
+![FFT index space](docs/figures/fig24_fft_index_space.png)\
+`fig24` index cubes, address digits, bank map, factorisation
+
+![FFT pass snapshots](docs/figures/fig25_fft_pass_snapshots.png)\
+`fig25` memory contents after the load and after each pass
+
+![FFT core block diagram](docs/figures/fig26_fft_core_blocks.png)\
+`fig26` block diagram of the FFT core at signal level, butterfly pipeline
+
+![Twiddle atlas](docs/figures/fig27_twiddle_atlas.png)\
+`fig27` twiddle factors of each pass, rotation counts, ROM error
+
+![FFT accuracy](docs/figures/fig28_fft_accuracy.png)\
+`fig28` fixed-point accuracy against word length, rounding and per-pass error
+
+![Spectral study](docs/figures/fig29_spectral_study.png)\
+`fig29` tone between bins, leakage, two-tone resolution, the hardware model against the exact Welch average
+
+### Model Composer
+
+Explained in [`docs/MODEL_COMPOSER.md`](docs/MODEL_COMPOSER.md).
+
+![Model Composer bench](docs/figures/fig30_mc_test_bench.png)\
+`fig30` the Simulink bench, how a run is checked, the Black Box interface
+
+![Wrapper and generator](docs/figures/fig31_mc_wrapper_generator.png)\
+`fig31` record-and-replay wrapper, predicted cycle timeline, in-fabric generator and its spectrum
 
 Also in `docs/figures/`: `fig03` radix-8 butterfly network, `fig04` segment merge, `fig05` six-tap filter, `fig06`
 rotator, `fig07` window, squarer and accumulator, `fig08` bispectrum datapath, `fig11` fractional-delay kernels,
 `fig14` bispectrum views.
 
-**Bispectra from the paper** (Figs. 24-32, recorded EEG-1, EOG-1 and EMG-1; windows rectangular, Hann, Hamming; click for the full size)
+### Bispectra from the paper
 
-| | Rectangular | Hann | Hamming |
-|---|---|---|---|
-| EEG-1 | [<img src="docs/paper_figures/paperfig24_bispectrum_eeg1_rectangular.jpg" width="300">](docs/paper_figures/paperfig24_bispectrum_eeg1_rectangular.jpg) | [<img src="docs/paper_figures/paperfig25_bispectrum_eeg1_hann.jpg" width="300">](docs/paper_figures/paperfig25_bispectrum_eeg1_hann.jpg) | [<img src="docs/paper_figures/paperfig26_bispectrum_eeg1_hamming.jpg" width="300">](docs/paper_figures/paperfig26_bispectrum_eeg1_hamming.jpg) |
-| EOG-1 | [<img src="docs/paper_figures/paperfig27_bispectrum_eog1_rectangular.jpg" width="300">](docs/paper_figures/paperfig27_bispectrum_eog1_rectangular.jpg) | [<img src="docs/paper_figures/paperfig28_bispectrum_eog1_hann.jpg" width="300">](docs/paper_figures/paperfig28_bispectrum_eog1_hann.jpg) | [<img src="docs/paper_figures/paperfig29_bispectrum_eog1_hamming.jpg" width="300">](docs/paper_figures/paperfig29_bispectrum_eog1_hamming.jpg) |
-| EMG-1 | [<img src="docs/paper_figures/paperfig30_bispectrum_emg1_rectangular.jpg" width="300">](docs/paper_figures/paperfig30_bispectrum_emg1_rectangular.jpg) | [<img src="docs/paper_figures/paperfig31_bispectrum_emg1_hann.jpg" width="300">](docs/paper_figures/paperfig31_bispectrum_emg1_hann.jpg) | [<img src="docs/paper_figures/paperfig32_bispectrum_emg1_hamming.jpg" width="300">](docs/paper_figures/paperfig32_bispectrum_emg1_hamming.jpg) |
+Figs. 24 to 32 of the paper: bispectra of the recorded EEG-1, EOG-1 and EMG-1 signals with the rectangular, Hann
+and Hamming windows.
+
+![Bispectrum of EEG-1, rectangular window](docs/paper_figures/paperfig24_bispectrum_eeg1_rectangular.jpg)\
+Paper Fig. 24: EEG-1, rectangular window
+
+![Bispectrum of EEG-1, Hann window](docs/paper_figures/paperfig25_bispectrum_eeg1_hann.jpg)\
+Paper Fig. 25: EEG-1, Hann window
+
+![Bispectrum of EEG-1, Hamming window](docs/paper_figures/paperfig26_bispectrum_eeg1_hamming.jpg)\
+Paper Fig. 26: EEG-1, Hamming window
+
+![Bispectrum of EOG-1, rectangular window](docs/paper_figures/paperfig27_bispectrum_eog1_rectangular.jpg)\
+Paper Fig. 27: EOG-1, rectangular window
+
+![Bispectrum of EOG-1, Hann window](docs/paper_figures/paperfig28_bispectrum_eog1_hann.jpg)\
+Paper Fig. 28: EOG-1, Hann window
+
+![Bispectrum of EOG-1, Hamming window](docs/paper_figures/paperfig29_bispectrum_eog1_hamming.jpg)\
+Paper Fig. 29: EOG-1, Hamming window
+
+![Bispectrum of EMG-1, rectangular window](docs/paper_figures/paperfig30_bispectrum_emg1_rectangular.jpg)\
+Paper Fig. 30: EMG-1, rectangular window
+
+![Bispectrum of EMG-1, Hann window](docs/paper_figures/paperfig31_bispectrum_emg1_hann.jpg)\
+Paper Fig. 31: EMG-1, Hann window
+
+![Bispectrum of EMG-1, Hamming window](docs/paper_figures/paperfig32_bispectrum_emg1_hamming.jpg)\
+Paper Fig. 32: EMG-1, Hamming window
 
 ## Repository layout
 
