@@ -6,7 +6,7 @@ authors:
   - family-names: "Khalili Sadaghiani"
     given-names: "Abdolvahab"
     orcid: "https://orcid.org/0000-0003-4870-2768"
-repository-code: "https://github.com/VKHS/bt-psd-bispectrum-estimator"
+repository-code: "https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications-u"
 keywords:
   - power spectrum estimation
   - bispectrum

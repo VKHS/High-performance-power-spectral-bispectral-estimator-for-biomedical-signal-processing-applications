@@ -1,6 +1,6 @@
 # Memory-based radix-8 FFT power spectral and bispectral estimator
 
-[![ci](https://github.com/VKHS/bt-psd-bispectrum-estimator/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/bt-psd-bispectrum-estimator/actions/workflows/ci.yml)
+[![ci](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications-u/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications-u/actions/workflows/ci.yml)
 
 Bit-accurate Python models, a reference RTL implementation, golden test vectors and figures for the estimator of
 
