@@ -15,6 +15,14 @@ Thirty-one sheets, each as PNG (for reading) and SVG (for editing). They are dra
 
 Values reported in the paper appear only as hollow diamonds or in text marked *paper*.
 
+**Large single plots for the README (`panels/`).** GitHub shows a README at most about 880 pixels wide, where the plots of a
+sheet, several to a row, come out small. `python/scripts/make_readme_panels.py` (run by `make figures` after the sheets) draws
+every plot of signals, spectra and bispectra of `fig01` (b, c), `fig13` (the twelve maps, with the sheet's colour bar), `fig22`,
+`fig29` and `fig31` (d, e) on its own, with readable type: it runs the sheet scripts again with `btpsd.viz.SAVE_HOOK` set, so the
+data, curves, limits, colours and labels are those of the sheet. It also cuts the paper's Figs. 18-20 and 24-32 into their
+single plots (`docs/paper_figures/panels/`). `panels/manifest.json` lists every image with its source, caption and display
+width; `python/tests/test_readme_panels.py` checks it against the README.
+
 ## Architecture and datapath
 
 | Sheet | Content | Script | Basis |

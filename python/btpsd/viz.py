@@ -64,6 +64,10 @@ def savefig(fig, path_stem: Path, dpi: int = 200):
 plt.rcParams["svg.hashsalt"] = "bt-psd-bispectrum-estimator"  # reproducible ids: regenerating a figure changes the SVG only if the figure changed
 UNIT = 0.086  # inches per drawing unit
 
+#: When set, ``Diagram.save`` hands the finished sheet to ``SAVE_HOOK(diagram, stem)`` and writes nothing;
+#: python/scripts/make_readme_panels.py uses it to draw single plots of a sheet for the README.
+SAVE_HOOK = None
+
 
 @dataclass
 class Box:
@@ -274,4 +278,8 @@ class Diagram:
         return View(self, dx, dy)
 
     def save(self, stem):
+        if SAVE_HOOK is not None:
+            SAVE_HOOK(self, Path(stem))
+            plt.close(self.fig)
+            return
         savefig(self.fig, stem)
