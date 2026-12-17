@@ -62,3 +62,21 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog
       - name: RTL against the model for word lengths, windows, rounding and squarer variants (shard ${{ matrix.shard }} of 4)
         run: PYTHONPATH=python python python/scripts/run_rtl_matrix.py --shard ${{ matrix.shard }}/4
+
+  hw-synth:
+    # Yosys and Icarus Verilog from the Ubuntu 24.04 archive (Yosys 0.33, Icarus Verilog 12.0): the versions that wrote
+    # results/hw_*; the stored cell counts must come out again, and the synthesised FFT core must pass its testbench.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Install Yosys and Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y yosys iverilog
+      - name: Resynthesise five configurations and compare with results/hw_synth_xc7.csv
+        run: PYTHONPATH=python python python/scripts/run_hw_synth.py --check --only xc7_psd_wl12_s1 xc7_bsp_wl12 xc7_fft_wl12 xc7_fft_wl14 xc7_fft_wl16
+      - name: Gate-level simulation of the synthesised FFT core on its RTL testbench
+        run: PYTHONPATH=python python python/scripts/run_hw_gatesim.py

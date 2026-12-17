@@ -1,0 +1,18 @@
+tb,block,cycles,toggles,toggles_per_cycle
+psd,top level,120402,524959,4.36
+psd,butterfly,120402,14512621,120.53
+psd,rotators,120402,41339330,343.34
+psd,PSD engine,120402,5346393,44.40
+psd,squarer,120402,302778,2.51
+psd,"FFT memory, crossbar and control",120402,12507608,103.88
+psd,rotator ROMs,120402,46800,0.39
+bsp,top level,32017,88335,2.76
+bsp,"FFT memory, crossbar and control",32017,1989055,62.12
+bsp,butterfly,32017,1708003,53.35
+bsp,rotators,32017,5034905,157.26
+bsp,bispectrum engine,32017,1040237,32.49
+bsp,rotator ROMs,32017,58500,1.83
+fft,"FFT memory, crossbar and control",4945,1816311,367.30
+fft,butterfly,4945,1494376,302.20
+fft,rotators,4945,3922114,793.15
+fft,rotator ROMs,4945,46800,9.46

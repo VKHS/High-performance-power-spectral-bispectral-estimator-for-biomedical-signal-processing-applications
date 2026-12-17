@@ -1,0 +1,17 @@
+measurement,wl,rtl,result,cycles,lut_total,lut_crossbar_block,ff,muxf,dsp,mult18,lut4,fmax_mhz,crit_ns,crit_logic_ns,crit_routing_ns,crit_from,crit_to
+simulation tb_fft512_mem,16,crossbar as multiplexers,PASS,207 207 207 207,,,,,,,,,,,,,
+simulation tb_psd_top,12,crossbar as multiplexers,PASS,836 115462,,,,,,,,,,,,,
+simulation tb_bispectrum_top,12,crossbar as multiplexers,PASS,1045 26095,,,,,,,,,,,,,
+synth_xilinx (Yosys 0.33),8,crossbar as multiplexers,,,4190,1080,988,960,62,,,,,,,,
+synth_xilinx (Yosys 0.33),9,crossbar as multiplexers,,,4442,1166,1076,976,62,,,,,,,,
+synth_xilinx (Yosys 0.33),10,crossbar as multiplexers,,,4760,1284,1164,978,62,,,,,,,,
+synth_xilinx (Yosys 0.33),11,crossbar as multiplexers,,,5068,1402,1252,980,62,,,,,,,,
+synth_xilinx (Yosys 0.33),12,crossbar as multiplexers,,,5084,1488,1340,982,62,,,,,,,,
+synth_xilinx (Yosys 0.33),13,crossbar as multiplexers,,,5392,1606,1428,986,62,,,,,,,,
+synth_xilinx (Yosys 0.33),14,crossbar as multiplexers,,,5880,1724,1516,988,62,,,,,,,,
+synth_xilinx (Yosys 0.33),15,crossbar as multiplexers,,,5888,1810,1604,992,62,,,,,,,,
+synth_xilinx (Yosys 0.33),16,crossbar as multiplexers,,,6501,1928,1692,1050,82,,,,,,,,
+"nextpnr-ecp5 0.6, LFE5U-85F speed 6, seed 1",10,crossbar as multiplexers,,,,,,,,84,5943,47.57,21.022,11.190,9.832,u_bf.g_tw[4].u_tw.p_ib,u_bf.g_tw[4].u_tw.y2r
+"nextpnr-ecp5 0.6, LFE5U-85F speed 6, seed 1",12,crossbar as multiplexers,,,,,,,,84,7489,54.62,18.308,11.119,7.189,u_bf.g_tw[2].u_tw.p_ib,u_bf.g_tw[2].u_tw.y2r
+"nextpnr-ecp5 0.6, LFE5U-85F speed 6, seed 1",14,crossbar as multiplexers,,,,,,,,84,8826,50.87,19.657,11.372,8.285,u_bf.g_tw[2].u_tw.p_ra,u_bf.g_tw[2].u_tw.y2r
+"nextpnr-ecp5 0.6, LFE5U-85F speed 6, seed 1",16,crossbar as multiplexers,,,,,,,,84,7525,46.55,21.483,11.159,10.324,u_bf.g_tw[4].u_tw.p_ia,u_bf.g_tw[4].u_tw.y2i

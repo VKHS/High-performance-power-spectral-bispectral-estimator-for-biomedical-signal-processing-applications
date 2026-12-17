@@ -1,0 +1,142 @@
+tb,phase,cycles,block,toggles,toggles_per_cycle
+psd,T_CLR,2,"FFT memory, crossbar and control",308,154.00
+psd,T_CLR,2,PSD engine,4,2.00
+psd,T_CLR,2,top level,15,7.50
+psd,T_CLR/S_CLR,1024,PSD engine,6121,5.98
+psd,T_CLR/S_CLR,1024,butterfly,282,0.28
+psd,T_CLR/S_CLR,1024,rotators,264,0.26
+psd,T_CLR/S_END,1,PSD engine,6,6.00
+psd,T_FFT,836,"FFT memory, crossbar and control",639444,764.89
+psd,T_FFT,836,PSD engine,45377,54.28
+psd,T_FFT,836,butterfly,511702,612.08
+psd,T_FFT,836,rotator ROMs,46800,55.98
+psd,T_FFT,836,rotators,1664255,1990.74
+psd,T_FFT,836,top level,14836,17.75
+psd,T_INIT,4,PSD engine,1,0.25
+psd,T_INIT,4,squarer,1,0.25
+psd,T_INIT,4,top level,1,0.25
+psd,T_LOAD,3073,"FFT memory, crossbar and control",376462,122.51
+psd,T_LOAD,3073,PSD engine,18092,5.89
+psd,T_LOAD,3073,butterfly,7651,2.49
+psd,T_LOAD,3073,rotators,29807,9.70
+psd,T_LOAD,3073,top level,19264,6.27
+psd,T_SEG/M_A,9216,"FFT memory, crossbar and control",680218,73.81
+psd,T_SEG/M_A,9216,PSD engine,584785,63.45
+psd,T_SEG/M_A,9216,butterfly,3731269,404.87
+psd,T_SEG/M_A,9216,rotators,12879948,1397.56
+psd,T_SEG/M_A,9216,top level,73525,7.98
+psd,T_SEG/M_B,9216,"FFT memory, crossbar and control",9093450,986.70
+psd,T_SEG/M_B,9216,PSD engine,1024446,111.16
+psd,T_SEG/M_B,9216,butterfly,5269868,571.82
+psd,T_SEG/M_B,9216,rotators,12142509,1317.55
+psd,T_SEG/M_B,9216,top level,413032,44.82
+psd,T_SEG/M_C,9216,"FFT memory, crossbar and control",1714416,186.03
+psd,T_SEG/M_C,9216,PSD engine,978835,106.21
+psd,T_SEG/M_C,9216,butterfly,4378023,475.05
+psd,T_SEG/M_C,9216,rotators,12271503,1331.54
+psd,T_SEG/M_F,1536,PSD engine,167397,108.98
+psd,T_SEG/M_F,1536,butterfly,608128,395.92
+psd,T_SEG/M_F,1536,rotators,2329472,1516.58
+psd,T_SEG/S_END,3,PSD engine,78,26.00
+psd,T_SEG/S_IDLE,6,"FFT memory, crossbar and control",106,17.67
+psd,T_SEG/S_IDLE,6,PSD engine,483,80.50
+psd,T_SEG/S_IDLE,6,butterfly,486,81.00
+psd,T_SEG/S_IDLE,6,rotators,100,16.67
+psd,T_SEG/S_IDLE,6,top level,142,23.67
+psd,T_SEG/W_A,15360,PSD engine,105086,6.84
+psd,T_SEG/W_A,15360,butterfly,2299,0.15
+psd,T_SEG/W_A,15360,rotators,7752,0.50
+psd,T_SEG/W_A,15360,top level,4144,0.27
+psd,T_SEG/W_ACC,3072,PSD engine,66481,21.64
+psd,T_SEG/W_B,15360,"FFT memory, crossbar and control",3204,0.21
+psd,T_SEG/W_B,15360,PSD engine,790614,51.47
+psd,T_SEG/W_B,15360,butterfly,1795,0.12
+psd,T_SEG/W_B,15360,rotators,7834,0.51
+psd,T_SEG/W_C,15360,PSD engine,1205989,78.51
+psd,T_SEG/W_C,15360,butterfly,1118,0.07
+psd,T_SEG/W_C,15360,rotators,5886,0.38
+psd,T_SEG/W_F,3072,PSD engine,331037,107.76
+psd,T_SEG/W_F,3072,squarer,57201,18.62
+psd,T_SEG/W_G,3072,PSD engine,3072,1.00
+psd,T_SEG/W_G,3072,squarer,3072,1.00
+psd,T_SEG/W_S,30973,PSD engine,18489,0.60
+psd,T_SEG/W_S,30973,squarer,242504,7.83
+bsp,B_CLR,2,"FFT memory, crossbar and control",104,52.00
+bsp,B_CLR,2,bispectrum engine,4,2.00
+bsp,B_CLR,2,top level,17,8.50
+bsp,B_CLR/S_CLR,1024,bispectrum engine,8157,7.97
+bsp,B_CLR/S_CLR,1024,butterfly,141,0.14
+bsp,B_CLR/S_CLR,1024,rotators,132,0.13
+bsp,B_CLR/S_END,1,bispectrum engine,6,6.00
+bsp,B_COPY,1285,"FFT memory, crossbar and control",136208,106.00
+bsp,B_COPY,1285,top level,22219,17.29
+bsp,B_ENG/R_A,160,bispectrum engine,1110,6.94
+bsp,B_ENG/R_A,160,butterfly,653,4.08
+bsp,B_ENG/R_A,160,rotators,2800,17.50
+bsp,B_ENG/R_B,160,"FFT memory, crossbar and control",674,4.21
+bsp,B_ENG/R_B,160,bispectrum engine,12536,78.35
+bsp,B_ENG/R_B,160,butterfly,368,2.30
+bsp,B_ENG/R_B,160,rotators,2667,16.67
+bsp,B_ENG/R_B,160,top level,925,5.78
+bsp,B_ENG/R_C,160,bispectrum engine,8172,51.08
+bsp,B_ENG/R_C,160,butterfly,881,5.51
+bsp,B_ENG/R_C,160,rotators,1967,12.29
+bsp,B_ENG/S_END,5,bispectrum engine,180,36.00
+bsp,B_ENG/S_IDLE,10,bispectrum engine,625,62.50
+bsp,B_ENG/S_IDLE,10,butterfly,587,58.70
+bsp,B_ENG/S_IDLE,10,rotators,133,13.30
+bsp,B_ENG/S_IDLE,10,top level,119,11.90
+bsp,B_ENG/T_A,5120,"FFT memory, crossbar and control",700,0.14
+bsp,B_ENG/T_A,5120,bispectrum engine,95550,18.66
+bsp,B_ENG/T_A,5120,butterfly,1233,0.24
+bsp,B_ENG/T_A,5120,rotators,2065,0.40
+bsp,B_ENG/T_B,5120,"FFT memory, crossbar and control",622,0.12
+bsp,B_ENG/T_B,5120,bispectrum engine,566018,110.55
+bsp,B_ENG/T_B,5120,butterfly,343,0.07
+bsp,B_ENG/T_B,5120,rotators,2009,0.39
+bsp,B_ENG/T_B,5120,top level,6225,1.22
+bsp,B_ENG/T_C,5120,bispectrum engine,101686,19.86
+bsp,B_ENG/T_C,5120,rotators,1841,0.36
+bsp,B_ENG/T_D,5120,bispectrum engine,76434,14.93
+bsp,B_ENG/T_D,5120,rotators,1288,0.25
+bsp,B_ENG/W_A,1600,"FFT memory, crossbar and control",67399,42.12
+bsp,B_ENG/W_A,1600,bispectrum engine,5943,3.71
+bsp,B_ENG/W_A,1600,butterfly,277664,173.54
+bsp,B_ENG/W_A,1600,rotators,887988,554.99
+bsp,B_ENG/W_A,1600,top level,3738,2.34
+bsp,B_ENG/W_B,1600,"FFT memory, crossbar and control",714105,446.32
+bsp,B_ENG/W_B,1600,bispectrum engine,38731,24.21
+bsp,B_ENG/W_B,1600,butterfly,381189,238.24
+bsp,B_ENG/W_B,1600,rotators,854129,533.83
+bsp,B_ENG/W_B,1600,top level,16242,10.15
+bsp,B_ENG/W_C,1600,"FFT memory, crossbar and control",95422,59.64
+bsp,B_ENG/W_C,1600,bispectrum engine,69135,43.21
+bsp,B_ENG/W_C,1600,butterfly,314092,196.31
+bsp,B_ENG/W_C,1600,rotators,841358,525.85
+bsp,B_ENG/W_F,320,bispectrum engine,26777,83.68
+bsp,B_ENG/W_F,320,butterfly,55652,173.91
+bsp,B_ENG/W_F,320,rotators,197354,616.73
+bsp,B_EXT,2561,"FFT memory, crossbar and control",168954,65.97
+bsp,B_EXT,2561,bispectrum engine,19787,7.73
+bsp,B_EXT,2561,butterfly,9162,3.58
+bsp,B_EXT,2561,rotators,36800,14.37
+bsp,B_EXT,2561,top level,29464,11.50
+bsp,B_FFT,1045,"FFT memory, crossbar and control",804866,770.21
+bsp,B_FFT,1045,bispectrum engine,9385,8.98
+bsp,B_FFT,1045,butterfly,666038,637.36
+bsp,B_FFT,1045,rotator ROMs,58500,55.98
+bsp,B_FFT,1045,rotators,2202374,2107.53
+bsp,B_FFT,1045,top level,9385,8.98
+bsp,B_INIT,4,"FFT memory, crossbar and control",1,0.25
+bsp,B_INIT,4,bispectrum engine,1,0.25
+bsp,B_INIT,4,top level,1,0.25
+fft,ST_DRAIN,44,"FFT memory, crossbar and control",13444,305.55
+fft,ST_DRAIN,44,butterfly,8655,196.70
+fft,ST_DRAIN,44,rotators,31809,722.93
+fft,ST_IDLE,4117,"FFT memory, crossbar and control",1262464,306.65
+fft,ST_IDLE,4117,butterfly,1065610,258.83
+fft,ST_IDLE,4117,rotators,2772902,673.52
+fft,ST_RUN,784,"FFT memory, crossbar and control",540403,689.29
+fft,ST_RUN,784,butterfly,420111,535.86
+fft,ST_RUN,784,rotator ROMs,46800,59.69
+fft,ST_RUN,784,rotators,1117403,1425.26

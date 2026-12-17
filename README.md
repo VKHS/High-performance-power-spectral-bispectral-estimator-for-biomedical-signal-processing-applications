@@ -1,6 +1,6 @@
 # Memory-based radix-8 FFT power spectral and bispectral estimator
 
-[![ci](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications-u/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications-u/actions/workflows/ci.yml)
+[![ci](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications/actions/workflows/ci.yml)
 
 Author of this repository: Abdolvahab Khalili Sadaghiani ([ORCID 0000-0003-4870-2768](https://orcid.org/0000-0003-4870-2768)).
 
@@ -13,28 +13,33 @@ The design computes a 1024-bin power spectrum from overlapping 512-sample chunks
 memory-based radix-8 FFT, a 6-tap fractional-delay merge of the chunk spectra, a frequency-domain window and a
 sum-of-odds squarer, and a direct bispectrum `B(f1, f2) = F(f1) F(f2) F*(f1 + f2)` from the same FFT core.
 
-**Status.** The Python model is tested (508 tests). The RTL is simulated: `make -C sim all` compiles it with Icarus
+**Status.** The Python model is tested (591 tests). The RTL is simulated: `make -C sim all` compiles it with Icarus
 Verilog (`iverilog -g2005 -Wall`) and runs nine self-checking testbenches, which match the golden vectors of the model bit
 for bit: six for the estimator (rotator 9216 vectors, butterfly 2048, squarer 1024, FFT 4 chunks, PSD 1024 bins, bispectrum
 32 x 32 bins) and three for the Model Composer pack (record-and-replay wrapper, test-signal generator, in-fabric self-test).
 The PSD and bispectrum inputs end in full-scale, hard-clipped segments, on which the butterfly clamp fires inside the
-top-level runs. GitHub Actions repeats the simulation on every push, and `make matrix` (CI job `rtl-matrix`) runs both top levels for 25 further configurations (word length 10 to 16, the four windows, rounding and truncation, serial and multiplier squarer), all bit-exact to the model. Thirty-one figure sheets are drawn from the models,
-from the Verilog sources and from the simulation traces; the 32 figures of the paper are included with a manifest.
+top-level runs. GitHub Actions repeats the simulation on every push, and `make matrix` (CI job `rtl-matrix`) runs both top levels for 25 further configurations (word length 10 to 16, the four windows, rounding and truncation, serial and multiplier squarer), all bit-exact to the model.
+The RTL is also synthesised for Xilinx 7-series cells with Yosys (23 configurations), placed and routed on a Lattice ECP5
+with nextpnr (12 runs), and the synthesised FFT core passes its testbench at gate level; clock cycles and the switching
+activity of every net were measured in simulation (section [Hardware analysis](#hardware-analysis), `docs/HARDWARE.md`).
+Thirty-seven figure sheets are drawn from the models, from the Verilog sources, from the simulation traces and from the
+hardware runs; the 32 figures of the paper are included with a manifest.
 `docs/FFT.md` explains the 512-point FFT down to its block diagram, `docs/MODEL_COMPOSER.md` drives the estimator from
 Simulink signal sources in Vitis Model Composer and from a signal generator inside the fabric, and `make smoke` checks
 the whole repository in seconds (about four minutes more when Icarus Verilog is installed and runs the testbenches). Not done: simulation with another simulator, running the MATLAB, Simulink and Vivado
-simulator parts of the Model Composer pack (there is no MATLAB or Vivado where this repository was written), synthesis,
-timing, power. The numbers of the paper are quoted as *paper*; everything measured here is *model* or *RTL simulation*
-and uses synthetic signals.
+simulator parts of the Model Composer pack (there is no MATLAB or Vivado where this repository was written), Vivado
+synthesis and timing on the paper's Artix-7, power. The numbers of the paper are quoted as *paper*; everything measured
+here is *model*, *RTL simulation* or a *hardware run* of the open-source tools, and uses synthetic signals.
 
 | Part | Where | State |
 |---|---|---|
 | Floating-point references, fixed-point models, schedule model | `python/btpsd/` | tested |
-| Reference RTL (rotator, butterfly, FFT core, PSD and bispectrum engines) | `rtl/` | simulated (Icarus Verilog), lint-clean; not synthesised |
+| Reference RTL (rotator, butterfly, FFT core, PSD and bispectrum engines) | `rtl/` | simulated (Icarus Verilog), lint-clean; synthesised (Yosys, 7-series cells), routed block by block (nextpnr, ECP5), FFT core simulated at gate level |
+| Hardware analysis: resources per block, word-length sweep, routed timing and critical paths, clock cycles, switching activity, a crossbar experiment | `docs/HARDWARE.md`, `results/hw_*`, `fig32` to `fig37` | `make hw` (about two hours; synthesis alone seven minutes); CI job `hw-synth` resynthesises and simulates the netlist |
 | Testbenches and golden vectors | `tb/`, `sim/` | 9 of 9 pass (`make sim`, CI; the wrapper testbench runs on the sources and on the bundle); 25 of 25 configurations (`make matrix`, CI) |
 | Smoke test: files, generated sources, vectors, models, Model Composer pack, lint, testbenches, figures | `python/scripts/smoke_test.py`, `make smoke` | CI job `smoke`; the Vivado simulator script `sim/xsim_smoke.sh` is not executed |
 | Experiments (model on synthetic signals; RTL simulation data with provenance) | `results/` (`results/README.md`) | `make experiments` |
-| Figure sheets, 31 (architecture, RTL, simulation, windows, PSD examples, bispectra, FFT, spectral study, Model Composer) | `docs/figures/` (`docs/figures/README.md`) | `make figures`; byte-identical on re-runs |
+| Figure sheets, 37 (architecture, RTL, simulation, windows, PSD examples, bispectra, FFT, spectral study, Model Composer, hardware analysis) | `docs/figures/` (`docs/figures/README.md`) | `make figures`; byte-identical on re-runs |
 | The 512-point FFT: mathematics, address map, block diagram, pass snapshots, twiddles, fixed-point accuracy | `docs/FFT.md`, `docs/figures/fig24` to `fig28` | model, Verilog, simulation traces |
 | Model Composer pack: Black Box wrapper, Simulink bench with signal-generator sources, in-fabric test-signal generator and self-test | `modelcomposer/`, `docs/MODEL_COMPOSER.md`, `fig30`, `fig31` | Verilog simulated (Icarus), cycles equal the model's prediction; MATLAB, Simulink and Vivado simulator parts not executed |
 | The 32 figures of the paper, with the counterpart sheet of each | `docs/paper_figures/` | manifest and rights note in its `README.md` |
@@ -53,7 +58,8 @@ make smoke         # whole-repository check in seconds; with Icarus Verilog inst
 make sim           # RTL testbenches (Icarus Verilog); prints TB_RESULT: PASS/FAIL per testbench
 make matrix        # both top levels against the model for 25 configurations (Icarus Verilog; about ten minutes on a CI runner)
 make experiments   # results/*.csv from the models (about half a minute)
-make figures       # docs/figures/* (31 sheets; fig19, fig20, fig23 and fig31 read results/rtl_*.csv) and the README's large plots
+make figures       # docs/figures/* (37 sheets; fig19, fig20, fig23, fig31 and fig32 to fig36 read results/) and the README's large plots
+make hw            # synthesis, place and route, gate-level simulation, cycles, switching activity (Yosys, nextpnr, Icarus Verilog)
 ```
 
 ```python
@@ -129,10 +135,113 @@ about 93 % of the interpolation kernel energy. `docs/PAPER_NOTES.md` explains th
 and lists fifteen candidate errata with the printed and the expected form (one of them: the window panels of the paper's
 Figs. 13-15 are drawn with symmetric windows, whose frequency-domain kernel is not the exact 3- or 5-bin kernel of Eq. 13).
 
+## Hardware analysis
+
+The reference RTL was put through open-source hardware flows (`docs/HARDWARE.md` explains every run; results, reports
+and logs are in `results/hw_*` and `results/hw/`, with tools, versions, commands and hashes in
+`results/hw_provenance.json`):
+
+* **synthesis** for Xilinx 7-series cells with Yosys 0.33, hierarchy kept so that every cell is charged to its block:
+  both top levels at WL = 10 to 16, both again with the multipliers in LUTs, and the FFT core alone at WL = 8 to 16
+  (23 configurations, `make hw-synth`);
+* **place and route** on a Lattice ECP5 (LFE5U-85F) with nextpnr-ecp5 0.6, block by block (12 runs, `make hw-pnr`);
+* **gate-level simulation** of the synthesised FFT core (8 762 Xilinx cells) on its RTL testbench: bit-exact to the
+  golden vectors, 207 clock cycles per transform, as the RTL (`make hw-gatesim`, and CI job `hw-synth` on every push);
+* **clock cycles** of ten configurations, the **state timeline** and the **bit toggles of every net** of the PSD,
+  bispectrum and FFT testbench runs, measured with Icarus Verilog 12.0 (`make hw-cycles hw-activity`);
+* an **experiment**: the FFT core's bank crossbar written as multiplexers, simulated, synthesised and routed like the
+  reference (`make hw-xbar`; the RTL in `rtl/` is not changed).
+
+The paper's own figures come from its Vivado implementation on an Artix-7 (Table 9, drawn in `fig37`, power included)
+and stay apart from these runs, which estimate no power.
+
+<!-- hw-table: summary -->
+| WL = 12 | PSD top level | bispectrum top level |
+|---|---:|---:|
+| LUTs / flip-flops / DSP48E1 / BRAM36 (Yosys `synth_xilinx`, 7-series cells) | 16 400 / 3 134 / 128 / 2 | 8 527 / 1 698 / 72 / 3.5 |
+| the same with the multipliers in LUTs (`-nodsp`): LUTs / MUXF7, MUXF8 | 68 544 / 18 527 | 38 715 / 10 425 |
+| routed Fmax on an ECP5 (LFE5U-85F, speed 6): FFT core / engine | 40.9 / 51.7 MHz (serial squarer), 52.4 MHz (multiplier) | 40.9 / 51.5 MHz |
+| clock cycles per input sample, pipeline full (simulation) | 76.6 (serial squarer), 60.4 (multiplier) | 23.2 |
+| input samples per second at the slower block's Fmax (derived, upper bound) | 534 k (serial), 677 k (multiplier) | 1 763 k |
+| bit toggles per clock cycle over the testbench run (simulation; clock not counted) | 619 | 310 |
+<!-- /hw-table -->
+
+What the runs show:
+
+1. **The rotators hold the multipliers**: 120 of the 128 DSP48E1 of the PSD top level. With the multipliers mapped to
+   LUTs, the rotators take 53 500 LUTs instead of 3 180: the reference RTL multiplies by ROM coefficients, where the
+   paper's rotators shift and add (DSP 0 in Table 9).
+2. **The FFT core's bank crossbar costs what its word width says.** Its indexed part-selects (`x[k·W +: W]`) become
+   shifters whose size swings from 1 080 LUTs at WL = 8 to 7 462 at WL = 14 and back to 1 928 at WL = 16, and on the
+   ECP5 one of their index products, mapped to an 18 × 18 multiplier, lies on the core's critical path (24.4 ns at
+   WL = 12, 72 % of it routing). Written as plain multiplexers (an experiment: same results and clock cycles in all three
+   testbenches), the crossbar grows steadily with the word length, the core at WL = 12 needs 5 084 LUTs instead of 7 879,
+   and its routed Fmax rises from 40.9 to 54.6 MHz (at WL = 16, where the original selects are plain shifts, the
+   variant is the slower one).
+3. **The engines take the clock cycles, not the FFT**: 209 cycles per 512-point transform against 38 487 per segment
+   of the PSD engine (97 % of a run), which works one filter tap per three cycles; the serial squarer adds 10 cycles per
+   bin at WL = 12 and 116 at WL = 16. With the pipeline full that is 76.6 clock cycles per input sample (serial
+   squarer), 60.4 (multiplier squarer) and 23.2 for the bispectrum, where the paper's overlapped design reports 0.88
+   samples per cycle.
+4. **The FFT datapath switches while its outputs are not used**: 96 % of the rotators' bit toggles in a PSD run fall
+   while the engine reads the spectra out of the FFT memory, at two thirds to three quarters of their rate during the
+   transforms; nothing holds the butterfly's inputs still when the core is idle.
+5. **The PSD top level does not fit the largest ECP5** as written: its two FFT cores alone need 202 of the 156
+   18 × 18 multipliers of the LFE5U-85F.
+
+The plots below are drawn large from the hardware sheets (all six sheets are in [Figures](#hardware-analysis-1)).
+
+<!-- hw-panels -->
+
+<img src="docs/figures/panels/fig32_a_psd_logic_map.png" width="750" alt="fig32 (a): where the LUTs of the PSD top level go, block by block (Yosys, 7-series cells, WL = 12; tile area = LUTs, hatched: LUT-RAM and shift registers)">\
+`fig32` (a): where the LUTs of the PSD top level go, block by block (Yosys, 7-series cells, WL = 12; tile area = LUTs, hatched: LUT-RAM and shift registers)
+
+<img src="docs/figures/panels/fig32_d_dsp_or_luts.png" width="752" alt="fig32 (d): LUTs per block with the multipliers on DSP48E1 slices and with -nodsp">\
+`fig32` (d): LUTs per block with the multipliers on DSP48E1 slices and with -nodsp
+
+<img src="docs/figures/panels/fig33_a_psd_luts_wl.png" width="690" alt="fig33 (a): LUTs of the PSD top level against word length, by block (×: multiplier squarer)">\
+`fig33` (a): LUTs of the PSD top level against word length, by block (×: multiplier squarer)
+
+<img src="docs/figures/panels/fig33_d_fft_crossbar.png" width="817" alt="fig33 (d): the FFT core alone at WL = 8 to 16; the crossbar block is a sawtooth, the same crossbar written as multiplexers (triangles) is not">\
+`fig33` (d): the FFT core alone at WL = 8 to 16; the crossbar block is a sawtooth, the same crossbar written as multiplexers (triangles) is not
+
+<img src="docs/figures/panels/fig34_a_fmax.png" width="714" alt="fig34 (a): maximum clock frequency of each routed block on an ECP5 (nextpnr; triangles: the multiplexer crossbar)">\
+`fig34` (a): maximum clock frequency of each routed block on an ECP5 (nextpnr; triangles: the multiplexer crossbar)
+
+<img src="docs/figures/panels/fig34_b_critical_path.png" width="754" alt="fig34 (b): the critical path of the FFT core at WL = 12, step by step">\
+`fig34` (b): the critical path of the FFT core at WL = 12, step by step
+
+<img src="docs/figures/panels/fig34_d_ecp5_share.png" width="657" alt="fig34 (d): share of the LFE5U-85F that the blocks use; the PSD top level needs 130 % of the 18 × 18 multipliers">\
+`fig34` (d): share of the LFE5U-85F that the blocks use; the PSD top level needs 130 % of the 18 × 18 multipliers
+
+<img src="docs/figures/panels/fig34_e_throughput.png" width="705" alt="fig34 (e): input samples per second at the routed clock (derived: measured cycles × routed Fmax)">\
+`fig34` (e): input samples per second at the routed clock (derived: measured cycles × routed Fmax)
+
+<img src="docs/figures/panels/fig35_a_psd_timeline.png" width="824" alt="fig35 (a): the states of one PSD run (WL = 12): the engine takes 97 % of the clock cycles">\
+`fig35` (a): the states of one PSD run (WL = 12): the engine takes 97 % of the clock cycles
+
+<img src="docs/figures/panels/fig35_e_engine_schedule.png" width="682" alt="fig35 (e): clock cycles per bin and segment of the PSD engine, by stage">\
+`fig35` (e): clock cycles per bin and segment of the PSD engine, by stage
+
+<img src="docs/figures/panels/fig35_f_cycles_per_sample.png" width="708" alt="fig35 (f): clock cycles per input sample with the pipeline full (derived from the measured states)">\
+`fig35` (f): clock cycles per input sample with the pipeline full (derived from the measured states)
+
+<img src="docs/figures/panels/fig36_a_psd_activity.png" width="854" alt="fig36 (a): toggles per clock cycle of each block over one PSD run, under its state lanes">\
+`fig36` (a): toggles per clock cycle of each block over one PSD run, under its state lanes
+
+<img src="docs/figures/panels/fig36_c_activity_by_state.png" width="788" alt="fig36 (c): toggles per clock cycle of each block in each state of the PSD run">\
+`fig36` (c): toggles per clock cycle of each block in each state of the PSD run
+
+<img src="docs/figures/panels/fig37_b_paper_power.png" width="672" alt="fig37 (b): power against throughput as printed in Table 9 of the paper (paper-reported, hollow marks)">\
+`fig37` (b): power against throughput as printed in Table 9 of the paper (paper-reported, hollow marks)
+
+
+<!-- /hw-panels -->
+
 ## Figures
 
-The 31 sheets in `docs/figures/` (PNG for reading, SVG for editing) are drawn by `python/scripts/make_*.py`; each one is
-based on the model, on the Verilog sources or on the simulation traces, never on a mixture on one number
+The 37 sheets in `docs/figures/` (PNG for reading, SVG for editing) are drawn by `python/scripts/make_*.py`; each one is
+based on the model, on the Verilog sources, on the simulation traces or on the hardware runs, never on a mixture on one number
 (`docs/figures/README.md` lists script and basis of every sheet). The paper's own figures are in `docs/paper_figures/`
 (manifest and rights note in that folder's `README.md`).
 
@@ -326,6 +435,28 @@ Also in `docs/figures/`: `fig03` radix-8 butterfly network, `fig04` segment merg
 rotator, `fig07` window, squarer and accumulator, `fig08` bispectrum datapath, `fig11` fractional-delay kernels,
 `fig14` bispectrum views.
 
+### Hardware analysis
+
+Drawn from the hardware runs (`docs/HARDWARE.md`); their plots are shown large in [Hardware analysis](#hardware-analysis).
+
+![Resources per block](docs/figures/fig32_hw_floorplan.png)\
+`fig32` where the logic goes: the LUTs of both top levels by block, each resource shared out, DSP slices or LUTs
+
+![Resources against word length](docs/figures/fig33_hw_wordlength.png)\
+`fig33` LUTs, flip-flops and DSP slices against word length, the FFT core's crossbar and the multiplexer experiment
+
+![Routed timing](docs/figures/fig34_hw_timing.png)\
+`fig34` routed Fmax on an ECP5, the critical path step by step, logic and routing, share of the device, throughput
+
+![Clock cycles](docs/figures/fig35_hw_cycles.png)\
+`fig35` state timelines, the PSD engine's cycles per bin, cycles per input sample
+
+![Switching activity](docs/figures/fig36_hw_activity.png)\
+`fig36` toggles per cycle of each block over the runs and per state, when the FFT blocks switch, RAM write ports
+
+![Table 9 of the paper](docs/figures/fig37_paper_table9.png)\
+`fig37` Table 9 of the paper, drawn (paper-reported values only)
+
 ### Recorded signals from the paper
 
 Figs. 18 to 20 and 24 to 32 of the paper: the recorded EEG-1, EOG-1 and EMG-1 signals, their PSDs and their bispectra
@@ -444,12 +575,16 @@ Paper Fig. 32: EMG-1, Hamming window: bispectrum phase
 python/btpsd/        models: fixedpoint, windows, fdfilter, reference (Welch), cordic (rotator ROM), r8fft + schedule,
                      squarer, estimator (PSD), bispectrum, rtlmodel (transliteration of the RTL), vectors, signals,
                      metrics, paperdata, rtlparse (reads the Verilog), viz; fftstudy, spectralstudy (the studies behind
-                     fig24 to fig29); mcmodel, siggen (Model Composer wrapper and test-signal generator); smoke
-python/tests/        508 tests: model, RTL transliteration, structure of the Verilog, simulation results, figure data,
-                     configuration matrix, Model Composer pack and its guide, smoke test, the README's large plots
+                     fig24 to fig29); mcmodel, siggen (Model Composer wrapper and test-signal generator); smoke;
+                     hwreport (reads the Yosys and nextpnr reports)
+python/tests/        591 tests: model, RTL transliteration, structure of the Verilog, simulation results, figure data,
+                     configuration matrix, Model Composer pack and its guide, smoke test, the README's large plots,
+                     the hardware runs
 python/scripts/      run_experiments; make_diagrams_a/b/c, make_plots, make_rtl_figures, make_sim_figures,
-                     make_signal_figures, make_fft_figures, make_spectral_figures, make_mc_figures (the figure sheets);
-                     make_readme_panels (the large single plots of this README);
+                     make_signal_figures, make_fft_figures, make_spectral_figures, make_mc_figures, make_hw_figures (the
+                     figure sheets); make_readme_panels (the large single plots of this README); make_hw_tables;
+                     run_hw_synth, run_hw_pnr, run_hw_gatesim, run_hw_cycles, run_hw_activity (+ vcd_activity.c),
+                     run_hw_xbar_variant, hw_provenance (the hardware runs, docs/HARDWARE.md);
                      run_rtl_matrix (25 configurations against the model); smoke_test;
                      ingest_ci_traces, ingest_ci_matrix (simulation output -> results/);
                      gen_mc, export_mc_stimulus, compare_mc_result (Model Composer pack);
@@ -461,11 +596,12 @@ tb/                  nine self-checking testbenches (six for the estimator, thre
 sim/                 Makefile for Icarus Verilog (all, matrix), xsim_smoke.sh for the Vivado simulator (not executed),
                      golden vectors (sim/vectors, see its README.md)
 scripts/lint_rtl.py  structural check of the Verilog sources
-fpga/                out-of-context Vivado synthesis script (untested)
+fpga/                out-of-context Vivado synthesis script (untested; the open-source runs are in results/hw*)
 data/                the ten tables of the paper as printed, values read from its figures, generated ROM tables
-results/             model experiments (provenance.json) and RTL simulation data (rtl_*.csv, rtl_sim_provenance.json)
-docs/                ARCHITECTURE.md, FFT.md, MODEL_COMPOSER.md, PAPER_NOTES.md, PAPER_TO_CODE.md, figures/ (31 sheets;
-                     panels/: their signal plots drawn large), paper_figures/ (32; panels/: Figs. 18-20 and 24-32 cut into plots)
+results/             model experiments (provenance.json), RTL simulation data (rtl_*.csv, rtl_sim_provenance.json),
+                     hardware runs (hw_*.csv, hw/: Yosys and nextpnr reports, logs, raw activity counts; hw_provenance.json)
+docs/                ARCHITECTURE.md, FFT.md, HARDWARE.md, MODEL_COMPOSER.md, PAPER_NOTES.md, PAPER_TO_CODE.md, figures/
+                     (37 sheets; panels/: their plots drawn large), paper_figures/ (32; panels/: Figs. 18-20 and 24-32 cut into plots)
 CITATION.cff         how to cite this repository (author: Abdolvahab Khalili Sadaghiani) and the article it implements
 legacy/              the original files of the repository, unchanged (legacy/README.md)
 ```
@@ -479,12 +615,14 @@ The original files of the repository are kept unchanged in `legacy/`; the mainta
    paper's overlapped design, verification map.
 2. `docs/PAPER_NOTES.md` - findings on the paper's claims, SQNR definitions, squarer throughput, candidate errata.
 3. `docs/PAPER_TO_CODE.md` - every section, equation, table and figure of the paper and where it lives here.
-4. `docs/figures/README.md`, `docs/paper_figures/README.md` - the 31 sheets with their basis, the paper's 32 figures.
+4. `docs/figures/README.md`, `docs/paper_figures/README.md` - the 37 sheets with their basis, the paper's 32 figures.
 5. `results/README.md` - which file is model output, which is RTL simulation output, and how each is produced.
 6. `rtl/README.md`, `sim/vectors/README.md`, `data/README.md` - RTL files, parameters, vector formats, tables.
 7. `docs/FFT.md` - the 512-point memory-based FFT: mathematics, address map, block diagram, timing, twiddles, accuracy.
 8. `docs/MODEL_COMPOSER.md`, `modelcomposer/README.md` - the Black Box, the Simulink bench, the signal generators, the
    expected results and the clock cycles; what was run and what was not.
+9. `docs/HARDWARE.md` - the hardware runs: resources per block, the crossbar and its experiment, routed timing and
+   critical paths, gate-level simulation, clock cycles, switching activity; how to reproduce them.
 
 ## Citing
 

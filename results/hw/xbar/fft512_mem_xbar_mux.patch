@@ -1,0 +1,73 @@
+--- a/rtl/fft512_mem.v
++++ b/rtl/fft512_mem.v
+@@ -132,6 +132,41 @@
+         end
+     endfunction
+ 
++    // ---- crossbar selects as multiplexers over constant slices (variant of run_hw_xbar_variant.py) -------------
++    function [WL-1:0] pick_wl;                // v[i*WL +: WL]
++        input [8*WL-1:0] v;
++        input [2:0]      i;
++        begin
++            case (i)
++                3'd0: pick_wl = v[0*WL +: WL];
++                3'd1: pick_wl = v[1*WL +: WL];
++                3'd2: pick_wl = v[2*WL +: WL];
++                3'd3: pick_wl = v[3*WL +: WL];
++                3'd4: pick_wl = v[4*WL +: WL];
++                3'd5: pick_wl = v[5*WL +: WL];
++                3'd6: pick_wl = v[6*WL +: WL];
++                default: pick_wl = v[7*WL +: WL];
++            endcase
++        end
++    endfunction
++
++    function [DW-1:0] pick_dw;                // v[i*DW +: DW]
++        input [8*DW-1:0] v;
++        input [2:0]      i;
++        begin
++            case (i)
++                3'd0: pick_dw = v[0*DW +: DW];
++                3'd1: pick_dw = v[1*DW +: DW];
++                3'd2: pick_dw = v[2*DW +: DW];
++                3'd3: pick_dw = v[3*DW +: DW];
++                3'd4: pick_dw = v[4*DW +: DW];
++                3'd5: pick_dw = v[5*DW +: DW];
++                3'd6: pick_dw = v[6*DW +: DW];
++                default: pick_dw = v[7*DW +: DW];
++            endcase
++        end
++    endfunction
++
+     // ---- control pipeline ---------------------------------------------------------------
+     wire        v1;
+     wire [1:0]  p1;
+@@ -167,8 +202,8 @@
+             wire [5:0]    raddr  = run_mode ? row_fn(iss_p, m_r, iss_b[5:3], iss_b[2:0]) : ul_row;
+             wire [2:0]    m_w    = JB - s_wr;
+             wire [5:0]    wrow   = row_fn(pw, m_w, bw[5:3], bw[2:0]);
+-            wire [WL-1:0] wd_re  = bf_yr[m_w*WL +: WL];
+-            wire [WL-1:0] wd_im  = bf_yi[m_w*WL +: WL];
++            wire [WL-1:0] wd_re  = pick_wl(bf_yr, m_w);
++            wire [WL-1:0] wd_im  = pick_wl(bf_yi, m_w);
+             wire          we     = run_mode ? vw : (ld_en && (ld_bank == JB));
+             wire [5:0]    waddr  = run_mode ? wrow : ld_row;
+             wire [DW-1:0] wdata  = run_mode ? {wd_re, wd_im} : {ld_re, ld_im};
+@@ -187,7 +222,7 @@
+         for (m = 0; m < 8; m = m + 1) begin : g_slot
+             localparam [2:0] MB = m;
+             wire [2:0]    bk = MB + s1;
+-            wire [DW-1:0] w  = rq_all[bk*DW +: DW];
++            wire [DW-1:0] w  = pick_dw(rq_all, bk);
+             assign bf_xr[m*WL +: WL] = w[DW-1:WL];
+             assign bf_xi[m*WL +: WL] = w[WL-1:0];
+             if (m > 0) begin : g_tq
+@@ -200,7 +235,7 @@
+         .clk(clk), .xr(bf_xr), .xi(bf_xi), .tq(bf_tq), .yr(bf_yr), .yi(bf_yi));
+ 
+     // ---- unload data --------------------------------------------------------------------------------
+-    wire [DW-1:0] rd_w = rq_all[ul_bank_q*DW +: DW];
++    wire [DW-1:0] rd_w = pick_dw(rq_all, ul_bank_q);
+     assign rd_re = rd_w[DW-1:WL];
+     assign rd_im = rd_w[WL-1:0];
+ endmodule

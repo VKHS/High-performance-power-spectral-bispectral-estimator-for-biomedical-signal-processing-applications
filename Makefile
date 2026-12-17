@@ -1,8 +1,10 @@
 # Convenience targets. Needs python3 with numpy, scipy, matplotlib, pillow, pytest (see requirements.txt);
-# `make sim` additionally needs Icarus Verilog (iverilog, vvp).
+# `make sim` additionally needs Icarus Verilog (iverilog, vvp); the hw-* targets need Yosys, nextpnr-ecp5, Icarus Verilog
+# and a C compiler (on Ubuntu 24.04: apt install yosys nextpnr-ecp5 iverilog gcc).
 PY ?= python3
+HW = PYTHONPATH=python $(PY) python/scripts
 
-.PHONY: help test lint smoke sim matrix vectors experiments figures check
+.PHONY: help test lint smoke sim matrix vectors experiments figures check hw hw-synth hw-pnr hw-gatesim hw-cycles hw-activity hw-xbar
 
 help:
 	@echo "test         unit tests of the Python model and of the RTL transliteration"
@@ -12,8 +14,15 @@ help:
 	@echo "matrix       RTL against the model for 25 word-length, window, rounding and squarer variants (Icarus Verilog)"
 	@echo "vectors      regenerate rtl/cru_rom.v, rtl/btpsd_consts.vh and sim/vectors/*"
 	@echo "experiments  regenerate results/*.csv (about half a minute)"
-	@echo "figures      regenerate docs/figures/* (31 sheets; fig19, fig20, fig23 and fig31 read results/rtl_*.csv) and the README's large single plots"
+	@echo "figures      regenerate docs/figures/* (37 sheets; fig19, fig20, fig23, fig31 and fig32 to fig36 read results/) and the README's large single plots"
 	@echo "check        test + lint"
+	@echo "hw           all hardware runs below, in order (about two hours on two cores; results/hw_*.csv, results/hw/)"
+	@echo "hw-synth     Yosys synth_xilinx of 23 configurations, resources per block (about seven minutes)"
+	@echo "hw-pnr       Yosys synth_ecp5 and nextpnr-ecp5 of the FFT core and the engines, 12 routed runs (about an hour)"
+	@echo "hw-gatesim   gate-level simulation of the synthesised FFT core on its RTL testbench (about four minutes)"
+	@echo "hw-cycles    clock cycles of 10 configurations of the two top levels (Icarus Verilog, about six minutes)"
+	@echo "hw-activity  switching activity and state timeline of the PSD, bispectrum and FFT testbenches (about a minute)"
+	@echo "hw-xbar      the FFT core with its crossbar written as multiplexers: simulation, synthesis, place and route (about 40 minutes)"
 
 test:
 	$(PY) -m pytest -q
@@ -49,4 +58,25 @@ figures:
 	$(PY) python/scripts/make_fft_figures.py
 	$(PY) python/scripts/make_spectral_figures.py
 	$(PY) python/scripts/make_mc_figures.py
+	$(PY) python/scripts/make_hw_figures.py
 	$(PY) python/scripts/make_readme_panels.py
+
+hw: hw-synth hw-gatesim hw-cycles hw-activity hw-pnr hw-xbar
+
+hw-synth:
+	$(HW)/run_hw_synth.py
+
+hw-pnr:
+	$(HW)/run_hw_pnr.py
+
+hw-gatesim:
+	$(HW)/run_hw_gatesim.py
+
+hw-cycles:
+	$(HW)/run_hw_cycles.py
+
+hw-activity:
+	$(HW)/run_hw_activity.py
+
+hw-xbar:
+	$(HW)/run_hw_xbar_variant.py

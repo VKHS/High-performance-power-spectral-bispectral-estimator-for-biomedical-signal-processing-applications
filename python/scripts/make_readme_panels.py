@@ -4,10 +4,13 @@ GitHub shows a README at most about 880 pixels wide.  A figure sheet puts severa
 4 to 6 pt type, so there each plot comes out a few hundred pixels wide with type of 5 to 8 pixels.  This script makes one
 image per signal plot, sized for the README column:
 
-* Sheets fig01, fig13, fig22, fig29 and fig31: the scripts that draw them run again with ``btpsd.viz.SAVE_HOOK`` set.
-  The hook receives each finished sheet instead of writing it, shows one plot at a time on a canvas of README size,
-  scales its type to 10.5 pt tick labels (the other text in proportion) and its lines to match, and writes it at
-  200 dpi.  Data, curves, limits, colours and labels are those of the sheet; the maps of fig13 get the sheet's colour bar.
+* Sheets fig01, fig13, fig22, fig29, fig31 and the hardware sheets fig32 to fig37: the scripts that draw them run again
+  with ``btpsd.viz.SAVE_HOOK`` set.  The hook receives each finished sheet instead of writing it, shows one plot at a
+  time on a canvas of README size, scales its type to 10.5 pt tick labels (the other text in proportion) and its lines
+  to match, and writes it at 200 dpi.  Data, curves, limits, colours and labels are those of the sheet; the maps of fig13
+  and the activity plots of fig36 get the sheet's colour bar.  A plot whose labels are placed for the size of its axes
+  (the treemaps, timelines and critical-path ladder of the hardware sheets) carries its drawing function as
+  ``ax._redraw``: the hook places the axes at README size first and lets that function draw it again there.
 * Paper Figs. 18-20 and 24-32 (the recorded EEG-1, EOG-1 and EMG-1 signals, their PSDs and bispectra): each image is
   cut into its plots, the bispectra at the white gaps between them.  In Figs. 18-20 the PSD's axis label touches the
   signal plot and the signal plot's last tick label runs under it, so the cut follows the signal plot's right frame
@@ -73,8 +76,38 @@ SHEETS = {
         (2, "fig31_d_record", WIDE, "`fig31` (d) the self-test record of the in-fabric generator (first 160 samples)"),
         (3, "fig31_e_spectrum", WIDE, "`fig31` (e) its spectrum: exact Welch average, floating-point six-tap merge and the model's words"),
     ]),
+    "fig32": ("make_hw_figures", [
+        (1, "fig32_a_psd_logic_map", (7.3, 4.7), "`fig32` (a): where the LUTs of the PSD top level go, block by block (Yosys, 7-series cells, WL = 12; "
+                                                    "tile area = LUTs, hatched: LUT-RAM and shift registers)"),
+        (4, "fig32_d_dsp_or_luts", (5.0, 4.2), "`fig32` (d): LUTs per block with the multipliers on DSP48E1 slices and with -nodsp"),
+    ]),
+    "fig33": ("make_hw_figures", [
+        (1, "fig33_a_psd_luts_wl", (6.0, 4.2), "`fig33` (a): LUTs of the PSD top level against word length, by block (×: multiplier squarer)"),
+        (4, "fig33_d_fft_crossbar", (7.3, 4.6), "`fig33` (d): the FFT core alone at WL = 8 to 16; the crossbar block is a sawtooth, "
+                                                  "the same crossbar written as multiplexers (triangles) is not"),
+    ]),
+    "fig34": ("make_hw_figures", [
+        (1, "fig34_a_fmax", (4.9, 4.4), "`fig34` (a): maximum clock frequency of each routed block on an ECP5 (nextpnr; triangles: the multiplexer crossbar)"),
+        (2, "fig34_b_critical_path", (7.3, 4.6), "`fig34` (b): the critical path of the FFT core at WL = 12, step by step"),
+        (4, "fig34_d_ecp5_share", (5.2, 4.4), "`fig34` (d): share of the LFE5U-85F that the blocks use; the PSD top level needs 130 % of the 18 × 18 multipliers"),
+        (5, "fig34_e_throughput", (5.2, 4.4), "`fig34` (e): input samples per second at the routed clock (derived: measured cycles × routed Fmax)"),
+    ]),
+    "fig35": ("make_hw_figures", [
+        (1, "fig35_a_psd_timeline", (7.3, 2.5), "`fig35` (a): the states of one PSD run (WL = 12): the engine takes 97 % of the clock cycles"),
+        (5, "fig35_e_engine_schedule", (5.2, 4.6), "`fig35` (e): clock cycles per bin and segment of the PSD engine, by stage"),
+        (6, "fig35_f_cycles_per_sample", (5.2, 4.8), "`fig35` (f): clock cycles per input sample with the pipeline full (derived from the measured states)"),
+    ]),
+    "fig36": ("make_hw_figures", [
+        (1, "fig36_a_psd_activity", (5.3, 3.6), "`fig36` (a): toggles per clock cycle of each block over one PSD run, under its state lanes"),
+        (5, "fig36_c_activity_by_state", (5.0, 6.0), "`fig36` (c): toggles per clock cycle of each block in each state of the PSD run"),
+    ]),
+    "fig37": ("make_hw_figures", [
+        (2, "fig37_b_paper_power", (6.0, 4.4), "`fig37` (b): power against throughput as printed in Table 9 of the paper (paper-reported, hollow marks)"),
+    ]),
 }
-COLOURBAR = {"fig13": 13}  # axes index of the colour bar that the maps of the sheet share
+#: axes index of the colour bar that the maps of the sheet share, and its label
+COLOURBAR = {"fig13": (13, "dB relative to the peak"), "fig36": (2, "toggles per cycle")}
+REDRAW_K = TICK_PT / 6.2  # type scale of a redrawn plot: the sheets' tick labels are 6.2 pt
 
 
 def _own_y_axis(ax) -> None:
@@ -153,8 +186,9 @@ def _scale(ax, k: float) -> None:
                   labelspacing=leg.labelspacing, columnspacing=leg.columnspacing, markerscale=leg.markerscale)
 
 
-def _draw_single(d, ax, box, out: Path, cbar=None) -> tuple[int, int]:
-    """Show only ``ax`` (and ``cbar``) on the sheet's figure at README size and write it; returns the PNG size."""
+def _draw_single(d, ax, box, out: Path, cbar=None, prepare=None) -> tuple[int, int]:
+    """Show only ``ax`` (and ``cbar``) on the sheet's figure at README size and write it; returns the PNG size.
+    ``prepare`` runs once the axes has its README size, before the figure is written (a redraw)."""
     fig = d.fig
     for a in fig.axes:
         a.set_visible(False)
@@ -168,12 +202,19 @@ def _draw_single(d, ax, box, out: Path, cbar=None) -> tuple[int, int]:
     if cbar is not None:
         cbar.set_position([(left + w + 0.22) / fw, bottom / fh, 0.24 / fw, h / fh])
         cbar.set_visible(True)
+    if prepare is not None:
+        prepare()
     fig.savefig(out, dpi=DPI, facecolor="#ffffff", bbox_inches="tight", pad_inches=0.1)
     ax.set_visible(False)
     if cbar is not None:
         cbar.set_visible(False)
     with Image.open(out) as im:
         return im.size
+
+
+def _uses_cbar(name: str) -> bool:
+    """The colour bar goes with the maps of fig13 and the activity plots of fig36, not with the other plots of a sheet."""
+    return name.startswith("fig13_") or name.startswith("fig36_")
 
 
 def sheet_hook(manifest: list):
@@ -184,16 +225,19 @@ def sheet_hook(manifest: list):
         axes = d.fig.axes
         cbar = None
         if pre in COLOURBAR:
-            cbar = axes[COLOURBAR[pre]]
+            cbar = axes[COLOURBAR[pre][0]]
             _scale(cbar, TICK_PT / _tick_pt(cbar))
-            cbar.set_ylabel("dB relative to the peak", fontsize=TICK_PT, labelpad=6)
+            cbar.set_ylabel(COLOURBAR[pre][1], fontsize=TICK_PT, labelpad=6)
         for idx, name, box, caption in SHEETS[pre][1]:
             ax = axes[idx]
             if name in FIXES:
                 FIXES[name](ax)
-            _scale(ax, TICK_PT / _tick_pt(ax))
+            redraw = getattr(ax, "_redraw", None)
+            if redraw is None:
+                _scale(ax, TICK_PT / _tick_pt(ax))
             out = PANELS / f"{name}.png"
-            w, h = _draw_single(d, ax, box, out, cbar if pre in COLOURBAR else None)
+            prepare = (lambda ax=ax, redraw=redraw: redraw(ax, REDRAW_K)) if redraw else None
+            w, h = _draw_single(d, ax, box, out, cbar if pre in COLOURBAR and _uses_cbar(name) else None, prepare)
             manifest.append(dict(file=out.relative_to(ROOT).as_posix(), source=f"docs/figures/{stem.name}.png", caption=caption,
                                  width=int(round(w * 100 / DPI)), height=int(round(h * 100 / DPI))))
             print(f"wrote {out.relative_to(ROOT)}")

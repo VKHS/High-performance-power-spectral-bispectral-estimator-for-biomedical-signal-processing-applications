@@ -1,0 +1,160 @@
+Info: [  7018,   8070) |***************************************************+
+Info: [  8070,   9122) |************************************************************ 
+Info: Checksum: 0x2423a9a3
+Info: Routing globals...
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 36220 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info: Routing complete.
+Info: Router1 time 53.35s
+Info: Checksum: 0x231706e6
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info: curr total
+Info:  5.8  5.8  Source g_bank[7].u_ram.mem.0.0.DOB1
+Info:  1.1  6.9    Net g_bank[7].u_ram.mem.0.0_DOB14[19] budget 0.100000 ns (73,22) -> (73,24)
+Info:                Sink g_bank[7].u_ram.mem.0.0_DOB1_LUT4_B.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  7.2  Source g_bank[7].u_ram.mem.0.0_DOB1_LUT4_B.F
+Info:  2.3  9.5    Net g_bank[7].u_ram.mem.0.0_DOB1_LUT4_B_Z[0] budget 0.099000 ns (73,24) -> (62,30)
+Info:                Sink g_bank[7].u_ram.mem.0.0_DOB1_LUT4_B_Z_LUT4_B_1.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  9.7  Source g_bank[7].u_ram.mem.0.0_DOB1_LUT4_B_Z_LUT4_B_1.F
+Info:  1.3 11.0    Net g_bank[5].u_ram.mem.0.0_DOB1_LUT4_B_Z_LUT4_B_1_Z[1] budget 0.099000 ns (62,30) -> (56,30)
+Info:                Sink u_bf.xr_LUT4_Z_76_B_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 11.2  Source u_bf.xr_LUT4_Z_76_B_LUT4_Z.F
+Info:  0.6 11.8    Net u_bf.xr_LUT4_Z_76_B[0] budget 0.099000 ns (56,30) -> (56,30)
+Info:                Sink u_bf.xr_LUT4_Z_76.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 12.1  Source u_bf.xr_LUT4_Z_76.F
+Info:  1.4 13.5    Net bf_xr[115] budget 0.099000 ns (56,30) -> (51,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_3$CCU2_COMB1.B
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:21.28-21.30
+Info:  0.4 13.9  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0 13.9    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_4_COUT[2] budget 0.000000 ns (51,29) -> (51,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:59.17-59.22
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 14.0  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0 14.0    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_2$CCU2_FCI_INT budget 0.000000 ns (51,29) -> (51,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0 14.0  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0 14.0    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_4_COUT[4] budget 0.000000 ns (51,29) -> (52,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:59.17-59.22
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 14.1  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0 14.1    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_1$CCU2_FCI_INT budget 0.000000 ns (52,29) -> (52,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0 14.1  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0 14.1    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_4_COUT[6] budget 0.000000 ns (52,29) -> (52,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:59.17-59.22
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 14.2  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0 14.2    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0$CCU2_FCI_INT budget 0.000000 ns (52,29) -> (52,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.4 14.6  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0$CCU2_COMB1.F
+Info:  1.3 15.9    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0[9] budget 0.099000 ns (52,29) -> (49,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.B
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:59.17-59.22
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:65.27-65.29
+Info:  0.4 16.4  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0 16.4    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_4_COUT[9] budget 0.000000 ns (49,29) -> (49,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_7$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:60.28-60.33
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.4  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_7$CCU2_COMB0.FCO
+Info:  0.0 16.4    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_7$CCU2_FCI_INT budget 0.000000 ns (49,29) -> (49,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_7$CCU2_COMB1.FCI
+Info:  0.0 16.4  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_7$CCU2_COMB1.FCO
+Info:  0.0 16.4    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_4_COUT[11] budget 0.000000 ns (49,29) -> (49,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_6$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:60.28-60.33
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.5  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_6$CCU2_COMB0.FCO
+Info:  0.0 16.5    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_6$CCU2_FCI_INT budget 0.000000 ns (49,29) -> (49,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_6$CCU2_COMB1.FCI
+Info:  0.0 16.5  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_6$CCU2_COMB1.FCO
+Info:  0.0 16.5    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_4_COUT[13] budget 0.000000 ns (49,29) -> (50,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:60.28-60.33
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.6  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_COMB0.FCO
+Info:  0.0 16.6    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_FCI_INT budget 0.000000 ns (50,29) -> (50,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_COMB1.FCI
+Info:  0.0 16.6  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_COMB1.FCO
+Info:  0.0 16.6    Net u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_4_COUT[15] budget 0.000000 ns (50,29) -> (50,29)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_4$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:60.28-60.33
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4 17.0  Source u_bf.d1r_TRELLIS_FF_Q_DI_CCU2C_S0_4$CCU2_COMB0.F
+Info:  1.2 18.2    Net u_bf.d1r_TRELLIS_FF_Q_DI[16] budget 0.099000 ns (50,29) -> (49,30)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_7_DI_LUT4_Z.D
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:60.28-60.33
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2 18.4  Source u_bf.d1r_TRELLIS_FF_Q_7_DI_LUT4_Z.F
+Info:  0.1 18.5    Net u_bf.d1r_TRELLIS_FF_Q_7_DI budget 0.099000 ns (49,30) -> (49,30)
+Info:                Sink u_bf.d1r_TRELLIS_FF_Q_7.DI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:79.5-86.8
+Info:  0.0 18.5  Setup u_bf.d1r_TRELLIS_FF_Q_7.DI
+Info: 9.2 ns logic, 9.4 ns routing
+
+Warning: Max frequency for clock 'clk': 53.98 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 13 endpoint(s)
+Info:          + represents [1,13) endpoint(s)
+Info: [ -8527,  -7647) |***************+
+Info: [ -7647,  -6767) |************************+
+Info: [ -6767,  -5887) |******************+
+Info: [ -5887,  -5007) |******+
+Info: [ -5007,  -4127) |*************+
+Info: [ -4127,  -3247) |******************+
+Info: [ -3247,  -2367) |**********+
+Info: [ -2367,  -1487) |*********************+
+Info: [ -1487,   -607) |*************+
+Info: [  -607,    273) |******+
+Info: [   273,   1153) |*******+
+Info: [  1153,   2033) |***********+
+Info: [  2033,   2913) |*************************+
+Info: [  2913,   3793) |******+
+Info: [  3793,   4673) |**+
+Info: [  4673,   5553) |**+
+Info: [  5553,   6433) |******+
+Info: [  6433,   7313) |**************************+
+Info: [  7313,   8193) |*********************************************************+
+Info: [  8193,   9073) |************************************************************ 
+1 warning, 0 errors
+
+Info: Program finished normally.

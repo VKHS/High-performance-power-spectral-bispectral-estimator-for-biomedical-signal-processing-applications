@@ -55,13 +55,13 @@ lives in this repository. Columns: **Model** = `python/btpsd`, **RTL** = `rtl/` 
 | 6 | CRU coefficients | `data/table6_printed.csv`; erratum 10; the ROM of the repository is generated (`data/cru_rom_generated.csv`) |
 | 7 | test-bench data codes | `data/paper_table7_*` |
 | 8 | SQNR at WL = 10 | `data/paper_table8_*`; model counterpart `results/model_sqnr_wl10_synthetic.csv`; erratum 12 (empty columns) |
-| 9 | FPGA comparison | `data/paper_table9_*`; no synthesis result of this repository exists |
+| 9 | FPGA comparison | `data/paper_table9_*`, drawn in `fig37` (paper-reported only); the open-source synthesis and place-and-route runs of this repository's RTL are in `docs/HARDWARE.md` and are not comparable with it |
 | 10 | bispectrum SQNR | `data/paper_table10_*`; model counterpart `results/bispectrum_sqnr_vs_wordlength.csv` |
 
 ## Figures
 
 The paper's 32 figures are in `docs/paper_figures/`; the manifest there names, for each figure, the page and the
-counterpart drawn in this repository. The 31 sheets of `docs/figures/` are drawn from the model, from the Verilog sources
+counterpart drawn in this repository. The 37 sheets of `docs/figures/` are drawn from the model, from the Verilog sources
 and from the simulation traces; `docs/figures/README.md` lists them with their scripts and their data basis.
 
 ## Beyond the paper: the RTL

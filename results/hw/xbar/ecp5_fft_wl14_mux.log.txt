@@ -1,0 +1,160 @@
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.3  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB0.FCO
+Info:  0.0 17.3    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_3$CCU2_FCI_INT budget 0.000000 ns (10,36) -> (10,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB1.FCI
+Info:  0.0 17.3  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0 17.3    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[3] budget 0.000000 ns (10,36) -> (10,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.3  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0 17.3    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_2$CCU2_FCI_INT budget 0.000000 ns (10,36) -> (10,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0 17.3  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0 17.3    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[5] budget 0.000000 ns (10,36) -> (11,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.4  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0 17.4    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_1$CCU2_FCI_INT budget 0.000000 ns (11,36) -> (11,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0 17.4  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0 17.4    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[7] budget 0.000000 ns (11,36) -> (11,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.5  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0 17.5    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0$CCU2_FCI_INT budget 0.000000 ns (11,36) -> (11,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0 17.5  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0 17.5    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[9] budget 0.000000 ns (11,36) -> (11,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_10$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.5  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_10$CCU2_COMB0.FCO
+Info:  0.0 17.5    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_10$CCU2_FCI_INT budget 0.000000 ns (11,36) -> (11,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_10$CCU2_COMB1.FCI
+Info:  0.0 17.5  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_10$CCU2_COMB1.FCO
+Info:  0.0 17.5    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[11] budget 0.000000 ns (11,36) -> (11,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_9$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.6  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_9$CCU2_COMB0.FCO
+Info:  0.0 17.6    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_9$CCU2_FCI_INT budget 0.000000 ns (11,36) -> (11,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_9$CCU2_COMB1.FCI
+Info:  0.0 17.6  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_9$CCU2_COMB1.FCO
+Info:  0.0 17.6    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[13] budget 0.000000 ns (11,36) -> (12,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_8$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.7  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_8$CCU2_COMB0.FCO
+Info:  0.0 17.7    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_8$CCU2_FCI_INT budget 0.000000 ns (12,36) -> (12,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_8$CCU2_COMB1.FCI
+Info:  0.0 17.7  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_8$CCU2_COMB1.FCO
+Info:  0.0 17.7    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[15] budget 0.000000 ns (12,36) -> (12,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_7$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.8  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_7$CCU2_COMB0.FCO
+Info:  0.0 17.8    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_7$CCU2_FCI_INT budget 0.000000 ns (12,36) -> (12,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_7$CCU2_COMB1.FCI
+Info:  0.0 17.8  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_7$CCU2_COMB1.FCO
+Info:  0.0 17.8    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[17] budget 0.000000 ns (12,36) -> (12,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_6$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.8  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_6$CCU2_COMB0.FCO
+Info:  0.0 17.8    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_6$CCU2_FCI_INT budget 0.000000 ns (12,36) -> (12,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_6$CCU2_COMB1.FCI
+Info:  0.0 17.8  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_6$CCU2_COMB1.FCO
+Info:  0.0 17.8    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[19] budget 0.000000 ns (12,36) -> (12,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_5$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.9  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_5$CCU2_COMB0.FCO
+Info:  0.0 17.9    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_5$CCU2_FCI_INT budget 0.000000 ns (12,36) -> (12,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_5$CCU2_COMB1.FCI
+Info:  0.0 17.9  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_5$CCU2_COMB1.FCO
+Info:  0.0 17.9    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4_COUT[21] budget 0.000000 ns (12,36) -> (13,36)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4 18.3  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B_CCU2C_S0_4$CCU2_COMB0.F
+Info:  0.9 19.3    Net u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_B[22] budget -0.343000 ns (13,36) -> (14,37)
+Info:                Sink u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_1.B
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.41-56.52
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2 19.5  Source u_bf.g_tw[2].u_tw.yr_c_LUT4_Z_1.F
+Info:  0.1 19.7    Net u_bf.g_tw[2].u_tw.yr_c[22] budget -0.343000 ns (14,37) -> (14,37)
+Info:                Sink u_bf.g_tw[2].u_tw.y2r_TRELLIS_FF_Q_1.DI
+Info:                Defined in:
+Info:                  sim/work/xbar/fft512_mem.v:234.44-235.79
+Info:                  rtl/cru_rotate.v:56.26-56.30
+Info:                  rtl/r8_butterfly.v:146.50-150.59
+Info:  0.0 19.7  Setup u_bf.g_tw[2].u_tw.y2r_TRELLIS_FF_Q_1.DI
+Info: 11.4 ns logic, 8.3 ns routing
+
+Warning: Max frequency for clock 'clk': 50.87 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 15 endpoint(s)
+Info:          + represents [1,15) endpoint(s)
+Info: [ -9657,  -8721) |*+
+Info: [ -8721,  -7785) |*******+
+Info: [ -7785,  -6849) |******************+
+Info: [ -6849,  -5913) |***********+
+Info: [ -5913,  -4977) |**********+
+Info: [ -4977,  -4041) |**************+
+Info: [ -4041,  -3105) |*******************+
+Info: [ -3105,  -2169) |*****************+
+Info: [ -2169,  -1233) |*******+
+Info: [ -1233,   -297) |********+
+Info: [  -297,    639) |*****+
+Info: [   639,   1575) |*******+
+Info: [  1575,   2511) |****************+
+Info: [  2511,   3447) |************+
+Info: [  3447,   4383) |**+
+Info: [  4383,   5319) |**+
+Info: [  5319,   6255) |*********+
+Info: [  6255,   7191) |*************************+
+Info: [  7191,   8127) |************************+
+Info: [  8127,   9063) |************************************************************ 
+1 warning, 0 errors
+
+Info: Program finished normally.

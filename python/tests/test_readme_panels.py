@@ -29,7 +29,7 @@ def test_manifest_lists_exactly_the_panels_the_script_makes():
     sheet_stems = [name for _, panels in mp.SHEETS.values() for _, name, _, _ in panels]
     paper_stems = [stem for plots in mp.paper_specs().values() for stem, _ in plots]
     assert sorted(_stem(m) for m in MANIFEST) == sorted(sheet_stems + paper_stems)
-    assert len(sheet_stems) == 28 and len(paper_stems) == 3 * 2 + 9 * 3
+    assert len(sheet_stems) == 28 + 14 and len(paper_stems) == 3 * 2 + 9 * 3  # 14 plots of the hardware sheets fig32 to fig37
     on_disk = sorted(p.relative_to(ROOT).as_posix() for d in (mp.PANELS, mp.PAPER_PANELS) for p in d.iterdir() if p.name != "manifest.json")
     assert on_disk == sorted(m["file"] for m in MANIFEST)
 
@@ -58,7 +58,7 @@ def test_readme_shows_every_panel_with_its_caption_one_per_row(entry):
 def test_every_image_in_the_readme_exists_and_none_shares_a_row():
     paths = [p for p in re.findall(r"!\[[^\]]*\]\(([^)]+\.(?:png|jpg|svg))\)", README) if not p.startswith("http")]
     paths += re.findall(r'<img src="([^"]+)"', README)
-    assert len(paths) == len(set(paths)) == 23 + 61  # 23 sheets, 61 large single plots
+    assert len(paths) == len(set(paths)) == 29 + 75  # 29 sheets, 75 large single plots
     for p in paths:
         assert (ROOT / p).is_file(), p
     for line in README.splitlines():
@@ -98,6 +98,16 @@ def test_paper_signal_figures_are_cut_along_the_signal_plot_frame():
         assert rows.size == 0 or rows.min() > 0.75 * lf.shape[0], n
 
 
+def test_hardware_plots_redrawn_at_readme_size_keep_their_type_scale():
+    # the treemaps, timelines, ladder and activity plots are drawn again at README size by their own function
+    redrawn = {"fig32_a_psd_logic_map", "fig34_b_critical_path", "fig35_a_psd_timeline", "fig36_a_psd_activity"}
+    by_name = {_stem(m): m for m in MANIFEST}
+    assert redrawn <= set(by_name)
+    assert abs(mp.REDRAW_K - mp.TICK_PT / 6.2) < 1e-12
+    for name in redrawn:
+        assert by_name[name]["source"].startswith("docs/figures/fig3")
+
+
 def test_the_save_hook_takes_the_sheet_and_writes_nothing(tmp_path):
     assert viz.SAVE_HOOK is None
     seen = []
@@ -121,5 +131,6 @@ def test_the_repository_names_one_author():
     assert "preferred-citation" not in cff, "GitHub would show the article, with its co-author, as the repository's citation"
     assert refs.startswith("  - type: article\n") and 'doi: "10.1016/j.vlsi.2024.102241"' in refs
     assert "Author of this repository: Abdolvahab Khalili Sadaghiani" in README
-    assert re.search(r'(?m)^repository-code: "https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-'
-                     r'for-biomedical-signal-processing-applications-u"$', top)
+    # the citation points at the same repository as the CI badge of the README
+    badge = re.search(r"\(https://github.com/([^/]+/[^/]+)/actions/workflows/ci.yml/badge.svg\)", README).group(1)
+    assert re.search(rf'(?m)^repository-code: "https://github.com/{re.escape(badge)}"$', top)

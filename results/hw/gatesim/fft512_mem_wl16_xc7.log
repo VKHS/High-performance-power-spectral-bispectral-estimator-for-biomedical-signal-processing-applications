@@ -1,0 +1,46 @@
+# gate-level simulation of fft512_mem (WL = 16, ROUND = 1); written by python/scripts/run_hw_gatesim.py
+# Yosys 0.33 (git sha1 2584903a060)
+# Icarus Verilog version 12.0 (stable) ()
+# netlist: synth_xilinx -family xc7 -noiopad -flatten, 8762 cells, sha256 869e01ce71f34eaae450ca3aa8cc49a144a01a49729366b7f7436a196b141f72
+# models: share/yosys/xilinx/cells_sim.v; testbench: tb/tb_fft512_mem.v without the trace line and the parameter list
+
+## netlist statistics (yosys stat -tech xilinx)
+10. Printing statistics.
+
+=== fft512_mem ===
+
+   Number of wires:               3808
+   Number of wire bits:          37730
+   Number of public wires:         594
+   Number of public wire bits:   10266
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               8762
+     BUFG                            1
+     CARRY4                       1091
+     DSP48E1                        82
+     FDCE                           22
+     FDRE                         1097
+     FDSE                          306
+     INV                           997
+     LUT1                           19
+     LUT2                         1080
+     LUT3                         1025
+     LUT4                          296
+     LUT5                          395
+     LUT6                         1870
+     MUXF7                         123
+     MUXF8                          27
+     RAM64M                         88
+     SRL16E                        243
+
+   Estimated number of LCs:       3586
+
+## simulator output
+chunk 0: transform took 207 cycles from the start edge to done (= model: 4 stall cycles included)
+chunk 1: transform took 207 cycles from the start edge to done (= model: 4 stall cycles included)
+chunk 2: transform took 207 cycles from the start edge to done (= model: 4 stall cycles included)
+chunk 3: transform took 207 cycles from the start edge to done (= model: 4 stall cycles included)
+TB_RESULT: PASS tb_fft512_mem (4 chunks)
+sim/work/gatesim/tb_fft512_mem_gl.v:87: $finish called at 49450000 (1ps)

@@ -1,0 +1,324 @@
+
+12. Printing statistics.
+
+=== $paramod$2a72569cc0a714aa00f8ff704dd62ef98582aff4\ram_1r1w ===
+
+   Number of wires:                 12
+   Number of wire bits:            222
+   Number of public wires:           6
+   Number of public wire bits:      42
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     RAMB18E1                        1
+
+   Estimated number of LCs:          0
+
+=== $paramod$3e01557a414eea3d8e539996f02ec9f3edcc0cb8\ram_1r1w ===
+
+   Number of wires:                 12
+   Number of wire bits:            306
+   Number of public wires:           6
+   Number of public wire bits:      90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     RAMB36E1                        1
+
+   Estimated number of LCs:          0
+
+=== $paramod$475a8a3781daedd706d35a8b2822cdd8fcefe962\delay_line ===
+
+   Number of wires:                  4
+   Number of wire bits:             28
+   Number of public wires:           4
+   Number of public wire bits:      28
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  9
+     FDRE                            9
+
+   Estimated number of LCs:          0
+
+=== $paramod$7420266ccb72e02c3f7ab270cc1ab8594f080f4f\delay_line ===
+
+   Number of wires:                  4
+   Number of wire bits:            361
+   Number of public wires:           4
+   Number of public wire bits:     361
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                120
+     SRL16E                        120
+
+   Estimated number of LCs:          0
+
+=== $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\cru_rotate ===
+
+   Number of wires:               2163
+   Number of wire bits:           7149
+   Number of public wires:          41
+   Number of public wire bits:     654
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3879
+     CARRY4                         92
+     FDRE                          165
+     FDSE                           22
+     INV                           102
+     LUT2                          233
+     LUT3                          154
+     LUT4                          142
+     LUT5                          162
+     LUT6                         2004
+     MUXF7                         590
+     MUXF8                         210
+     SRL16E                          2
+     cru_rom                         1
+
+   Estimated number of LCs:       2462
+
+=== $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\fft512_mem ===
+
+   Number of wires:               1473
+   Number of wire bits:           8359
+   Number of public wires:         192
+   Number of public wire bits:    1708
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3978
+     $paramod$475a8a3781daedd706d35a8b2822cdd8fcefe962\delay_line      1
+     $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\r8_butterfly      1
+     $paramod$875b9aeb7da6795d6fa59de9e0cc469a1abb9952\ram_1r1w      8
+     $paramod$94fbe6f4245241a217ad6ef65181facf45a28b33\delay_line      1
+     CARRY4                         70
+     FDCE                           22
+     FDRE                            3
+     INV                            45
+     LUT2                           79
+     LUT3                          774
+     LUT4                           34
+     LUT5                          548
+     LUT6                         2392
+
+   Estimated number of LCs:       3748
+
+=== $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\r8_butterfly ===
+
+   Number of wires:                407
+   Number of wire bits:           5953
+   Number of public wires:          25
+   Number of public wire bits:    1197
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1951
+     $paramod$7420266ccb72e02c3f7ab270cc1ab8594f080f4f\delay_line      1
+     $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\cru_rotate     10
+     $paramod$b620cc453b608181639c661e8aaf75d761fc24b6\delay_line      1
+     $paramod$bc2868ba314d23e9bece133c523c49eaa68d3405\delay_line      1
+     CARRY4                        198
+     FDRE                          384
+     INV                           238
+     LUT2                          226
+     LUT3                          650
+     LUT4                            2
+     LUT5                          110
+     LUT6                          108
+     MUXF7                          22
+
+   Estimated number of LCs:        870
+
+=== $paramod$875b9aeb7da6795d6fa59de9e0cc469a1abb9952\ram_1r1w ===
+
+   Number of wires:                  7
+   Number of wire bits:             86
+   Number of public wires:           6
+   Number of public wire bits:      62
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 32
+     FDRE                           24
+     RAM64M                          8
+
+   Estimated number of LCs:          0
+
+=== $paramod$94fbe6f4245241a217ad6ef65181facf45a28b33\delay_line ===
+
+   Number of wires:                  4
+   Number of wire bits:             28
+   Number of public wires:           4
+   Number of public wire bits:      28
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  9
+     SRL16E                          9
+
+   Estimated number of LCs:          0
+
+=== $paramod$acc58219e9579f3e7bf44411ab881749d684fb9c\bispectrum_engine ===
+
+   Number of wires:               4651
+   Number of wire bits:          12366
+   Number of public wires:          54
+   Number of public wire bits:     808
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7762
+     $paramod$3e01557a414eea3d8e539996f02ec9f3edcc0cb8\ram_1r1w      2
+     $paramod$be6156d6ba7de95126e2aee12cd5ff80412d9f9e\ram_1r1w      2
+     CARRY4                        100
+     FDCE                          321
+     INV                           340
+     LUT1                            4
+     LUT2                          494
+     LUT3                          561
+     LUT4                          461
+     LUT5                          698
+     LUT6                         3306
+     MUXF7                        1135
+     MUXF8                         338
+
+   Estimated number of LCs:       5026
+
+=== $paramod$b620cc453b608181639c661e8aaf75d761fc24b6\delay_line ===
+
+   Number of wires:                  4
+   Number of wire bits:            211
+   Number of public wires:           4
+   Number of public wire bits:     211
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 70
+     SRL16E                         70
+
+   Estimated number of LCs:          0
+
+=== $paramod$bc2868ba314d23e9bece133c523c49eaa68d3405\delay_line ===
+
+   Number of wires:                  4
+   Number of wire bits:             73
+   Number of public wires:           4
+   Number of public wire bits:      73
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 24
+     SRL16E                         24
+
+   Estimated number of LCs:          0
+
+=== $paramod$be6156d6ba7de95126e2aee12cd5ff80412d9f9e\ram_1r1w ===
+
+   Number of wires:                  7
+   Number of wire bits:            104
+   Number of public wires:           6
+   Number of public wire bits:      68
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  1
+     RAMB18E1                        1
+
+   Estimated number of LCs:          0
+
+=== bt_bispectrum_top ===
+
+   Number of wires:                116
+   Number of wire bits:            409
+   Number of public wires:          28
+   Number of public wire bits:     187
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                145
+     $paramod$2a72569cc0a714aa00f8ff704dd62ef98582aff4\ram_1r1w      1
+     $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\fft512_mem      1
+     $paramod$acc58219e9579f3e7bf44411ab881749d684fb9c\bispectrum_engine      1
+     BUFG                            1
+     CARRY4                          6
+     FDCE                           35
+     FDPE                            2
+     INV                            39
+     LUT2                           17
+     LUT3                           22
+     LUT5                           13
+     LUT6                            7
+
+   Estimated number of LCs:         42
+
+=== cru_rom ===
+
+   Number of wires:                142
+   Number of wire bits:            177
+   Number of public wires:           4
+   Number of public wire bits:      39
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                169
+     LUT5                            1
+     LUT6                           75
+     MUXF7                          62
+     MUXF8                          31
+
+   Estimated number of LCs:         76
+
+=== design hierarchy ===
+
+   bt_bispectrum_top                 1
+     $paramod$2a72569cc0a714aa00f8ff704dd62ef98582aff4\ram_1r1w      1
+     $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\fft512_mem      1
+       $paramod$475a8a3781daedd706d35a8b2822cdd8fcefe962\delay_line      1
+       $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\r8_butterfly      1
+         $paramod$7420266ccb72e02c3f7ab270cc1ab8594f080f4f\delay_line      1
+         $paramod$77cee610ce3fe1b968315466a3310ccf92bfe27b\cru_rotate     10
+           cru_rom                   1
+         $paramod$b620cc453b608181639c661e8aaf75d761fc24b6\delay_line      1
+         $paramod$bc2868ba314d23e9bece133c523c49eaa68d3405\delay_line      1
+       $paramod$875b9aeb7da6795d6fa59de9e0cc469a1abb9952\ram_1r1w      8
+       $paramod$94fbe6f4245241a217ad6ef65181facf45a28b33\delay_line      1
+     $paramod$acc58219e9579f3e7bf44411ab881749d684fb9c\bispectrum_engine      1
+       $paramod$3e01557a414eea3d8e539996f02ec9f3edcc0cb8\ram_1r1w      2
+       $paramod$be6156d6ba7de95126e2aee12cd5ff80412d9f9e\ram_1r1w      2
+
+   Number of wires:              29823
+   Number of wire bits:         102778
+   Number of public wires:         847
+   Number of public wire bits:   12385
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              54768
+     BUFG                            1
+     CARRY4                       1294
+     FDCE                          378
+     FDPE                            2
+     FDRE                         2238
+     FDSE                          220
+     INV                          1682
+     LUT1                            4
+     LUT2                         3146
+     LUT3                         3547
+     LUT4                         1917
+     LUT5                         2999
+     LUT6                        26603
+     MUXF7                        7677
+     MUXF8                        2748
+     RAM64M                         64
+     RAMB18E1                        3
+     RAMB36E1                        2
+     SRL16E                        243
+
+   Estimated number of LCs:      35066
+

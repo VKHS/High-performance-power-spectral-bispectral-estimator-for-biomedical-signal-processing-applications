@@ -1,0 +1,160 @@
+Info: HeAP Placer Time: 30.97s
+Info:   of which solving equations: 19.47s
+Info:   of which spreading cells: 2.72s
+Info:   of which strict legalisation: 1.21s
+
+Info: Running simulated annealing placer for refinement.
+Info: SA placement time 108.81s
+
+Info: Max frequency for clock 'clk': 38.97 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 30 endpoint(s)
+Info:          + represents [1,30) endpoint(s)
+Info: [-15659, -14407) |*+
+Info: [-14407, -13155) |****+
+Info: [-13155, -11903) |*********+
+Info: [-11903, -10651) |********+
+Info: [-10651,  -9399) |**+
+Info: [ -9399,  -8147) |**+
+Info: [ -8147,  -6895) |****+
+Info: [ -6895,  -5643) |***+
+Info: [ -5643,  -4391) |**+
+Info: [ -4391,  -3139) |******+
+Info: [ -3139,  -1887) |*************+
+Info: [ -1887,   -635) |**********+
+Info: [  -635,    617) |********+
+Info: [   617,   1869) |*********+
+Info: [  1869,   3121) |***********************+
+Info: [  3121,   4373) |************************************************************ 
+Info: [  4373,   5625) |*************************************************+
+Info: [  5625,   6877) |************+
+Info: [  6877,   8129) |*****+
+Info: [  8129,   9381) |******************************+
+Info: Checksum: 0xd045adf7
+Info: Routing globals...
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 64057 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info: Routing complete.
+Info: Router1 time 136.42s
+Info: Checksum: 0xb603bb70
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info: curr total
+Info:  0.4  0.4  Source u_meta1.sr[0]_TRELLIS_FF_Q_4.Q
+Info:  0.6  1.0    Net b1[3] budget 0.230000 ns (16,43) -> (16,43)
+Info:                Sink g_slot[4].bk_LUT4_Z_B_LUT4_Z.D
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:144.33-144.88
+Info:                  rtl/delay_line.v:7.20-7.21
+Info:  0.2  1.2  Source g_slot[4].bk_LUT4_Z_B_LUT4_Z.F
+Info:  0.5  1.6    Net g_slot[4].bk_LUT4_Z_B[0] budget 0.230000 ns (16,43) -> (16,43)
+Info:                Sink g_slot[4].bk_LUT4_Z.B
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  1.8  Source g_slot[4].bk_LUT4_Z.F
+Info:  0.2  2.0    Net g_slot[4].bk[2] budget 0.230000 ns (16,43) -> (16,43)
+Info:                Sink g_slot[7].bk_LUT4_Z.D
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:189.27-189.29
+Info:  0.2  2.2  Source g_slot[7].bk_LUT4_Z.F
+Info:  2.6  4.8    Net g_slot[7].bk[2] budget 0.230000 ns (16,43) -> (49,58)
+Info:                Sink g_slot[7].bk_MULT18X18D_A2.A2
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:189.27-189.29
+Info:  3.1  7.9  Source g_slot[7].bk_MULT18X18D_A2.P1
+Info:  3.9 11.7    Net g_slot[7].bk_MULT18X18D_A2_P0[4] budget 0.343000 ns (49,58) -> (4,30)
+Info:                Sink u_bf.xr_PFUMX_Z_26_BLUT_LUT4_Z_B_PFUMX_Z_1_BLUT_LUT4_Z_C_LUT4_Z_2.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 11.9  Source u_bf.xr_PFUMX_Z_26_BLUT_LUT4_Z_B_PFUMX_Z_1_BLUT_LUT4_Z_C_LUT4_Z_2.F
+Info:  0.8 12.7    Net u_bf.xr_PFUMX_Z_26_BLUT_LUT4_Z_B_PFUMX_Z_1_BLUT_LUT4_Z_C[1] budget 0.343000 ns (4,30) -> (4,27)
+Info:                Sink u_bf.xr_PFUMX_Z_26_BLUT_LUT4_Z_B_PFUMX_Z_1_BLUT_LUT4_Z.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3 13.0  Source u_bf.xr_PFUMX_Z_26_BLUT_LUT4_Z_B_PFUMX_Z_1_BLUT_LUT4_Z.OFX
+Info:  0.6 13.6    Net u_bf.xr_PFUMX_Z_26_BLUT_LUT4_Z_B[1] budget 0.293000 ns (4,27) -> (5,30)
+Info:                Sink u_bf.xr_PFUMX_Z_26_BLUT_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3 13.9  Source u_bf.xr_PFUMX_Z_26_BLUT_LUT4_Z.OFX
+Info:  1.1 15.0    Net bf_xr[93] budget 0.261000 ns (5,30) -> (7,35)
+Info:                Sink u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0$CCU2_COMB1.B
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:21.28-21.30
+Info:  0.4 15.3  Source u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0 15.3    Net u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_4_COUT[8] budget 0.000000 ns (7,35) -> (7,35)
+Info:                Sink u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_5$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:47.17-47.22
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 15.4  Source u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_5$CCU2_COMB0.FCO
+Info:  0.0 15.4    Net u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_5$CCU2_FCI_INT budget 0.000000 ns (7,35) -> (7,35)
+Info:                Sink u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_5$CCU2_COMB1.FCI
+Info:  0.0 15.4  Source u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_5$CCU2_COMB1.FCO
+Info:  0.0 15.4    Net u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_4_COUT[10] budget 0.000000 ns (7,35) -> (7,35)
+Info:                Sink u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_4$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:47.17-47.22
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.3 15.7  Source u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0_CCU2C_S0_4$CCU2_COMB0.F
+Info:  0.9 16.6    Net u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_B0[12] budget 0.261000 ns (7,35) -> (7,32)
+Info:                Sink u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_4$CCU2_COMB0.B
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:48.28-48.33
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:32.22-32.23
+Info:  0.4 17.0  Source u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_4$CCU2_COMB0.FCO
+Info:  0.0 17.0    Net u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_4$CCU2_FCI_INT budget 0.000000 ns (7,32) -> (7,32)
+Info:                Sink u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_4$CCU2_COMB1.FCI
+Info:  0.3 17.3  Source u_bf.s1r_TRELLIS_FF_Q_DI_CCU2C_S0_4$CCU2_COMB1.F
+Info:  0.9 18.1    Net u_bf.s1r_TRELLIS_FF_Q_DI[13] budget 0.261000 ns (7,32) -> (6,31)
+Info:                Sink u_bf.s1r_TRELLIS_FF_Q_7_DI_LUT4_Z.C
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:48.28-48.33
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2 18.3  Source u_bf.s1r_TRELLIS_FF_Q_7_DI_LUT4_Z.F
+Info:  0.1 18.4    Net u_bf.s1r_TRELLIS_FF_Q_7_DI budget 0.261000 ns (6,31) -> (6,31)
+Info:                Sink u_bf.s1r_TRELLIS_FF_Q_7.DI
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:199.44-200.79
+Info:                  rtl/r8_butterfly.v:79.5-86.8
+Info:  0.0 18.4  Setup u_bf.s1r_TRELLIS_FF_Q_7.DI
+Info: 6.4 ns logic, 12.1 ns routing
+
+Warning: Max frequency for clock 'clk': 54.25 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 32 endpoint(s)
+Info:          + represents [1,32) endpoint(s)
+Info: [ -8433,  -7546) |**+
+Info: [ -7546,  -6659) |******+
+Info: [ -6659,  -5772) |*********+
+Info: [ -5772,  -4885) |*******+
+Info: [ -4885,  -3998) |****+
+Info: [ -3998,  -3111) |***+
+Info: [ -3111,  -2224) |********+
+Info: [ -2224,  -1337) |*******+
+Info: [ -1337,   -450) |*******+
+Info: [  -450,    437) |**********+
+Info: [   437,   1324) |********+
+Info: [  1324,   2211) |****+
+Info: [  2211,   3098) |*+
+Info: [  3098,   3985) |************+
+Info: [  3985,   4872) |*************************************+
+Info: [  4872,   5759) |************************************************************ 
+Info: [  5759,   6646) |*****************+
+Info: [  6646,   7533) |*****+
+Info: [  7533,   8420) |*****+
+Info: [  8420,   9307) |***************************+
+1 warning, 0 errors
+
+Info: Program finished normally.
