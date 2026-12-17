@@ -1,0 +1,9 @@
+engine,band_bins,points,gaussian_face_points,accumulator_bits,memory_bits,dp16kd_18kbit,cycles_per_frame,frames_per_s,samples_per_s,eeg_channels_at_256hz,basis
+trispectrum,16,1496,376,42,125664,7,9744.0,5283.3,1352500.0,5283.0,projected
+bispectrum,16,256,0,34,17408,1,1536.0,33516.0,8580000.0,33520.0,projected
+trispectrum,32,11440,1520,42,960960,53,70176.0,733.58,187800.0,733.6,projected
+bispectrum,32,1024,0,34,69632,4,5120.0,10055.0,2574000.0,10050.0,measured
+trispectrum,64,89440,6112,42,7512960,408,539712.0,95.384,24418.0,95.38,projected
+bispectrum,64,4096,0,34,278528,16,18432.0,2793.0,715000.0,2793.0,projected
+trispectrum,128,649703,24512,42,54575052,2961,3904360.0,13.185,3375.4,13.19,projected
+bispectrum,128,16384,0,34,1114112,61,69632.0,739.32,189260.0,739.3,projected

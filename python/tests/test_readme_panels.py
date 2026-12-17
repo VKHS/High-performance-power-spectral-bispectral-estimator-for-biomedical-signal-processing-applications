@@ -34,7 +34,8 @@ def test_manifest_lists_exactly_the_panels_the_script_makes():
     sheet_stems = [name for _, panels in mp.SHEETS.values() for _, name, _, _ in panels]
     paper_stems = [stem for plots in mp.paper_specs().values() for stem, _ in plots]
     assert sorted(_stem(m) for m in MANIFEST) == sorted(sheet_stems + paper_stems)
-    assert len(sheet_stems) == 28 + 14 and len(paper_stems) == 3 * 2 + 9 * 3  # 14 plots of the hardware sheets fig32 to fig37
+    # 14 plots of the hardware sheets fig32 to fig37, 14 of the higher-order-spectra sheets fig38 to fig45
+    assert len(sheet_stems) == 28 + 14 + 14 and len(paper_stems) == 3 * 2 + 9 * 3
     on_disk = sorted(p.relative_to(ROOT).as_posix() for d in (mp.PANELS, mp.PAPER_PANELS) for p in d.iterdir() if p.name != "manifest.json")
     assert on_disk == sorted(m["file"] for m in MANIFEST)
 
@@ -63,7 +64,7 @@ def test_readme_shows_every_panel_with_its_caption_one_per_row(entry):
 def test_every_image_in_the_readme_exists_and_none_shares_a_row():
     paths = [p for p in re.findall(r"!\[[^\]]*\]\(([^)]+\.(?:png|jpg|svg))\)", README) if not p.startswith("http")]
     paths += re.findall(r'<img src="([^"]+)"', README)
-    assert len(paths) == len(set(paths)) == 29 + 75  # 29 sheets, 75 large single plots
+    assert len(paths) == len(set(paths)) == 37 + 89  # 37 sheets, 89 large single plots
     for p in paths:
         assert (ROOT / p).is_file(), p
     for line in README.splitlines():  # the badges (remote images) share the first row; figures never share one

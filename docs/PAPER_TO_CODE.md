@@ -62,7 +62,7 @@ lives in this repository. Columns: **Model** = `python/btpsd`, **RTL** = `rtl/` 
 ## Figures
 
 The paper's 32 figures are in `docs/paper_figures/`; the manifest there names, for each figure, the page and the
-counterpart drawn in this repository. The 37 sheets of `docs/figures/` are drawn from the model, from the Verilog sources
+counterpart drawn in this repository. The 45 sheets of `docs/figures/` are drawn from the model, from the Verilog sources
 and from the simulation traces; `docs/figures/README.md` lists them with their scripts and their data basis.
 
 ## Beyond the paper: the RTL

@@ -71,3 +71,22 @@ stay in `data/paper_table9_fpga_comparison.csv`, apart from these runs, which es
 | `hw/activity/<tb>_*.csv` | the raw counts per module instance (scopes, toggles per window, write enables, phases) | `run_hw_activity.py` |
 | `hw_xbar_variant.csv`, `hw/xbar/` | the experiment of `run_hw_xbar_variant.py`: the FFT core with its bank crossbar written as multiplexers (`fft512_mem_xbar_mux.patch`), its three testbenches, its synthesis at WL 8 to 16 and its routed runs at WL 10 to 16 | `run_hw_xbar_variant.py` |
 | `hw_provenance.json` | tools and versions, commands, SHA-256 of every file above | `hw_provenance.py` |
+
+## Higher-order spectra (model, synthetic signals)
+
+The bispectrum and the trispectrum of `docs/TRISPECTRUM.md`, from `python/scripts/run_hos_experiments.py` (`make hos`, a
+few minutes); `hos_provenance.json` records the library versions, the parameters, the measured bispectrum engine that the
+projection starts from, and the SHA-256 of every file.
+
+| File | Content | Produced by |
+|---|---|---|
+| `hos_domain_counts.csv` | independent points of the power spectrum, the bispectrum and the trispectrum against the FFT size (Burnside counts and inner domains) | `exp_domain_counts` |
+| `hos_iid_levels.csv` | flat bispectrum and trispectrum levels of four i.i.d. laws against their skewness and excess kurtosis | `exp_iid_levels` |
+| `hos_resolution.csv` | error of the estimates of two linear processes against their closed forms, against the segment length | `exp_resolution` |
+| `hos_coupling.csv` | bicoherence and tricoherence at the coupling point against the number of segments, ten seeds | `exp_coupling` |
+| `hos_sqnr_vs_wordlength.csv` | bit-accurate bispectrum and trispectrum (narrow and wide partial products) against floating point, WL = 10 to 18 | `exp_sqnr` |
+| `hos_engine_projection.csv` | a trispectrum engine in the style of the RTL bispectrum engine: points, memory, cycles, channels (column `basis`: projected, or measured for the bispectrum engine's own band) | `exp_engine_projection` |
+| `hos_provenance.json` | versions, parameters, the measured anchor, SHA-256 of the files above | `provenance` |
+
+The synthetic records, reference values and golden outputs are in `data/synthetic` (`python/scripts/gen_synthetic.py`).
+

@@ -18,6 +18,10 @@ What it establishes, in order:
   reproduces the bit-accurate FFT;
 * the FFT, the PSD estimator and the bispectrum estimator agree with floating-point references to the accuracy documented in
   ``docs/``;
+* the higher-order spectra behave as the theory says: the bispectrum and the trispectrum find their phase couplings, match
+  the closed-form spectra of linear processes and the flat levels of i.i.d. noise, keep their symmetries, and the
+  bit-accurate trispectrum tracks floating point; the trispectrum's principal domain holds one point per symmetry orbit;
+* the synthetic data set ``data/synthetic`` (records, reference values, golden outputs) is what its generator makes today;
 * the Model Composer pack (``modelcomposer/``): its generated files are current, the model of the test-signal generator and of
   the record-and-replay wrapper hang together, and (with a simulator) the wrapper, the bundle, the generator and the self-test
   pass their testbenches;
@@ -51,6 +55,14 @@ FFT_SQNR_MIN_DB = 40.0
 PSD_VS_FLOAT_MIN_DB = 50.0  # quantisation only (the floating-point six-tap merge is the reference)
 PSD_VS_EXACT_MIN_DB = 35.0  # includes the error of the six-tap merge, see docs/PAPER_NOTES.md section 2.2
 BSP_MIN_DB = 35.0
+# higher-order spectra (measured: bicoherence 0.9998 coupled / 0.012 not, tricoherence 0.9998 / 0.002, NMSE 0.029 / 0.200,
+# levels 0.962 of c3 and 1.028 of c4, trispectrum fixed point 56.6 dB wide against 16.7 dB narrow at WL 16); the margins
+# catch breakage, not drift
+COH_COUPLED_MIN = 0.95
+COH_UNCOUPLED_MAX = 0.2
+HOS_NMSE_MAX = (0.15, 0.5)  # bispectrum, trispectrum of a linear process (64-sample segments)
+HOS_LEVEL_TOL = 0.15  # relative error of the flat level of i.i.d. noise
+TRI_MIN_DB = 45.0  # bit-accurate trispectrum ("wide") at WL 16 against floating point
 TESTBENCHES = ("cru", "bfly", "sq", "fft", "psd", "bsp", "mc", "mcb", "sg", "st")  # targets of sim/Makefile
 
 
@@ -231,6 +243,116 @@ def bispectrum_check() -> str:
     assert q >= BSP_MIN_DB, f"bispectrum magnitude SQNR {q:.1f} dB < {BSP_MIN_DB}"
     assert pk_ref == pk_hw, f"peak at {pk_hw}, reference at {pk_ref}"
     return f"WL 16, {S} frames: magnitude SQNR {q:.1f} dB, peak at (f1, f2) = {tuple(int(v) for v in pk_hw)}"
+
+
+def _block_coherence(x, pt):
+    """Bicoherence (two frequencies) or tricoherence (three) at ``pt`` over 512-sample segments aligned with the
+    512-sample blocks in which the test signals redraw their phases."""
+    from .trispectrum import cumulant_terms, segment_dfts
+
+    F, _, _ = segment_dfts(x, 512, 512, "hann")
+    if len(pt) == 2:
+        f1, f2 = pt
+        X1, X2, X3 = F[:, f1], F[:, f2], F[:, (f1 + f2) % 512]
+        return float(np.abs(np.sum(X1 * X2 * np.conj(X3))) ** 2 / (np.sum(np.abs(X1 * X2) ** 2) * np.sum(np.abs(X3) ** 2)))
+    t = cumulant_terms(F, np.array([pt]))
+    return float(np.abs(t["m4"][0]) ** 2 / (np.real(t["n123"][0]) * np.real(t["n4"][0])))
+
+
+@check("bispectrum_theory")
+def bispectrum_theory_check() -> str:
+    """The bispectrum finds quadratic phase coupling, matches a linear skewed process and i.i.d. levels, and is symmetric."""
+    from . import bispectrum as B
+    from . import signals
+    from .reference import get_window
+    from .trispectrum import segment_dfts
+
+    on = _block_coherence(signals.qpc(512 * 32, coupled=True, seed=1)[0], (104, 32))
+    off = _block_coherence(signals.qpc(512 * 32, coupled=False, seed=1)[0], (104, 32))
+    assert on >= COH_COUPLED_MIN and off <= COH_UNCOUPLED_MAX, f"bicoherence coupled {on:.3f}, uncoupled {off:.3f}"
+    x, (b, a) = signals.eog_like(512 * 32, seed=1)
+    F, _, _ = segment_dfts(x, 64, 32, "hann")
+    s3 = float(np.sum(get_window("hann", 64) ** 3))
+    f1, f2 = np.array([(i, j) for i in range(1, 16) for j in range(1, i + 1)]).T
+    est = np.mean(F[:, f1] * F[:, f2] * np.conj(F[:, f1 + f2]), axis=0) / s3
+    th = B.bispectrum_linear(b, a, 2.0 * 0.1**3, f1, f2, 64)
+    nmse = float(np.sum(np.abs(est - th) ** 2) / np.sum(np.abs(th) ** 2))
+    assert nmse <= HOS_NMSE_MAX[0], f"linear skewed process: NMSE {nmse:.3f} against the closed form > {HOS_NMSE_MAX[0]}"
+    w = signals.iid(512 * 80, "exponential", seed=5, sigma=0.12)
+    F, _, _ = segment_dfts(w, 64, 32, "hann")
+    lvl = float(np.mean(np.real(np.mean(F[:, f1] * F[:, f2] * np.conj(F[:, f1 + f2]), axis=0) / s3)) / (2.0 * 0.12**3))
+    assert abs(lvl - 1.0) <= HOS_LEVEL_TOL, f"exponential noise: level {lvl:.3f} of c3"
+    Bf = B.bispectrum_direct(w[:512 * 8], L=64, hop=32, nfft=64, max_bin=32)
+    assert np.allclose(Bf, Bf.T), "B(f1, f2) != B(f2, f1)"
+    return f"bicoherence {on:.4f} coupled, {off:.3f} not; linear process NMSE {nmse:.3f}; i.i.d. level {lvl:.3f} of c3; symmetric"
+
+
+@check("trispectrum_theory")
+def trispectrum_theory_check() -> str:
+    """The trispectrum finds cubic phase coupling, matches linear processes and i.i.d. levels; its domain and symmetry hold."""
+    from . import signals
+    from . import trispectrum as T
+
+    on = _block_coherence(signals.cpc(512 * 32, coupled=True, seed=1)[0], (56, 40, 20))
+    off = _block_coherence(signals.cpc(512 * 32, coupled=False, seed=1)[0], (56, 40, 20))
+    assert on >= COH_COUPLED_MIN and off <= COH_UNCOUPLED_MAX, f"tricoherence coupled {on:.3f}, uncoupled {off:.3f}"
+    x, (b, a) = signals.eog_like(512 * 32, seed=1)
+    pts = T.inner_domain(64, 16)
+    pts = pts[pts[:, 1] > 0]
+    _, est = T.trispectrum_direct(x, pts=pts, L=64, hop=32, window="hann")
+    th = T.trispectrum_linear(b, a, 6.0 * 0.1**4, pts, 64)
+    nmse = float(np.sum(np.abs(est - th) ** 2) / np.sum(np.abs(th) ** 2))
+    assert nmse <= HOS_NMSE_MAX[1], f"linear process: NMSE {nmse:.3f} against the closed form > {HOS_NMSE_MAX[1]}"
+    w = signals.iid(512 * 80, "laplace", seed=5, sigma=0.12)
+    _, t = T.trispectrum_direct(w, pts=pts, L=64, hop=32, window="hann")
+    lvl = float(np.mean(t.real) / (3.0 * 0.12**4))
+    assert abs(lvl - 1.0) <= HOS_LEVEL_TOL, f"Laplacian noise: level {lvl:.3f} of c4"
+    g = np.stack(np.meshgrid(*[np.arange(16)] * 3, indexing="ij"), -1).reshape(-1, 3)
+    imgs, _ = T.symmetry_images(g, 16)
+    keys = (imgs[..., 0] * 256 + imgs[..., 1] * 16 + imgs[..., 2]).min(axis=0)
+    orbits = len(np.unique(keys))
+    assert orbits == T.orbit_count(16), f"Burnside {T.orbit_count(16)} orbits, enumeration {orbits}"
+    u = T.inner_uniqueness(32)
+    assert u["clashes"] == 0, f"{u['clashes']} inner points share an orbit"
+    F, _, s4 = T.segment_dfts(signals.iid(16 * 200, "exponential", seed=3), 16, 8, "hann")
+    full = (T.cumulant_terms(F, g)["cum"] / s4).reshape(16, 16, 16)
+    imgs, conj = T.symmetry_images(g, 16)
+    worst = max(float(np.max(np.abs(full[i[:, 0], i[:, 1], i[:, 2]] - (np.conj(full.ravel()) if c else full.ravel()))))
+                for i, c in zip(imgs, conj))
+    assert worst <= 1e-12 * float(np.abs(full).max()), f"estimate breaks the symmetry by {worst:.2e}"
+    return (f"tricoherence {on:.4f} coupled, {off:.3f} not; linear process NMSE {nmse:.3f}; i.i.d. level {lvl:.3f} of c4; "
+            f"{orbits} orbits at N = 16, inner domain unique at N = 32; estimate invariant under the 48 symmetries")
+
+
+@check("trispectrum_model")
+def trispectrum_model_check() -> str:
+    """The bit-accurate trispectrum (wide partial products) tracks floating point and finds the coupled point."""
+    from . import signals
+    from . import trispectrum as T
+    from .metrics import snr_complex_db
+
+    x = signals.cpc(512 * 16, coupled=True, seed=0)[0]
+    pts = T.inner_domain(512, 64)
+    _, ref = T.trispectrum_direct(x, pts=pts, L=512, hop=256, window="hann")
+    wide = T.trispectrum_fixed_to_float(T.trispectrum_fixed(x, pts, T.TrispecConfig(wl=16)), "hann")
+    narrow = T.trispectrum_fixed_to_float(T.trispectrum_fixed(x, pts, T.TrispecConfig(wl=16, intermediate="narrow")), "hann")
+    q, qn = snr_complex_db(ref, wide), snr_complex_db(ref, narrow)
+    assert q >= TRI_MIN_DB, f"trispectrum SNR {q:.1f} dB < {TRI_MIN_DB}"
+    assert q > qn + 10.0, f"wide partial products {q:.1f} dB, narrow {qn:.1f} dB"
+    off = np.abs(pts[:, 1] + pts[:, 2]) > 2  # away from the Gaussian face k3 = -k2
+    pk = tuple(int(v) for v in pts[off][int(np.argmax(np.abs(wide[off])))])
+    assert pk == (56, 40, 20), f"largest |T| off the Gaussian face at {pk}"
+    return f"WL 16: {q:.1f} dB with wide partial products ({qn:.1f} dB narrow); largest |T| at {pk}"
+
+
+@check("synthetic_dataset")
+def synthetic_dataset_check() -> str:
+    """data/synthetic (records, references, golden outputs) equals what python/scripts/gen_synthetic.py makes today."""
+    from . import synthetic as SY
+
+    bad = SY.check_dataset(ROOT / "data" / "synthetic")
+    assert not bad, "stale (run `python python/scripts/gen_synthetic.py`): " + "; ".join(bad[:4])
+    return f"{len(SY.RECORDS)} records, references and goldens current"
 
 
 # ---------------------------------------------------------------------------------------------------------------
