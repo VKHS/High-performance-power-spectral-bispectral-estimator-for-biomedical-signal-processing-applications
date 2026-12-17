@@ -1,0 +1,219 @@
+{
+   "creator": "Yosys 0.33 (git sha1 2584903a060)",
+   "invocation": "stat -json -tech xilinx ",
+   "modules": {
+      "$paramod$475a8a3781daedd706d35a8b2822cdd8fcefe962\\delay_line": {
+         "num_wires":         4,
+         "num_wire_bits":     28,
+         "num_pub_wires":     4,
+         "num_pub_wire_bits": 28,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         9,
+         "num_cells_by_type": {
+            "FDRE": 9
+         },
+         "estimated_num_lc": 0
+      },
+      "$paramod$7198ac0894b108afc00bb2c8d9b808f4101cccbf\\delay_line": {
+         "num_wires":         4,
+         "num_wire_bits":     481,
+         "num_pub_wires":     4,
+         "num_pub_wire_bits": 481,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         160,
+         "num_cells_by_type": {
+            "SRL16E": 160
+         },
+         "estimated_num_lc": 0
+      },
+      "$paramod$94fbe6f4245241a217ad6ef65181facf45a28b33\\delay_line": {
+         "num_wires":         4,
+         "num_wire_bits":     28,
+         "num_pub_wires":     4,
+         "num_pub_wire_bits": 28,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         9,
+         "num_cells_by_type": {
+            "SRL16E": 9
+         },
+         "estimated_num_lc": 0
+      },
+      "$paramod$ac6a54950ac84fee1c9bca943108e38595125f60\\cru_rotate": {
+         "num_wires":         142,
+         "num_wire_bits":     2222,
+         "num_pub_wires":     31,
+         "num_pub_wire_bits": 562,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         498,
+         "num_cells_by_type": {
+            "CARRY4": 70,
+            "DSP48E1": 8,
+            "FDRE": 59,
+            "FDSE": 30,
+            "INV": 114,
+            "LUT2": 63,
+            "LUT3": 35,
+            "LUT4": 26,
+            "LUT5": 4,
+            "LUT6": 83,
+            "MUXF7": 2,
+            "MUXF8": 1,
+            "SRL16E": 2,
+            "cru_rom": 1
+         },
+         "estimated_num_lc": 149
+      },
+      "$paramod$ac6a54950ac84fee1c9bca943108e38595125f60\\r8_butterfly": {
+         "num_wires":         624,
+         "num_wire_bits":     9165,
+         "num_pub_wires":     25,
+         "num_pub_wire_bits": 1549,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2714,
+         "num_cells_by_type": {
+            "$paramod$7198ac0894b108afc00bb2c8d9b808f4101cccbf\\delay_line": 1,
+            "$paramod$ac6a54950ac84fee1c9bca943108e38595125f60\\cru_rotate": 10,
+            "$paramod$b620cc453b608181639c661e8aaf75d761fc24b6\\delay_line": 1,
+            "$paramod$f1c92cace0fdc9b3aba7ce8d62fda0a138089d1a\\delay_line": 1,
+            "CARRY4": 328,
+            "FDRE": 512,
+            "INV": 350,
+            "LUT2": 282,
+            "LUT3": 762,
+            "LUT5": 103,
+            "LUT6": 274,
+            "MUXF7": 60,
+            "MUXF8": 30
+         },
+         "estimated_num_lc": 1139
+      },
+      "$paramod$b620cc453b608181639c661e8aaf75d761fc24b6\\delay_line": {
+         "num_wires":         4,
+         "num_wire_bits":     211,
+         "num_pub_wires":     4,
+         "num_pub_wire_bits": 211,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         70,
+         "num_cells_by_type": {
+            "SRL16E": 70
+         },
+         "estimated_num_lc": 0
+      },
+      "$paramod$c9929c63bbf4ea1e05231fef1b033468ff6f7a01\\ram_1r1w": {
+         "num_wires":         8,
+         "num_wire_bits":     113,
+         "num_pub_wires":     6,
+         "num_pub_wire_bits": 78,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         43,
+         "num_cells_by_type": {
+            "FDRE": 32,
+            "RAM64M": 11
+         },
+         "estimated_num_lc": 0
+      },
+      "$paramod$f1c92cace0fdc9b3aba7ce8d62fda0a138089d1a\\delay_line": {
+         "num_wires":         4,
+         "num_wire_bits":     97,
+         "num_pub_wires":     4,
+         "num_pub_wire_bits": 97,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         32,
+         "num_cells_by_type": {
+            "SRL16E": 32
+         },
+         "estimated_num_lc": 0
+      },
+      "\\cru_rom": {
+         "num_wires":         140,
+         "num_wire_bits":     175,
+         "num_pub_wires":     4,
+         "num_pub_wire_bits": 39,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         167,
+         "num_cells_by_type": {
+            "LUT5": 2,
+            "LUT6": 72,
+            "MUXF7": 62,
+            "MUXF8": 31
+         },
+         "estimated_num_lc": 74
+      },
+      "\\fft512_mem": {
+         "num_wires":         756,
+         "num_wire_bits":     4331,
+         "num_pub_wires":     192,
+         "num_pub_wire_bits": 2053,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1675,
+         "num_cells_by_type": {
+            "$paramod$475a8a3781daedd706d35a8b2822cdd8fcefe962\\delay_line": 1,
+            "$paramod$94fbe6f4245241a217ad6ef65181facf45a28b33\\delay_line": 1,
+            "$paramod$ac6a54950ac84fee1c9bca943108e38595125f60\\r8_butterfly": 1,
+            "$paramod$c9929c63bbf4ea1e05231fef1b033468ff6f7a01\\ram_1r1w": 8,
+            "BUFG": 1,
+            "CARRY4": 30,
+            "DSP48E1": 2,
+            "FDCE": 22,
+            "FDRE": 3,
+            "INV": 39,
+            "LUT2": 43,
+            "LUT3": 308,
+            "LUT4": 31,
+            "LUT5": 293,
+            "LUT6": 892
+         },
+         "estimated_num_lc": 1524
+      }
+   },
+      "design": {
+         "num_wires":         4284,
+         "num_wire_bits":     39215,
+         "num_pub_wires":     635,
+         "num_pub_wire_bits": 11081,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         11629,
+         "num_cells_by_type": {
+            "BUFG": 1,
+            "CARRY4": 1058,
+            "DSP48E1": 82,
+            "FDCE": 22,
+            "FDRE": 1370,
+            "FDSE": 300,
+            "INV": 1529,
+            "LUT2": 955,
+            "LUT3": 1420,
+            "LUT4": 291,
+            "LUT5": 456,
+            "LUT6": 2716,
+            "MUXF7": 700,
+            "MUXF8": 350,
+            "RAM64M": 88,
+            "SRL16E": 291
+         },
+         "estimated_num_lc": 4883
+      }
+}
+

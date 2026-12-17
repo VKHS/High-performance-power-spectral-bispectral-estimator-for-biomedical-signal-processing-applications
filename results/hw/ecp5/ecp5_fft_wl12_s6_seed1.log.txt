@@ -1,0 +1,160 @@
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/   14     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF:  3104/83640     3%
+Info: 	        TRELLIS_COMB: 19381/83640    23%
+Info: 	        TRELLIS_RAMW:   192/10455     1%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 9674 cells, random placement wirelen = 1335494.
+Info:     at initial placer iter 0, wirelen = 3925
+Info:     at initial placer iter 1, wirelen = 4717
+Info:     at initial placer iter 2, wirelen = 3666
+Info:     at initial placer iter 3, wirelen = 4810
+Info: Running main analytical placer, max placement attempts per cell = 64911618.
+Info: HeAP Placer Time: 27.25s
+Info:   of which solving equations: 20.02s
+Info:   of which spreading cells: 1.67s
+Info:   of which strict legalisation: 0.66s
+
+Info: Running simulated annealing placer for refinement.
+Info: SA placement time 111.63s
+
+Info: Max frequency for clock 'clk': 24.35 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 32 endpoint(s)
+Info:          + represents [1,32) endpoint(s)
+Info: [-31069, -29059) |+
+Info: [-29059, -27049) |*+
+Info: [-27049, -25039) |*+
+Info: [-25039, -23029) |***+
+Info: [-23029, -21019) |********+
+Info: [-21019, -19009) |*********+
+Info: [-19009, -16999) |****+
+Info: [-16999, -14989) |***+
+Info: [-14989, -12979) |*+
+Info: [-12979, -10969) |******+
+Info: [-10969,  -8959) |**********************+
+Info: [ -8959,  -6949) |************************************************************ 
+Info: [ -6949,  -4939) |*********************************************************+
+Info: [ -4939,  -2929) |**************+
+Info: [ -2929,   -919) |*******+
+Info: [  -919,   1091) |***+
+Info: [  1091,   3101) |*****+
+Info: [  3101,   5111) |****+
+Info: [  5111,   7121) |****+
+Info: [  7121,   9131) |****************************+
+Info: Checksum: 0x5c8dfeb4
+Info: Routing globals...
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 64059 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info: Routing complete.
+Info: Router1 time 146.80s
+Info: Checksum: 0x8118cfc9
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_meta2.sr[9]_TRELLIS_FF_Q_7.Q
+Info:  0.9  1.4    Net bw[0] budget 0.101000 ns (41,53) -> (41,53)
+Info:                Sink g_bank[6].m_w_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.A
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:144.33-144.88
+Info:                  rtl/delay_line.v:10.17-10.19
+Info:  0.2  1.7  Source g_bank[6].m_w_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0  1.7    Net g_bank[6].m_w_L6MUX21_Z_D1_PFUMX_Z_ALUT budget 0.100000 ns (41,53) -> (41,53)
+Info:                Sink g_bank[6].m_w_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.30-141.32
+Info:  0.2  1.8  Source g_bank[6].m_w_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0  1.8    Net g_bank[6].m_w_L6MUX21_Z_D1 budget 0.000000 ns (41,53) -> (41,53)
+Info:                Sink g_bank[6].m_w_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:  0.2  2.1  Source g_bank[6].m_w_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  2.9  5.0    Net g_bank[6].m_w[2] budget 0.201000 ns (41,53) -> (78,57)
+Info:                Sink g_bank[2].m_w_LUT4_Z.D
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:168.27-168.30
+Info:  0.2  5.2  Source g_bank[2].m_w_LUT4_Z.F
+Info:  1.8  7.0    Net g_bank[2].m_w[2] budget 0.201000 ns (78,57) -> (96,58)
+Info:                Sink g_bank[2].m_w_MULT18X18D_A1_1.A2
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:168.27-168.30
+Info:  3.9 10.9  Source g_bank[2].m_w_MULT18X18D_A1_1.P0
+Info:  3.9 14.9    Net g_bank[2].m_w_MULT18X18D_A1_1_P0[5] budget 0.231000 ns (96,58) -> (74,28)
+Info:                Sink g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3 15.1  Source g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  2.5 17.6    Net g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D[2] budget 0.231000 ns (74,28) -> (65,6)
+Info:                Sink g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4 18.0  Source g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0 18.0    Net g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0_L6MUX21_Z_D0 budget 0.000000 ns (65,6) -> (65,6)
+Info:                Sink g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.34-141.36
+Info:  0.2 18.3  Source g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.9 19.1    Net g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_C0[1] budget 0.288000 ns (65,6) -> (65,5)
+Info:                Sink g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_BLUT_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4 19.5  Source g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0 19.5    Net g_bank[2].u_ram.wdata_L6MUX21_Z_12_D0 budget 0.000000 ns (65,5) -> (65,5)
+Info:                Sink g_bank[2].u_ram.wdata_L6MUX21_Z_12_D1_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.34-141.36
+Info:  0.2 19.8  Source g_bank[2].u_ram.wdata_L6MUX21_Z_12_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  4.6 24.4    Net g_bank[2].wdata[11] budget 0.722000 ns (65,5) -> (48,54)
+Info:                Sink g_bank[2].u_ram.mem.0.8$RAMW_SLICE.B1
+Info:                Defined in:
+Info:                  rtl/fft512_mem.v:174.27-174.32
+Info:  0.0 24.4  Source g_bank[2].u_ram.mem.0.8$RAMW_SLICE.WDO3
+Info:  0.1 24.4    Net g_bank[2].u_ram.mem.0.8$RAMW_SLICE$conn$WDO3 budget 0.722000 ns (48,54) -> (48,54)
+Info:                Sink g_bank[2].u_ram.mem.0.8$DPRAM_COMB3.WD
+Info:  0.0 24.4  Setup g_bank[2].u_ram.mem.0.8$DPRAM_COMB3.WD
+Info: 6.9 ns logic, 17.6 ns routing
+
+Warning: Max frequency for clock 'clk': 40.92 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 27 endpoint(s)
+Info:          + represents [1,27) endpoint(s)
+Info: [-14439, -13264) |*****+
+Info: [-13264, -12089) |***+
+Info: [-12089, -10914) |*******+
+Info: [-10914,  -9739) |*********+
+Info: [ -9739,  -8564) |************+
+Info: [ -8564,  -7389) |*****+
+Info: [ -7389,  -6214) |*****+
+Info: [ -6214,  -5039) |*******+
+Info: [ -5039,  -3864) |*******+
+Info: [ -3864,  -2689) |*************+
+Info: [ -2689,  -1514) |***************+
+Info: [ -1514,   -339) |******************************+
+Info: [  -339,    836) |*********************************************************+
+Info: [   836,   2011) |************************************************************ 
+Info: [  2011,   3186) |*******+
+Info: [  3186,   4361) |*+
+Info: [  4361,   5536) |*+
+Info: [  5536,   6711) |**+
+Info: [  6711,   7886) |******+
+Info: [  7886,   9061) |*********************************+
+1 warning, 0 errors
+
+Info: Program finished normally.

@@ -1,0 +1,5 @@
+index,path
+0,tb_psd_top.dut.st
+1,tb_psd_top.dut.u_core0.st
+2,tb_psd_top.dut.u_core1.st
+3,tb_psd_top.dut.u_eng.st

@@ -196,6 +196,104 @@
   "height": 405
  },
  {
+  "file": "docs/figures/panels/fig32_a_psd_logic_map.png",
+  "source": "docs/figures/fig32_hw_floorplan.png",
+  "caption": "`fig32` (a): where the LUTs of the PSD top level go, block by block (Yosys, 7-series cells, WL = 12; tile area = LUTs, hatched: LUT-RAM and shift registers)",
+  "width": 750,
+  "height": 490
+ },
+ {
+  "file": "docs/figures/panels/fig32_d_dsp_or_luts.png",
+  "source": "docs/figures/fig32_hw_floorplan.png",
+  "caption": "`fig32` (d): LUTs per block with the multipliers on DSP48E1 slices and with -nodsp",
+  "width": 752,
+  "height": 480
+ },
+ {
+  "file": "docs/figures/panels/fig33_a_psd_luts_wl.png",
+  "source": "docs/figures/fig33_hw_wordlength.png",
+  "caption": "`fig33` (a): LUTs of the PSD top level against word length, by block (\u00d7: multiplier squarer)",
+  "width": 690,
+  "height": 464
+ },
+ {
+  "file": "docs/figures/panels/fig33_d_fft_crossbar.png",
+  "source": "docs/figures/fig33_hw_wordlength.png",
+  "caption": "`fig33` (d): the FFT core alone at WL = 8 to 16; the crossbar block is a sawtooth, the same crossbar written as multiplexers (triangles) is not",
+  "width": 817,
+  "height": 522
+ },
+ {
+  "file": "docs/figures/panels/fig34_a_fmax.png",
+  "source": "docs/figures/fig34_hw_timing.png",
+  "caption": "`fig34` (a): maximum clock frequency of each routed block on an ECP5 (nextpnr; triangles: the multiplexer crossbar)",
+  "width": 714,
+  "height": 500
+ },
+ {
+  "file": "docs/figures/panels/fig34_b_critical_path.png",
+  "source": "docs/figures/fig34_hw_timing.png",
+  "caption": "`fig34` (b): the critical path of the FFT core at WL = 12, step by step",
+  "width": 754,
+  "height": 522
+ },
+ {
+  "file": "docs/figures/panels/fig34_d_ecp5_share.png",
+  "source": "docs/figures/fig34_hw_timing.png",
+  "caption": "`fig34` (d): share of the LFE5U-85F that the blocks use; the PSD top level needs 130 % of the 18 \u00d7 18 multipliers",
+  "width": 657,
+  "height": 482
+ },
+ {
+  "file": "docs/figures/panels/fig34_e_throughput.png",
+  "source": "docs/figures/fig34_hw_timing.png",
+  "caption": "`fig34` (e): input samples per second at the routed clock (derived: measured cycles \u00d7 routed Fmax)",
+  "width": 705,
+  "height": 500
+ },
+ {
+  "file": "docs/figures/panels/fig35_a_psd_timeline.png",
+  "source": "docs/figures/fig35_hw_cycles.png",
+  "caption": "`fig35` (a): the states of one PSD run (WL = 12): the engine takes 97 % of the clock cycles",
+  "width": 824,
+  "height": 312
+ },
+ {
+  "file": "docs/figures/panels/fig35_e_engine_schedule.png",
+  "source": "docs/figures/fig35_hw_cycles.png",
+  "caption": "`fig35` (e): clock cycles per bin and segment of the PSD engine, by stage",
+  "width": 682,
+  "height": 520
+ },
+ {
+  "file": "docs/figures/panels/fig35_f_cycles_per_sample.png",
+  "source": "docs/figures/fig35_hw_cycles.png",
+  "caption": "`fig35` (f): clock cycles per input sample with the pipeline full (derived from the measured states)",
+  "width": 708,
+  "height": 540
+ },
+ {
+  "file": "docs/figures/panels/fig36_a_psd_activity.png",
+  "source": "docs/figures/fig36_hw_activity.png",
+  "caption": "`fig36` (a): toggles per clock cycle of each block over one PSD run, under its state lanes",
+  "width": 854,
+  "height": 422
+ },
+ {
+  "file": "docs/figures/panels/fig36_c_activity_by_state.png",
+  "source": "docs/figures/fig36_hw_activity.png",
+  "caption": "`fig36` (c): toggles per clock cycle of each block in each state of the PSD run",
+  "width": 788,
+  "height": 692
+ },
+ {
+  "file": "docs/figures/panels/fig37_b_paper_power.png",
+  "source": "docs/figures/fig37_paper_table9.png",
+  "caption": "`fig37` (b): power against throughput as printed in Table 9 of the paper (paper-reported, hollow marks)",
+  "width": 672,
+  "height": 502
+ },
+ {
   "file": "docs/paper_figures/panels/paperfig18_a_signal.jpg",
   "source": "docs/paper_figures/paperfig18_psd_eeg1.jpg",
   "caption": "Paper Fig. 18: the recorded EEG-1 signal",

@@ -1,0 +1,21 @@
+
+7. Printing statistics.
+
+=== psd_engine ===
+
+   Number of wires:               1508
+   Number of wire bits:           6268
+   Number of public wires:        1508
+   Number of public wire bits:    6268
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2674
+     CCU2C                         388
+     DP16KD                          4
+     L6MUX21                        48
+     LUT4                         1472
+     MULT18X18D                      2
+     PFUMX                         190
+     TRELLIS_FF                    570
+

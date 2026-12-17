@@ -1,0 +1,160 @@
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.3  Source pri_CCU2C_A0$CCU2_COMB0.FCO
+Info:  0.0 16.3    Net pri_CCU2C_A0$CCU2_FCI_INT budget 0.000000 ns (44,8) -> (44,8)
+Info:                Sink pri_CCU2C_A0$CCU2_COMB1.FCI
+Info:  0.0 16.3  Source pri_CCU2C_A0$CCU2_COMB1.FCO
+Info:  0.0 16.3    Net pri_CCU2C_A0_3_COUT[9] budget 0.000000 ns (44,8) -> (44,8)
+Info:                Sink pri_CCU2C_A0_16$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.3  Source pri_CCU2C_A0_16$CCU2_COMB0.FCO
+Info:  0.0 16.3    Net pri_CCU2C_A0_16$CCU2_FCI_INT budget 0.000000 ns (44,8) -> (44,8)
+Info:                Sink pri_CCU2C_A0_16$CCU2_COMB1.FCI
+Info:  0.0 16.3  Source pri_CCU2C_A0_16$CCU2_COMB1.FCO
+Info:  0.0 16.3    Net pri_CCU2C_A0_3_COUT[11] budget 0.000000 ns (44,8) -> (44,8)
+Info:                Sink pri_CCU2C_A0_15$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.4  Source pri_CCU2C_A0_15$CCU2_COMB0.FCO
+Info:  0.0 16.4    Net pri_CCU2C_A0_15$CCU2_FCI_INT budget 0.000000 ns (44,8) -> (44,8)
+Info:                Sink pri_CCU2C_A0_15$CCU2_COMB1.FCI
+Info:  0.0 16.4  Source pri_CCU2C_A0_15$CCU2_COMB1.FCO
+Info:  0.0 16.4    Net pri_CCU2C_A0_3_COUT[13] budget 0.000000 ns (44,8) -> (45,8)
+Info:                Sink pri_CCU2C_A0_14$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.5  Source pri_CCU2C_A0_14$CCU2_COMB0.FCO
+Info:  0.0 16.5    Net pri_CCU2C_A0_14$CCU2_FCI_INT budget 0.000000 ns (45,8) -> (45,8)
+Info:                Sink pri_CCU2C_A0_14$CCU2_COMB1.FCI
+Info:  0.0 16.5  Source pri_CCU2C_A0_14$CCU2_COMB1.FCO
+Info:  0.0 16.5    Net pri_CCU2C_A0_3_COUT[15] budget 0.000000 ns (45,8) -> (45,8)
+Info:                Sink pri_CCU2C_A0_13$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.5  Source pri_CCU2C_A0_13$CCU2_COMB0.FCO
+Info:  0.0 16.5    Net pri_CCU2C_A0_13$CCU2_FCI_INT budget 0.000000 ns (45,8) -> (45,8)
+Info:                Sink pri_CCU2C_A0_13$CCU2_COMB1.FCI
+Info:  0.0 16.5  Source pri_CCU2C_A0_13$CCU2_COMB1.FCO
+Info:  0.0 16.5    Net pri_CCU2C_A0_3_COUT[17] budget 0.000000 ns (45,8) -> (45,8)
+Info:                Sink pri_CCU2C_A0_12$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.6  Source pri_CCU2C_A0_12$CCU2_COMB0.FCO
+Info:  0.0 16.6    Net pri_CCU2C_A0_12$CCU2_FCI_INT budget 0.000000 ns (45,8) -> (45,8)
+Info:                Sink pri_CCU2C_A0_12$CCU2_COMB1.FCI
+Info:  0.0 16.6  Source pri_CCU2C_A0_12$CCU2_COMB1.FCO
+Info:  0.0 16.6    Net pri_CCU2C_A0_3_COUT[19] budget 0.000000 ns (45,8) -> (45,8)
+Info:                Sink pri_CCU2C_A0_11$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.7  Source pri_CCU2C_A0_11$CCU2_COMB0.FCO
+Info:  0.0 16.7    Net pri_CCU2C_A0_11$CCU2_FCI_INT budget 0.000000 ns (45,8) -> (45,8)
+Info:                Sink pri_CCU2C_A0_11$CCU2_COMB1.FCI
+Info:  0.0 16.7  Source pri_CCU2C_A0_11$CCU2_COMB1.FCO
+Info:  0.0 16.7    Net pri_CCU2C_A0_3_COUT[21] budget 0.000000 ns (45,8) -> (46,8)
+Info:                Sink pri_CCU2C_A0_10$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.8  Source pri_CCU2C_A0_10$CCU2_COMB0.FCO
+Info:  0.0 16.8    Net pri_CCU2C_A0_10$CCU2_FCI_INT budget 0.000000 ns (46,8) -> (46,8)
+Info:                Sink pri_CCU2C_A0_10$CCU2_COMB1.FCI
+Info:  0.0 16.8  Source pri_CCU2C_A0_10$CCU2_COMB1.FCO
+Info:  0.0 16.8    Net pri_CCU2C_A0_3_COUT[23] budget 0.000000 ns (46,8) -> (46,8)
+Info:                Sink pri_CCU2C_A0_9$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.8  Source pri_CCU2C_A0_9$CCU2_COMB0.FCO
+Info:  0.0 16.8    Net pri_CCU2C_A0_9$CCU2_FCI_INT budget 0.000000 ns (46,8) -> (46,8)
+Info:                Sink pri_CCU2C_A0_9$CCU2_COMB1.FCI
+Info:  0.0 16.8  Source pri_CCU2C_A0_9$CCU2_COMB1.FCO
+Info:  0.0 16.8    Net pri_CCU2C_A0_3_COUT[25] budget 0.000000 ns (46,8) -> (46,8)
+Info:                Sink pri_CCU2C_A0_8$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.9  Source pri_CCU2C_A0_8$CCU2_COMB0.FCO
+Info:  0.0 16.9    Net pri_CCU2C_A0_8$CCU2_FCI_INT budget 0.000000 ns (46,8) -> (46,8)
+Info:                Sink pri_CCU2C_A0_8$CCU2_COMB1.FCI
+Info:  0.0 16.9  Source pri_CCU2C_A0_8$CCU2_COMB1.FCO
+Info:  0.0 16.9    Net pri_CCU2C_A0_3_COUT[27] budget 0.000000 ns (46,8) -> (46,8)
+Info:                Sink pri_CCU2C_A0_7$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.0  Source pri_CCU2C_A0_7$CCU2_COMB0.FCO
+Info:  0.0 17.0    Net pri_CCU2C_A0_7$CCU2_FCI_INT budget 0.000000 ns (46,8) -> (46,8)
+Info:                Sink pri_CCU2C_A0_7$CCU2_COMB1.FCI
+Info:  0.0 17.0  Source pri_CCU2C_A0_7$CCU2_COMB1.FCO
+Info:  0.0 17.0    Net pri_CCU2C_A0_3_COUT[29] budget 0.000000 ns (46,8) -> (47,8)
+Info:                Sink pri_CCU2C_A0_5$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.0  Source pri_CCU2C_A0_5$CCU2_COMB0.FCO
+Info:  0.0 17.0    Net pri_CCU2C_A0_5$CCU2_FCI_INT budget 0.000000 ns (47,8) -> (47,8)
+Info:                Sink pri_CCU2C_A0_5$CCU2_COMB1.FCI
+Info:  0.0 17.0  Source pri_CCU2C_A0_5$CCU2_COMB1.FCO
+Info:  0.0 17.0    Net pri_CCU2C_A0_3_COUT[31] budget 0.000000 ns (47,8) -> (47,8)
+Info:                Sink pri_CCU2C_A0_4$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.1  Source pri_CCU2C_A0_4$CCU2_COMB0.FCO
+Info:  0.0 17.1    Net pri_CCU2C_A0_4$CCU2_FCI_INT budget 0.000000 ns (47,8) -> (47,8)
+Info:                Sink pri_CCU2C_A0_4$CCU2_COMB1.FCI
+Info:  0.0 17.1  Source pri_CCU2C_A0_4$CCU2_COMB1.FCO
+Info:  0.0 17.1    Net pri_CCU2C_A0_3_COUT[33] budget 0.000000 ns (47,8) -> (47,8)
+Info:                Sink pri_CCU2C_A0_3$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4 17.6  Source pri_CCU2C_A0_3$CCU2_COMB0.F
+Info:  1.3 18.8    Net pri_CCU2C_A0_S0[34] budget -0.332000 ns (47,8) -> (47,17)
+Info:                Sink facc_i_TRELLIS_FF_Q_DI_LUT4_Z_1.D
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:212.31-212.43
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2 19.1  Source facc_i_TRELLIS_FF_Q_DI_LUT4_Z_1.F
+Info:  0.1 19.2    Net facc_i_TRELLIS_FF_Q_DI[34] budget -0.332000 ns (47,17) -> (47,17)
+Info:                Sink facc_i_TRELLIS_FF_Q_1.DI
+Info:                Defined in:
+Info:                  rtl/psd_engine.v:175.5-267.8
+Info:  0.0 19.2  Setup facc_i_TRELLIS_FF_Q_1.DI
+Info: 12.6 ns logic, 6.6 ns routing
+
+Warning: Max frequency for clock 'clk': 52.04 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 3 endpoint(s)
+Info:          + represents [1,3) endpoint(s)
+Info: [ -9215,  -8301) |*************+
+Info: [ -8301,  -7387) |************************+
+Info: [ -7387,  -6473) |**+
+Info: [ -6473,  -5559) |*+
+Info: [ -5559,  -4645) |*******+
+Info: [ -4645,  -3731) | 
+Info: [ -3731,  -2817) | 
+Info: [ -2817,  -1903) |*****+
+Info: [ -1903,   -989) |****+
+Info: [  -989,    -75) |********+
+Info: [   -75,    839) |*+
+Info: [   839,   1753) | 
+Info: [  1753,   2667) |*****************+
+Info: [  2667,   3581) |************************************************************ 
+Info: [  3581,   4495) |*****************************************************+
+Info: [  4495,   5409) |********************************************************+
+Info: [  5409,   6323) |*********************************+
+Info: [  6323,   7237) |****************+
+Info: [  7237,   8151) |*********************************+
+Info: [  8151,   9065) |************************************************+
+1 warning, 0 errors
+
+Info: Program finished normally.

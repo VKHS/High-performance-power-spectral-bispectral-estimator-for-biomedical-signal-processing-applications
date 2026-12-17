@@ -1,0 +1,21 @@
+
+6. Printing statistics.
+
+=== bispectrum_engine ===
+
+   Number of wires:               1465
+   Number of wire bits:           5740
+   Number of public wires:        1465
+   Number of public wire bits:    5740
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2695
+     CCU2C                         211
+     DP16KD                          6
+     L6MUX21                        95
+     LUT4                         1612
+     MULT18X18D                      8
+     PFUMX                         234
+     TRELLIS_FF                    529
+

@@ -1,0 +1,2 @@
+netlist,cells,luts,inv,ff,carry4,muxf,lutram,srl,dsp,netlist_sha256,chunks,result,cycles_start_to_done,rtl_cycles_start_to_done,synth_seconds,sim_seconds
+"fft512_mem WL=16 ROUND=1, synth_xilinx -flatten",8762,4685,997,1425,1091,150,88,243,82,869e01ce71f34eaae450ca3aa8cc49a144a01a49729366b7f7436a196b141f72,4,PASS,207 207 207 207,207 207 207 207,37,109

@@ -1,0 +1,22 @@
+
+10. Printing statistics.
+
+=== fft512_mem ===
+
+   Number of wires:               7518
+   Number of wire bits:          38221
+   Number of public wires:        7518
+   Number of public wire bits:   38221
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              13105
+     CCU2C                        1828
+     DP16KD                         10
+     L6MUX21                       705
+     LUT4                         5943
+     MULT18X18D                     84
+     PFUMX                        1623
+     TRELLIS_DPR16X4               160
+     TRELLIS_FF                   2752
+

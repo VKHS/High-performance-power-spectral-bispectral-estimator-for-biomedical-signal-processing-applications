@@ -2,15 +2,17 @@
 
 Verilog-2001 sources of the reference implementation (design notes: `docs/ARCHITECTURE.md`).
 
-**Status: simulated, not synthesised.** `make -C sim all` compiles the sources with Icarus Verilog (`-g2005 -Wall`) and
+**Status: simulated; synthesised and routed with open-source tools.** `make -C sim all` compiles the sources with Icarus Verilog (`-g2005 -Wall`) and
 runs six self-checking testbenches against the golden vectors of the model; all six pass, bit for bit (CI repeats this
 on every push). The sources also pass the structural lint (`scripts/lint_rtl.py`), and the control and addressing logic
 has a line-by-line Python transliteration (`python/btpsd/rtlmodel.py`, `python/tests/test_rtlmodel.py`). The default
 testbenches run `WL = 16` for the blocks and `WL = 12`, Hann window, `ROUND = 1` for the top levels. `make matrix`
 (CI job `rtl-matrix`) regenerates the vectors and runs both top levels for 25 further configurations: `WL` 10, 12, 14 and
 16, the four windows, `ROUND` 0 and 1, serial squarer and multiplier. All 25 match the model bit for bit
-(`results/rtl_config_matrix.csv`, `docs/figures/fig23_rtl_config_matrix.png`). There is no synthesis, timing or power
-result.
+(`results/rtl_config_matrix.csv`, `docs/figures/fig23_rtl_config_matrix.png`). Yosys synthesises both top levels and the
+FFT core for Xilinx 7-series cells, nextpnr routes the FFT core and the engines on a Lattice ECP5, and the synthesised FFT
+core passes its testbench at gate level (`docs/HARDWARE.md`, `results/hw_*`, `make hw`). There is no Vivado run and no
+power result.
 
 The Model Composer pack in `modelcomposer/hdl/` (wrapper, bundle, signal generator, self-test) has three further testbenches
 in `tb/` (`tb_bt_psd_mc.v`, `tb_sig_gen.v`, `tb_bt_psd_selftest.v`); see `docs/MODEL_COMPOSER.md`.

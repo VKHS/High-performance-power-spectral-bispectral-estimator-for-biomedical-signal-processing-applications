@@ -1,0 +1,13 @@
+tag,block,wl,squarer,speed,seed,fmax_mhz,target_mhz,lut4,ccu2c,ff,dpram,ebr,mult18,comb_used,comb_available,crit_ns,crit_logic_ns,crit_routing_ns,crit_from,crit_to,seconds
+ecp5_fft_wl10_s6_seed1,fft512_mem,10,-,6,1,40.99,100,21137,1828,2752,160,10,101,26679,83640,24.394,8.823,15.571,g_slot[4].bk,u_bf.d1r,472
+ecp5_fft_wl12_s6_seed1,fft512_mem,12,-,6,1,40.92,100,13281,2011,3104,192,10,101,19381,83640,24.439,6.867,17.572,g_bank[6].m_w,g_bank[2].u_ram.mem.0.8,338
+ecp5_fft_wl14_s6_seed1,fft512_mem,14,-,6,1,33.22,100,29240,2194,3724,0,18,101,34554,83640,30.103,9.124,20.979,g_slot[4].bk,u_bf.s1r,759
+ecp5_fft_wl16_s6_seed1,fft512_mem,16,-,6,1,53.98,100,5712,2377,4108,0,18,84,11392,83640,18.527,9.176,9.351,g_bank[7].u_ram.mem.0.0_DOB1,u_bf.d1r,129
+ecp5_fft_wl12_s6_seed2,fft512_mem,12,-,6,2,39.25,100,13281,2011,3104,192,10,101,19381,83640,25.477,8.771,16.706,g_slot[4].bk,u_bf.s1i,474
+ecp5_fft_wl12_s6_seed3,fft512_mem,12,-,6,3,42.54,100,13281,2011,3104,192,10,101,19381,83640,23.510,8.427,15.083,g_slot[4].bk,u_bf.d1r,294
+ecp5_fft_wl12_s8_seed1,fft512_mem,12,-,8,1,54.25,100,13281,2011,3104,192,10,101,19381,83640,18.433,6.360,12.073,g_slot[4].bk,u_bf.s1r,313
+ecp5_psdeng_wl12_sqs_s6_seed1,psd_engine,12,serial,6,1,51.67,100,1472,388,570,0,4,2,2430,83640,19.353,12.514,6.839,u_xseg.mem.0.1_DOB5,facc_r,8
+ecp5_psdeng_wl16_sqs_s6_seed1,psd_engine,16,serial,6,1,52.04,100,1793,464,690,0,5,2,2903,83640,19.215,12.585,6.630,u_xseg.mem.0.0_DOB15,facc_i,11
+ecp5_psdeng_wl12_sqm_s6_seed1,psd_engine,12,multiplier,6,1,52.36,100,1176,316,449,0,4,4,1958,83640,19.097,12.443,6.654,u_xseg.mem.0.1_DOB5,facc_r,7
+ecp5_bspeng_wl12_s6_seed1,bispectrum_engine,12,-,6,1,51.48,100,1612,211,529,0,6,8,2128,83640,19.426,11.687,7.739,u_sa.rdata,p12i,9
+ecp5_bspeng_wl16_s6_seed1,bispectrum_engine,16,-,6,1,50.63,100,1946,247,633,0,8,8,2534,83640,19.752,11.971,7.781,u_sa.rdata,p12i,11

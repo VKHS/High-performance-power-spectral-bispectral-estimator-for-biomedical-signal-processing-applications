@@ -1,0 +1,130 @@
+tag,block,lut,lut_as_memory,srl,ff,carry4,muxf,bram36,dsp,inv
+xc7_psd_wl10_s1,"FFT memory, crossbar and control",8734,448,18,388,128,392,0.0,4,90
+xc7_psd_wl10_s1,butterfly,1816,0,380,640,300,36,0.0,0,388
+xc7_psd_wl10_s1,rotators,3300,0,40,1300,760,60,0.0,120,1760
+xc7_psd_wl10_s1,rotator ROMs,1580,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl10_s1,PSD engine,625,0,0,268,96,1,2.0,4,394
+xc7_psd_wl10_s1,squarer,168,0,0,122,37,0,0.0,0,160
+xc7_psd_wl10_s1,top level,86,0,0,20,3,0,0.0,0,22
+xc7_psd_wl12_s1,"FFT memory, crossbar and control",7640,512,18,452,128,0,0.0,4,90
+xc7_psd_wl12_s1,butterfly,2192,0,428,768,396,44,0.0,0,476
+xc7_psd_wl12_s1,rotators,3140,0,40,1460,960,60,0.0,120,1960
+xc7_psd_wl12_s1,rotator ROMs,1460,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl12_s1,PSD engine,677,0,0,288,104,0,2.0,4,428
+xc7_psd_wl12_s1,squarer,199,0,0,146,42,1,0.0,0,192
+xc7_psd_wl12_s1,top level,94,0,0,20,3,0,0.0,0,22
+xc7_psd_wl14_s1,"FFT memory, crossbar and control",14258,640,18,516,128,1800,0.0,4,106
+xc7_psd_wl14_s1,butterfly,2568,0,476,896,400,56,0.0,0,564
+xc7_psd_wl14_s1,rotators,3940,0,40,1620,960,60,0.0,120,2080
+xc7_psd_wl14_s1,rotator ROMs,1480,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl14_s1,PSD engine,728,0,0,308,112,3,2.0,4,458
+xc7_psd_wl14_s1,squarer,231,0,0,170,51,7,0.0,0,224
+xc7_psd_wl14_s1,top level,102,0,0,20,3,0,0.0,0,22
+xc7_psd_wl16_s1,"FFT memory, crossbar and control",3136,704,18,580,60,2,0.0,4,78
+xc7_psd_wl16_s1,butterfly,3068,0,524,1024,496,180,0.0,0,652
+xc7_psd_wl16_s1,rotators,3700,0,40,1780,1400,60,0.0,160,2280
+xc7_psd_wl16_s1,rotator ROMs,1560,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl16_s1,PSD engine,785,0,0,328,124,2,2.5,4,490
+xc7_psd_wl16_s1,squarer,264,0,0,194,56,12,0.0,0,256
+xc7_psd_wl16_s1,top level,110,0,0,20,3,0,0.0,0,22
+xc7_psd_wl10_s0,"FFT memory, crossbar and control",8736,448,18,388,128,392,0.0,4,90
+xc7_psd_wl10_s0,butterfly,1816,0,380,640,300,36,0.0,0,388
+xc7_psd_wl10_s0,rotators,3300,0,40,1300,760,60,0.0,120,1760
+xc7_psd_wl10_s0,rotator ROMs,1560,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl10_s0,PSD engine,622,0,0,268,96,2,2.0,4,394
+xc7_psd_wl10_s0,squarer,0,0,0,21,0,0,0.0,2,21
+xc7_psd_wl10_s0,top level,86,0,0,20,3,0,0.0,0,22
+xc7_psd_wl12_s0,"FFT memory, crossbar and control",7640,512,18,452,128,0,0.0,4,90
+xc7_psd_wl12_s0,butterfly,2192,0,428,768,396,44,0.0,0,476
+xc7_psd_wl12_s0,rotators,3580,0,40,1460,960,60,0.0,120,1960
+xc7_psd_wl12_s0,rotator ROMs,1480,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl12_s0,PSD engine,680,0,0,288,104,1,2.0,4,428
+xc7_psd_wl12_s0,squarer,0,0,0,25,0,0,0.0,2,25
+xc7_psd_wl12_s0,top level,94,0,0,20,3,0,0.0,0,22
+xc7_psd_wl14_s0,"FFT memory, crossbar and control",14250,640,18,516,128,1800,0.0,4,106
+xc7_psd_wl14_s0,butterfly,2568,0,476,896,400,56,0.0,0,564
+xc7_psd_wl14_s0,rotators,3460,0,40,1620,960,60,0.0,120,2080
+xc7_psd_wl14_s0,rotator ROMs,1500,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl14_s0,PSD engine,731,0,0,308,112,0,2.0,4,458
+xc7_psd_wl14_s0,squarer,0,0,0,29,0,0,0.0,2,29
+xc7_psd_wl14_s0,top level,102,0,0,20,3,0,0.0,0,22
+xc7_psd_wl16_s0,"FFT memory, crossbar and control",3136,704,18,580,60,0,0.0,4,78
+xc7_psd_wl16_s0,butterfly,3068,0,524,1024,496,180,0.0,0,652
+xc7_psd_wl16_s0,rotators,4220,0,40,1780,1400,60,0.0,160,2280
+xc7_psd_wl16_s0,rotator ROMs,1480,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl16_s0,PSD engine,785,0,0,328,124,2,2.5,4,490
+xc7_psd_wl16_s0,squarer,0,0,0,33,0,0,0.0,2,33
+xc7_psd_wl16_s0,top level,110,0,0,20,3,0,0.0,0,22
+xc7_bsp_wl10,"FFT memory, crossbar and control",4368,224,9,194,64,196,0.0,2,45
+xc7_bsp_wl10,butterfly,908,0,190,320,150,18,0.0,0,194
+xc7_bsp_wl10,rotators,1650,0,20,650,380,30,0.0,60,880
+xc7_bsp_wl10,rotator ROMs,770,0,0,0,0,930,0.0,0,0
+xc7_bsp_wl10,bispectrum engine,658,0,0,293,76,3,3.0,10,311
+xc7_bsp_wl10,top level,71,64,0,47,6,0,0.0,0,39
+xc7_bsp_wl12,"FFT memory, crossbar and control",3819,256,9,226,64,0,0.0,2,45
+xc7_bsp_wl12,butterfly,1096,0,214,384,198,22,0.0,0,238
+xc7_bsp_wl12,rotators,1570,0,20,730,480,30,0.0,60,980
+xc7_bsp_wl12,rotator ROMs,760,0,0,0,0,930,0.0,0,0
+xc7_bsp_wl12,bispectrum engine,724,0,0,321,81,3,3.0,10,339
+xc7_bsp_wl12,top level,59,0,0,37,6,0,0.5,0,39
+xc7_bsp_wl14,"FFT memory, crossbar and control",7127,320,9,258,64,900,0.0,2,53
+xc7_bsp_wl14,butterfly,1283,0,238,448,200,28,0.0,0,282
+xc7_bsp_wl14,rotators,1970,0,20,810,480,30,0.0,60,1040
+xc7_bsp_wl14,rotator ROMs,780,0,0,0,0,930,0.0,0,0
+xc7_bsp_wl14,bispectrum engine,784,0,0,349,89,3,4.0,10,367
+xc7_bsp_wl14,top level,61,0,0,37,6,0,0.5,0,39
+xc7_bsp_wl16,"FFT memory, crossbar and control",1568,352,9,290,30,0,0.0,2,39
+xc7_bsp_wl16,butterfly,1534,0,262,512,248,90,0.0,0,326
+xc7_bsp_wl16,rotators,1850,0,20,890,700,30,0.0,80,1140
+xc7_bsp_wl16,rotator ROMs,750,0,0,0,0,930,0.0,0,0
+xc7_bsp_wl16,bispectrum engine,852,0,0,377,98,3,4.0,10,395
+xc7_bsp_wl16,top level,63,0,0,37,6,0,0.5,0,39
+xc7_psd_wl12_s1_nodsp,"FFT memory, crossbar and control",7654,512,18,452,140,0,0.0,0,90
+xc7_psd_wl12_s1_nodsp,butterfly,2192,0,428,768,396,44,0.0,0,476
+xc7_psd_wl12_s1_nodsp,rotators,53460,0,40,3740,1840,16000,0.0,0,2040
+xc7_psd_wl12_s1_nodsp,rotator ROMs,1520,0,0,0,0,1860,0.0,0,0
+xc7_psd_wl12_s1_nodsp,PSD engine,2427,0,0,288,136,622,2.0,0,427
+xc7_psd_wl12_s1_nodsp,squarer,199,0,0,146,42,1,0.0,0,192
+xc7_psd_wl12_s1_nodsp,top level,94,0,0,20,3,0,0.0,0,22
+xc7_bsp_wl12_nodsp,"FFT memory, crossbar and control",3827,256,9,226,70,0,0.0,0,45
+xc7_bsp_wl12_nodsp,butterfly,1096,0,214,384,198,22,0.0,0,238
+xc7_bsp_wl12_nodsp,rotators,26950,0,20,1870,920,8000,0.0,0,1020
+xc7_bsp_wl12_nodsp,rotator ROMs,760,0,0,0,0,930,0.0,0,0
+xc7_bsp_wl12_nodsp,bispectrum engine,5524,0,0,321,100,1473,3.0,0,340
+xc7_bsp_wl12_nodsp,top level,59,0,0,37,6,0,0.5,0,39
+xc7_fft_wl8,"FFT memory, crossbar and control",879,192,9,162,30,0,0.0,2,39
+xc7_fft_wl8,butterfly,647,0,166,256,196,0,0.0,0,174
+xc7_fft_wl8,rotators,1330,0,20,570,380,30,0.0,60,800
+xc7_fft_wl8,rotator ROMs,740,0,0,0,0,930,0.0,0,0
+xc7_fft_wl9,"FFT memory, crossbar and control",3167,192,9,178,48,432,0.0,2,40
+xc7_fft_wl9,butterfly,750,0,178,288,198,16,0.0,0,196
+xc7_fft_wl9,rotators,1580,0,20,610,380,30,0.0,60,840
+xc7_fft_wl9,rotator ROMs,770,0,0,0,0,930,0.0,0,0
+xc7_fft_wl10,"FFT memory, crossbar and control",4365,224,9,194,64,196,0.0,2,45
+xc7_fft_wl10,butterfly,837,0,190,320,198,18,0.0,0,218
+xc7_fft_wl10,rotators,1650,0,20,650,380,30,0.0,60,880
+xc7_fft_wl10,rotator ROMs,780,0,0,0,0,930,0.0,0,0
+xc7_fft_wl11,"FFT memory, crossbar and control",5105,256,9,210,48,1386,0.0,2,46
+xc7_fft_wl11,butterfly,924,0,202,352,246,20,0.0,0,240
+xc7_fft_wl11,rotators,1510,0,20,690,420,30,0.0,60,920
+xc7_fft_wl11,rotator ROMs,780,0,0,0,0,930,0.0,0,0
+xc7_fft_wl12,"FFT memory, crossbar and control",3819,256,9,226,64,0,0.0,2,45
+xc7_fft_wl12,butterfly,1011,0,214,384,262,22,0.0,0,262
+xc7_fft_wl12,rotators,1790,0,20,730,480,30,0.0,60,980
+xc7_fft_wl12,rotator ROMs,760,0,0,0,0,930,0.0,0,0
+xc7_fft_wl13,"FFT memory, crossbar and control",5021,288,9,242,48,0,0.0,2,46
+xc7_fft_wl13,butterfly,1098,0,226,416,264,26,0.0,0,284
+xc7_fft_wl13,rotators,1900,0,20,770,480,30,0.0,60,1000
+xc7_fft_wl13,rotator ROMs,740,0,0,0,0,930,0.0,0,0
+xc7_fft_wl14,"FFT memory, crossbar and control",7133,320,9,258,64,900,0.0,2,51
+xc7_fft_wl14,butterfly,1185,0,238,448,264,28,0.0,0,306
+xc7_fft_wl14,rotators,1970,0,20,810,480,30,0.0,60,1040
+xc7_fft_wl14,rotator ROMs,740,0,0,0,0,930,0.0,0,0
+xc7_fft_wl15,"FFT memory, crossbar and control",5973,320,9,274,48,54,0.0,2,46
+xc7_fft_wl15,butterfly,1274,0,250,480,312,32,0.0,0,328
+xc7_fft_wl15,rotators,1790,0,20,850,520,30,0.0,60,1080
+xc7_fft_wl15,rotator ROMs,760,0,0,0,0,930,0.0,0,0
+xc7_fft_wl16,"FFT memory, crossbar and control",1567,352,9,290,30,0,0.0,2,39
+xc7_fft_wl16,butterfly,1421,0,262,512,328,90,0.0,0,350
+xc7_fft_wl16,rotators,2110,0,20,890,700,30,0.0,80,1140
+xc7_fft_wl16,rotator ROMs,740,0,0,0,0,930,0.0,0,0

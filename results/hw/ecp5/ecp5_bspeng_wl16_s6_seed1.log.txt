@@ -1,0 +1,160 @@
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info: curr total
+Info:  5.8  5.8  Source u_sa.mem.0.0.DOB3
+Info:  1.9  7.8    Net u_sa.mem.0.0_DOB14[21] budget -0.437000 ns (37,22) -> (35,13)
+Info:                Sink u_sa.rdata_LUT4_Z_10.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.0  Source u_sa.rdata_LUT4_Z_10.F
+Info:  1.4  9.4    Net f2r[5] budget -0.437000 ns (35,13) -> (36,10)
+Info:                Sink f1i_MULT18X18D_A0.B5
+Info:                Defined in:
+Info:                  rtl/bispectrum_engine.v:67.35-67.127
+Info:                  rtl/ram_1r1w.v:12.25-12.30
+Info:  3.9 13.3  Source f1i_MULT18X18D_A0.P1
+Info:  1.3 14.7    Net f1i_MULT18X18D_A0_P0[1] budget -0.437000 ns (36,10) -> (38,11)
+Info:                Sink f1i_MULT18X18D_A0_P14_LUT4_D_Z_LUT4_Z_29.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/techmap.v:198.23-198.24
+Info:  0.2 14.9  Source f1i_MULT18X18D_A0_P14_LUT4_D_Z_LUT4_Z_29.F
+Info:  1.5 16.4    Net f1i_MULT18X18D_A0_P14_LUT4_D_Z[1] budget -0.437000 ns (38,11) -> (38,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_16$CCU2_COMB1.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/techmap.v:200.24-200.25
+Info:  0.4 16.9  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_16$CCU2_COMB1.FCO
+Info:  0.0 16.9    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[0] budget 0.000000 ns (38,13) -> (38,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.9  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_COMB0.FCO
+Info:  0.0 16.9    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_FCI_INT budget 0.000000 ns (38,13) -> (38,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_COMB1.FCI
+Info:  0.0 16.9  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_5$CCU2_COMB1.FCO
+Info:  0.0 16.9    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[2] budget 0.000000 ns (38,13) -> (38,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.0  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0 17.0    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_2$CCU2_FCI_INT budget 0.000000 ns (38,13) -> (38,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0 17.0  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0 17.0    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[4] budget 0.000000 ns (38,13) -> (39,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.1  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0 17.1    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_1$CCU2_FCI_INT budget 0.000000 ns (39,13) -> (39,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0 17.1  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0 17.1    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[6] budget 0.000000 ns (39,13) -> (39,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.1  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0 17.1    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_FCI_INT budget 0.000000 ns (39,13) -> (39,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0 17.1  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0 17.1    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[8] budget 0.000000 ns (39,13) -> (39,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_15$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.2  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_15$CCU2_COMB0.FCO
+Info:  0.0 17.2    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_15$CCU2_FCI_INT budget 0.000000 ns (39,13) -> (39,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_15$CCU2_COMB1.FCI
+Info:  0.0 17.2  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_15$CCU2_COMB1.FCO
+Info:  0.0 17.2    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[10] budget 0.000000 ns (39,13) -> (39,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_14$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.3  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_14$CCU2_COMB0.FCO
+Info:  0.0 17.3    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_14$CCU2_FCI_INT budget 0.000000 ns (39,13) -> (39,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_14$CCU2_COMB1.FCI
+Info:  0.0 17.3  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_14$CCU2_COMB1.FCO
+Info:  0.0 17.3    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[12] budget 0.000000 ns (39,13) -> (40,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_13$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.4  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_13$CCU2_COMB0.FCO
+Info:  0.0 17.4    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_13$CCU2_FCI_INT budget 0.000000 ns (40,13) -> (40,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_13$CCU2_COMB1.FCI
+Info:  0.0 17.4  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_13$CCU2_COMB1.FCO
+Info:  0.0 17.4    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[14] budget 0.000000 ns (40,13) -> (40,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_12$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.4  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_12$CCU2_COMB0.FCO
+Info:  0.0 17.4    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_12$CCU2_FCI_INT budget 0.000000 ns (40,13) -> (40,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_12$CCU2_COMB1.FCI
+Info:  0.0 17.4  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_12$CCU2_COMB1.FCO
+Info:  0.0 17.4    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[16] budget 0.000000 ns (40,13) -> (40,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_11$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.5  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_11$CCU2_COMB0.FCO
+Info:  0.0 17.5    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_11$CCU2_FCI_INT budget 0.000000 ns (40,13) -> (40,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_11$CCU2_COMB1.FCI
+Info:  0.0 17.5  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_11$CCU2_COMB1.FCO
+Info:  0.0 17.5    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[18] budget 0.000000 ns (40,13) -> (40,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_10$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.6  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_10$CCU2_COMB0.FCO
+Info:  0.0 17.6    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_10$CCU2_FCI_INT budget 0.000000 ns (40,13) -> (40,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_10$CCU2_COMB1.FCI
+Info:  0.0 17.6  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_10$CCU2_COMB1.FCO
+Info:  0.0 17.6    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[20] budget 0.000000 ns (40,13) -> (41,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_9$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.6  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_9$CCU2_COMB0.FCO
+Info:  0.0 17.6    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_9$CCU2_FCI_INT budget 0.000000 ns (41,13) -> (41,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_9$CCU2_COMB1.FCI
+Info:  0.0 17.6  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_9$CCU2_COMB1.FCO
+Info:  0.0 17.6    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[22] budget 0.000000 ns (41,13) -> (41,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_8$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 17.7  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_8$CCU2_COMB0.FCO
+Info:  0.0 17.7    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_8$CCU2_FCI_INT budget 0.000000 ns (41,13) -> (41,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_8$CCU2_COMB1.FCI
+Info:  0.0 17.7  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_8$CCU2_COMB1.FCO
+Info:  0.0 17.7    Net p12i_TRELLIS_FF_Q_DI_CCU2C_S0_3_COUT[24] budget 0.000000 ns (41,13) -> (41,13)
+Info:                Sink p12i_TRELLIS_FF_Q_DI_CCU2C_S0_7$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4 18.2  Source p12i_TRELLIS_FF_Q_DI_CCU2C_S0_7$CCU2_COMB0.F
+Info:  1.6 19.8    Net p12i_TRELLIS_FF_Q_DI[26] budget -0.394000 ns (41,13) -> (43,2)
+Info:                Sink p12i_TRELLIS_FF_Q_6.M
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.0 19.8  Setup p12i_TRELLIS_FF_Q_6.M
+Info: 12.0 ns logic, 7.8 ns routing
+
+Warning: Max frequency for clock 'clk': 50.63 MHz (FAIL at 100.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 4 endpoint(s)
+Info:          + represents [1,4) endpoint(s)
+Info: [ -9752,  -8811) |****+
+Info: [ -8811,  -7870) |**+
+Info: [ -7870,  -6929) |+
+Info: [ -6929,  -5988) |+
+Info: [ -5988,  -5047) |****+
+Info: [ -5047,  -4106) |***********+
+Info: [ -4106,  -3165) |************+
+Info: [ -3165,  -2224) |****+
+Info: [ -2224,  -1283) |*+
+Info: [ -1283,   -342) |*****+
+Info: [  -342,    599) | 
+Info: [   599,   1540) |+
+Info: [  1540,   2481) |********+
+Info: [  2481,   3422) |*****+
+Info: [  3422,   4363) |*****************+
+Info: [  4363,   5304) |*********************************+
+Info: [  5304,   6245) |*******************************************+
+Info: [  6245,   7186) |**********************************+
+Info: [  7186,   8127) |************************************+
+Info: [  8127,   9068) |************************************************************ 
+1 warning, 0 errors
+
+Info: Program finished normally.

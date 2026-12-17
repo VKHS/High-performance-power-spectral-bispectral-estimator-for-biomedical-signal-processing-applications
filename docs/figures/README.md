@@ -1,6 +1,6 @@
 # Figure sheets
 
-Thirty-one sheets, each as PNG (for reading) and SVG (for editing). They are drawn by the scripts in `python/scripts/`
+Thirty-seven sheets, each as PNG (for reading) and SVG (for editing). They are drawn by the scripts in `python/scripts/`
 (`make figures` runs all of them) and share one style (`python/btpsd/viz.py`). The paper's own figures are in
 `docs/paper_figures/`; the manifest there says which sheet is the counterpart of which paper figure.
 
@@ -12,14 +12,16 @@ Thirty-one sheets, each as PNG (for reading) and SVG (for editing). They are dra
 | *Verilog* | read from `rtl/` by `btpsd.rtlparse` (hierarchy, states, transitions, register widths); the generator fails if a drawn transition is not in the source |
 | *simulation* | cycle traces printed by the testbenches during the Icarus Verilog run of the CI workflow, stored in `results/rtl_*.csv` with the run id and commit in `results/rtl_sim_provenance.json` |
 | *MATLAB source* | block names, ports, types and parameters read as text from `modelcomposer/matlab/*.m`; those scripts have not been run where this repository was written (no MATLAB there), so the sheet shows what they set, not what Simulink did |
+| *hardware runs* | reports and counts of the open-source runs on the RTL (`make hw`): Yosys synthesis for 7-series cells, nextpnr place and route on an ECP5, Icarus Verilog cycle counts, state timelines and switching activity, stored in `results/hw_*` with tools, versions and hashes in `results/hw_provenance.json` (`docs/HARDWARE.md`) |
 
 Values reported in the paper appear only as hollow diamonds or in text marked *paper*.
 
 **Large single plots for the README (`panels/`).** GitHub shows a README at most about 880 pixels wide, where the plots of a
 sheet, several to a row, come out small. `python/scripts/make_readme_panels.py` (run by `make figures` after the sheets) draws
 every plot of signals, spectra and bispectra of `fig01` (b, c), `fig13` (the twelve maps, with the sheet's colour bar), `fig22`,
-`fig29` and `fig31` (d, e) on its own, with readable type: it runs the sheet scripts again with `btpsd.viz.SAVE_HOOK` set, so the
-data, curves, limits, colours and labels are those of the sheet. It also cuts the paper's Figs. 18-20 and 24-32 into their
+`fig29` and `fig31` (d, e), and fourteen plots of the hardware sheets `fig32` to `fig37`, on its own, with readable type: it runs
+the sheet scripts again with `btpsd.viz.SAVE_HOOK` set, so the data, curves, limits, colours and labels are those of the sheet
+(the treemap, timeline, ladder and activity plots of the hardware sheets are drawn again at README size by their own function). It also cuts the paper's Figs. 18-20 and 24-32 into their
 single plots (`docs/paper_figures/panels/`). `panels/manifest.json` lists every image with its source, caption and display
 width; `python/tests/test_readme_panels.py` checks it against the README.
 
@@ -84,12 +86,24 @@ width; `python/tests/test_readme_panels.py` checks it against the README.
 | `fig30_mc_test_bench` | the Simulink / Model Composer bench (sources, gateways, Black Box, logging), how a run is checked against the bit-exact model, the Black Box interface | `make_mc_figures.py` | MATLAB source, Verilog, model |
 | `fig31_mc_wrapper_generator` | record-and-replay wrapper (state machine, conditions), predicted clock-cycle timeline of one run, the in-fabric test-signal generator and self-test, the self-test record and its spectrum | `make_mc_figures.py` | Verilog, model (cycle counts are a prediction) |
 
+## Hardware analysis (`docs/HARDWARE.md`)
+
+| Sheet | Content | Script | Basis |
+|---|---|---|---|
+| `fig32_hw_floorplan` | where the logic of the two top levels goes, block by block (treemaps of the LUTs), each resource type shared out among the blocks, the multipliers on DSP slices or in LUTs | `make_hw_figures.py` | hardware runs (Yosys) |
+| `fig33_hw_wordlength` | LUTs, flip-flops and DSP slices of the PSD top level against word length, the FFT core alone at WL 8 to 16 with its crossbar and the crossbar written as multiplexers, the bispectrum top level | `make_hw_figures.py` | hardware runs (Yosys, simulation) |
+| `fig34_hw_timing` | routed Fmax of the FFT core and the engines on an ECP5, the critical path of the FFT core step by step, logic and routing of every critical path, share of the device, the input samples per second and channels that follow (derived) | `make_hw_figures.py` | hardware runs (nextpnr, simulation) |
+| `fig35_hw_cycles` | state timelines of a PSD and a bispectrum run, the PSD engine's cycles per bin by stage for six configurations, cycles per input sample of ten configurations | `make_hw_figures.py` | hardware runs (simulation); the paper's R as a hollow diamond |
+| `fig36_hw_activity` | toggles per cycle of each block over the PSD and bispectrum runs, per state, when the FFT core's blocks switch, write-port use of the RAMs | `make_hw_figures.py` | hardware runs (simulation) |
+| `fig37_paper_table9` | Table 9 of the paper drawn: LUTs, power, PDP and clock against throughput and R of the thirteen estimators | `make_hw_figures.py` | paper (hollow marks only) |
+
 ## Reading the RTL sheets
 
 * The cycle counts on `fig19` and `fig20` belong to the **sequential reference engines** of this repository (one
   multiply-accumulate at a time) and to the testbench data of `sim/vectors`. They are not comparable with the figures of
   Table 9 of the paper, which describes an overlapped architecture and was not simulated here.
-* The RTL is simulated, not synthesised: no sheet shows area, frequency or power.
+* Area and frequency appear only on the hardware sheets `fig32` to `fig34`, from open-source tools (Yosys for 7-series
+  cells, nextpnr on an ECP5); power appears only as the paper-reported values of Table 9 on `fig37`.
 * The clock-cycle timeline of `fig31` (b) is a **prediction** of the model, drawn hatched and labelled as such; the counts
   that the CI simulation prints are compared with it in `docs/MODEL_COMPOSER.md`. The Simulink side of `fig30` is read from
   the MATLAB scripts and has not been executed.

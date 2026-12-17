@@ -1,0 +1,1301 @@
+tb,window,first_cycle,window_cycles,block,toggles
+psd,0,0,512,PSD engine,3021
+psd,0,0,512,butterfly,282
+psd,0,0,512,rotators,264
+psd,0,0,512,squarer,1
+psd,0,0,512,top level,1
+psd,1,512,512,PSD engine,3069
+psd,2,1024,512,"FFT memory, crossbar and control",99412
+psd,2,1024,512,PSD engine,42
+psd,2,1024,512,butterfly,1274
+psd,2,1024,512,rotators,5583
+psd,2,1024,512,top level,3656
+psd,3,1536,512,"FFT memory, crossbar and control",218329
+psd,3,1536,512,PSD engine,1877
+psd,3,1536,512,butterfly,124449
+psd,3,1536,512,rotator ROMs,11700
+psd,3,1536,512,rotators,407652
+psd,3,1536,512,top level,5966
+psd,4,2048,512,"FFT memory, crossbar and control",230025
+psd,4,2048,512,PSD engine,21480
+psd,4,2048,512,butterfly,162446
+psd,4,2048,512,rotator ROMs,11700
+psd,4,2048,512,rotators,512084
+psd,4,2048,512,top level,6623
+psd,5,2560,512,"FFT memory, crossbar and control",199260
+psd,5,2560,512,PSD engine,49010
+psd,5,2560,512,butterfly,244190
+psd,5,2560,512,rotators,668040
+psd,5,2560,512,top level,8518
+psd,6,3072,512,"FFT memory, crossbar and control",199678
+psd,6,3072,512,PSD engine,48726
+psd,6,3072,512,butterfly,242175
+psd,6,3072,512,rotators,673083
+psd,6,3072,512,top level,8770
+psd,7,3584,512,"FFT memory, crossbar and control",196248
+psd,7,3584,512,PSD engine,49211
+psd,7,3584,512,butterfly,245428
+psd,7,3584,512,rotators,678076
+psd,7,3584,512,top level,9128
+psd,8,4096,512,"FFT memory, crossbar and control",203788
+psd,8,4096,512,PSD engine,46672
+psd,8,4096,512,butterfly,244593
+psd,8,4096,512,rotators,672857
+psd,8,4096,512,top level,8724
+psd,9,4608,512,"FFT memory, crossbar and control",197984
+psd,9,4608,512,PSD engine,48567
+psd,9,4608,512,butterfly,247141
+psd,9,4608,512,rotators,690827
+psd,9,4608,512,top level,8934
+psd,10,5120,512,"FFT memory, crossbar and control",199374
+psd,10,5120,512,PSD engine,48308
+psd,10,5120,512,butterfly,240506
+psd,10,5120,512,rotators,659458
+psd,10,5120,512,top level,9162
+psd,11,5632,512,"FFT memory, crossbar and control",200516
+psd,11,5632,512,PSD engine,49111
+psd,11,5632,512,butterfly,245555
+psd,11,5632,512,rotators,683529
+psd,11,5632,512,top level,9118
+psd,12,6144,512,"FFT memory, crossbar and control",198560
+psd,12,6144,512,PSD engine,47979
+psd,12,6144,512,butterfly,244559
+psd,12,6144,512,rotators,674360
+psd,12,6144,512,top level,8932
+psd,13,6656,512,"FFT memory, crossbar and control",200304
+psd,13,6656,512,PSD engine,47353
+psd,13,6656,512,butterfly,242651
+psd,13,6656,512,rotators,672145
+psd,13,6656,512,top level,8546
+psd,14,7168,512,"FFT memory, crossbar and control",196984
+psd,14,7168,512,PSD engine,47092
+psd,14,7168,512,butterfly,245722
+psd,14,7168,512,rotators,677505
+psd,14,7168,512,top level,9344
+psd,15,7680,512,"FFT memory, crossbar and control",202272
+psd,15,7680,512,PSD engine,48195
+psd,15,7680,512,butterfly,243275
+psd,15,7680,512,rotators,668408
+psd,15,7680,512,top level,8810
+psd,16,8192,512,"FFT memory, crossbar and control",198996
+psd,16,8192,512,PSD engine,49881
+psd,16,8192,512,butterfly,247176
+psd,16,8192,512,rotators,695057
+psd,16,8192,512,top level,8912
+psd,17,8704,512,"FFT memory, crossbar and control",198652
+psd,17,8704,512,PSD engine,47915
+psd,17,8704,512,butterfly,240442
+psd,17,8704,512,rotators,660023
+psd,17,8704,512,top level,8780
+psd,18,9216,512,"FFT memory, crossbar and control",199610
+psd,18,9216,512,PSD engine,48994
+psd,18,9216,512,butterfly,244281
+psd,18,9216,512,rotators,680505
+psd,18,9216,512,top level,9410
+psd,19,9728,512,"FFT memory, crossbar and control",198296
+psd,19,9728,512,PSD engine,48595
+psd,19,9728,512,butterfly,244557
+psd,19,9728,512,rotators,671972
+psd,19,9728,512,top level,9088
+psd,20,10240,512,"FFT memory, crossbar and control",203148
+psd,20,10240,512,PSD engine,48146
+psd,20,10240,512,butterfly,245285
+psd,20,10240,512,rotators,674839
+psd,20,10240,512,top level,9104
+psd,21,10752,512,"FFT memory, crossbar and control",196478
+psd,21,10752,512,PSD engine,49619
+psd,21,10752,512,butterfly,246270
+psd,21,10752,512,rotators,684598
+psd,21,10752,512,top level,8792
+psd,22,11264,512,"FFT memory, crossbar and control",203522
+psd,22,11264,512,PSD engine,50803
+psd,22,11264,512,butterfly,243279
+psd,22,11264,512,rotators,670312
+psd,22,11264,512,top level,9482
+psd,23,11776,512,"FFT memory, crossbar and control",164482
+psd,23,11776,512,PSD engine,42196
+psd,23,11776,512,butterfly,204150
+psd,23,11776,512,rotators,573858
+psd,23,11776,512,squarer,516
+psd,23,11776,512,top level,6820
+psd,24,12288,512,PSD engine,9799
+psd,24,12288,512,squarer,3329
+psd,25,12800,512,PSD engine,15235
+psd,25,12800,512,squarer,1943
+psd,26,13312,512,PSD engine,15210
+psd,26,13312,512,squarer,1914
+psd,27,13824,512,PSD engine,15538
+psd,27,13824,512,squarer,1792
+psd,28,14336,512,PSD engine,16350
+psd,28,14336,512,squarer,1365
+psd,29,14848,512,PSD engine,16435
+psd,29,14848,512,squarer,1317
+psd,30,15360,512,PSD engine,16449
+psd,30,15360,512,squarer,1375
+psd,31,15872,512,PSD engine,17113
+psd,31,15872,512,squarer,1180
+psd,32,16384,512,PSD engine,17260
+psd,32,16384,512,squarer,1129
+psd,33,16896,512,PSD engine,17715
+psd,33,16896,512,squarer,1288
+psd,34,17408,512,PSD engine,17951
+psd,34,17408,512,squarer,1056
+psd,35,17920,512,PSD engine,16833
+psd,35,17920,512,squarer,1172
+psd,36,18432,512,PSD engine,17600
+psd,36,18432,512,squarer,937
+psd,37,18944,512,PSD engine,16908
+psd,37,18944,512,squarer,1098
+psd,38,19456,512,PSD engine,16817
+psd,38,19456,512,squarer,1185
+psd,39,19968,512,PSD engine,17330
+psd,39,19968,512,squarer,1019
+psd,40,20480,512,PSD engine,17392
+psd,40,20480,512,squarer,1017
+psd,41,20992,512,PSD engine,17319
+psd,41,20992,512,squarer,970
+psd,42,21504,512,PSD engine,17189
+psd,42,21504,512,squarer,786
+psd,43,22016,512,PSD engine,17903
+psd,43,22016,512,squarer,951
+psd,44,22528,512,PSD engine,17991
+psd,44,22528,512,squarer,990
+psd,45,23040,512,PSD engine,18553
+psd,45,23040,512,squarer,1036
+psd,46,23552,512,PSD engine,18009
+psd,46,23552,512,squarer,774
+psd,47,24064,512,PSD engine,18018
+psd,47,24064,512,squarer,934
+psd,48,24576,512,PSD engine,18770
+psd,48,24576,512,squarer,923
+psd,49,25088,512,PSD engine,18361
+psd,49,25088,512,squarer,863
+psd,50,25600,512,PSD engine,17661
+psd,50,25600,512,squarer,823
+psd,51,26112,512,PSD engine,18749
+psd,51,26112,512,squarer,963
+psd,52,26624,512,PSD engine,18075
+psd,52,26624,512,squarer,954
+psd,53,27136,512,PSD engine,17817
+psd,53,27136,512,squarer,1039
+psd,54,27648,512,PSD engine,16600
+psd,54,27648,512,squarer,851
+psd,55,28160,512,PSD engine,16954
+psd,55,28160,512,squarer,882
+psd,56,28672,512,PSD engine,17931
+psd,56,28672,512,squarer,980
+psd,57,29184,512,PSD engine,17149
+psd,57,29184,512,squarer,1062
+psd,58,29696,512,PSD engine,17314
+psd,58,29696,512,squarer,1042
+psd,59,30208,512,PSD engine,16224
+psd,59,30208,512,squarer,1120
+psd,60,30720,512,PSD engine,17468
+psd,60,30720,512,squarer,1003
+psd,61,31232,512,PSD engine,16645
+psd,61,31232,512,squarer,1033
+psd,62,31744,512,PSD engine,17628
+psd,62,31744,512,squarer,1058
+psd,63,32256,512,PSD engine,17900
+psd,63,32256,512,squarer,1320
+psd,64,32768,512,PSD engine,17670
+psd,64,32768,512,squarer,1090
+psd,65,33280,512,PSD engine,17546
+psd,65,33280,512,squarer,1115
+psd,66,33792,512,PSD engine,15566
+psd,66,33792,512,squarer,1280
+psd,67,34304,512,PSD engine,15952
+psd,67,34304,512,squarer,1347
+psd,68,34816,512,PSD engine,17018
+psd,68,34816,512,squarer,1377
+psd,69,35328,512,PSD engine,15530
+psd,69,35328,512,squarer,1837
+psd,70,35840,512,PSD engine,15076
+psd,70,35840,512,squarer,1800
+psd,71,36352,512,PSD engine,15033
+psd,71,36352,512,squarer,1978
+psd,72,36864,512,"FFT memory, crossbar and control",1886
+psd,72,36864,512,PSD engine,9118
+psd,72,36864,512,squarer,3337
+psd,72,36864,512,top level,115
+psd,73,37376,512,"FFT memory, crossbar and control",93116
+psd,73,37376,512,PSD engine,627
+psd,73,37376,512,butterfly,6138
+psd,73,37376,512,rotator ROMs,414
+psd,73,37376,512,rotators,20222
+psd,73,37376,512,top level,3446
+psd,74,37888,512,"FFT memory, crossbar and control",278020
+psd,74,37888,512,PSD engine,42922
+psd,74,37888,512,butterfly,273592
+psd,74,37888,512,rotator ROMs,11286
+psd,74,37888,512,rotators,833354
+psd,74,37888,512,top level,8832
+psd,75,38400,512,"FFT memory, crossbar and control",202870
+psd,75,38400,512,PSD engine,48088
+psd,75,38400,512,butterfly,246493
+psd,75,38400,512,rotators,688608
+psd,75,38400,512,top level,8002
+psd,76,38912,512,"FFT memory, crossbar and control",198692
+psd,76,38912,512,PSD engine,42489
+psd,76,38912,512,butterfly,240671
+psd,76,38912,512,rotators,698471
+psd,76,38912,512,top level,8044
+psd,77,39424,512,"FFT memory, crossbar and control",203308
+psd,77,39424,512,PSD engine,45530
+psd,77,39424,512,butterfly,243380
+psd,77,39424,512,rotators,687517
+psd,77,39424,512,top level,8066
+psd,78,39936,512,"FFT memory, crossbar and control",199694
+psd,78,39936,512,PSD engine,48062
+psd,78,39936,512,butterfly,243517
+psd,78,39936,512,rotators,697448
+psd,78,39936,512,top level,8580
+psd,79,40448,512,"FFT memory, crossbar and control",200436
+psd,79,40448,512,PSD engine,50568
+psd,79,40448,512,butterfly,242096
+psd,79,40448,512,rotators,693123
+psd,79,40448,512,top level,8486
+psd,80,40960,512,"FFT memory, crossbar and control",203966
+psd,80,40960,512,PSD engine,47578
+psd,80,40960,512,butterfly,245782
+psd,80,40960,512,rotators,686483
+psd,80,40960,512,top level,8826
+psd,81,41472,512,"FFT memory, crossbar and control",195610
+psd,81,41472,512,PSD engine,47775
+psd,81,41472,512,butterfly,238041
+psd,81,41472,512,rotators,694743
+psd,81,41472,512,top level,8486
+psd,82,41984,512,"FFT memory, crossbar and control",204084
+psd,82,41984,512,PSD engine,47976
+psd,82,41984,512,butterfly,244727
+psd,82,41984,512,rotators,684283
+psd,82,41984,512,top level,8480
+psd,83,42496,512,"FFT memory, crossbar and control",200138
+psd,83,42496,512,PSD engine,47962
+psd,83,42496,512,butterfly,241419
+psd,83,42496,512,rotators,694957
+psd,83,42496,512,top level,8972
+psd,84,43008,512,"FFT memory, crossbar and control",202840
+psd,84,43008,512,PSD engine,48617
+psd,84,43008,512,butterfly,244317
+psd,84,43008,512,rotators,699209
+psd,84,43008,512,top level,8662
+psd,85,43520,512,"FFT memory, crossbar and control",201506
+psd,85,43520,512,PSD engine,47981
+psd,85,43520,512,butterfly,244604
+psd,85,43520,512,rotators,689636
+psd,85,43520,512,top level,8278
+psd,86,44032,512,"FFT memory, crossbar and control",198488
+psd,86,44032,512,PSD engine,48481
+psd,86,44032,512,butterfly,238898
+psd,86,44032,512,rotators,691558
+psd,86,44032,512,top level,8708
+psd,87,44544,512,"FFT memory, crossbar and control",203674
+psd,87,44544,512,PSD engine,48227
+psd,87,44544,512,butterfly,245969
+psd,87,44544,512,rotators,687053
+psd,87,44544,512,top level,8722
+psd,88,45056,512,"FFT memory, crossbar and control",197298
+psd,88,45056,512,PSD engine,51717
+psd,88,45056,512,butterfly,238648
+psd,88,45056,512,rotators,695226
+psd,88,45056,512,top level,9304
+psd,89,45568,512,"FFT memory, crossbar and control",203644
+psd,89,45568,512,PSD engine,47195
+psd,89,45568,512,butterfly,243067
+psd,89,45568,512,rotators,679414
+psd,89,45568,512,top level,8620
+psd,90,46080,512,"FFT memory, crossbar and control",199188
+psd,90,46080,512,PSD engine,44134
+psd,90,46080,512,butterfly,244516
+psd,90,46080,512,rotators,704258
+psd,90,46080,512,top level,7230
+psd,91,46592,512,"FFT memory, crossbar and control",201652
+psd,91,46592,512,PSD engine,42359
+psd,91,46592,512,butterfly,243735
+psd,91,46592,512,rotators,700951
+psd,91,46592,512,top level,7528
+psd,92,47104,512,"FFT memory, crossbar and control",201752
+psd,92,47104,512,PSD engine,48243
+psd,92,47104,512,butterfly,244465
+psd,92,47104,512,rotators,682374
+psd,92,47104,512,top level,8468
+psd,93,47616,512,"FFT memory, crossbar and control",75668
+psd,93,47616,512,PSD engine,23677
+psd,93,47616,512,butterfly,92013
+psd,93,47616,512,rotators,272649
+psd,93,47616,512,squarer,2186
+psd,93,47616,512,top level,3733
+psd,94,48128,512,PSD engine,12897
+psd,94,48128,512,squarer,2402
+psd,94,48128,512,top level,55
+psd,95,48640,512,PSD engine,14610
+psd,95,48640,512,squarer,1837
+psd,95,48640,512,top level,48
+psd,96,49152,512,PSD engine,15665
+psd,96,49152,512,squarer,1514
+psd,96,49152,512,top level,56
+psd,97,49664,512,PSD engine,14080
+psd,97,49664,512,squarer,1833
+psd,97,49664,512,top level,35
+psd,98,50176,512,PSD engine,14354
+psd,98,50176,512,squarer,2087
+psd,98,50176,512,top level,27
+psd,99,50688,512,PSD engine,4696
+psd,99,50688,512,squarer,4371
+psd,99,50688,512,top level,6
+psd,100,51200,512,PSD engine,1619
+psd,100,51200,512,squarer,6636
+psd,100,51200,512,top level,2
+psd,101,51712,512,PSD engine,4879
+psd,101,51712,512,squarer,4310
+psd,101,51712,512,top level,14
+psd,102,52224,512,PSD engine,13579
+psd,102,52224,512,squarer,2393
+psd,102,52224,512,top level,32
+psd,103,52736,512,PSD engine,15658
+psd,103,52736,512,squarer,1625
+psd,103,52736,512,top level,34
+psd,104,53248,512,PSD engine,15225
+psd,104,53248,512,squarer,1615
+psd,104,53248,512,top level,29
+psd,105,53760,512,PSD engine,16223
+psd,105,53760,512,squarer,1376
+psd,105,53760,512,top level,33
+psd,106,54272,512,PSD engine,16406
+psd,106,54272,512,squarer,1478
+psd,106,54272,512,top level,27
+psd,107,54784,512,PSD engine,15111
+psd,107,54784,512,squarer,1493
+psd,107,54784,512,top level,27
+psd,108,55296,512,PSD engine,15807
+psd,108,55296,512,squarer,1520
+psd,108,55296,512,top level,31
+psd,109,55808,512,PSD engine,15966
+psd,109,55808,512,squarer,1461
+psd,109,55808,512,top level,26
+psd,110,56320,512,PSD engine,16044
+psd,110,56320,512,squarer,1537
+psd,110,56320,512,top level,28
+psd,111,56832,512,PSD engine,15687
+psd,111,56832,512,squarer,1462
+psd,111,56832,512,top level,29
+psd,112,57344,512,PSD engine,13377
+psd,112,57344,512,squarer,2208
+psd,112,57344,512,top level,21
+psd,113,57856,512,PSD engine,17529
+psd,113,57856,512,squarer,1535
+psd,113,57856,512,top level,26
+psd,114,58368,512,PSD engine,15791
+psd,114,58368,512,squarer,1459
+psd,114,58368,512,top level,27
+psd,115,58880,512,PSD engine,16278
+psd,115,58880,512,squarer,1438
+psd,115,58880,512,top level,15
+psd,116,59392,512,PSD engine,16625
+psd,116,59392,512,squarer,1224
+psd,116,59392,512,top level,19
+psd,117,59904,512,PSD engine,15442
+psd,117,59904,512,squarer,1513
+psd,117,59904,512,top level,29
+psd,118,60416,512,PSD engine,17534
+psd,118,60416,512,squarer,1284
+psd,118,60416,512,top level,25
+psd,119,60928,512,PSD engine,16791
+psd,119,60928,512,squarer,1170
+psd,119,60928,512,top level,16
+psd,120,61440,512,PSD engine,16418
+psd,120,61440,512,squarer,1431
+psd,120,61440,512,top level,9
+psd,121,61952,512,PSD engine,16544
+psd,121,61952,512,squarer,1225
+psd,121,61952,512,top level,17
+psd,122,62464,512,PSD engine,17179
+psd,122,62464,512,squarer,1257
+psd,122,62464,512,top level,14
+psd,123,62976,512,PSD engine,16580
+psd,123,62976,512,squarer,1227
+psd,123,62976,512,top level,18
+psd,124,63488,512,PSD engine,16592
+psd,124,63488,512,squarer,1352
+psd,124,63488,512,top level,12
+psd,125,64000,512,PSD engine,16584
+psd,125,64000,512,squarer,1293
+psd,125,64000,512,top level,14
+psd,126,64512,512,PSD engine,17391
+psd,126,64512,512,squarer,1236
+psd,126,64512,512,top level,27
+psd,127,65024,512,PSD engine,16254
+psd,127,65024,512,squarer,1357
+psd,127,65024,512,top level,22
+psd,128,65536,512,PSD engine,16224
+psd,128,65536,512,squarer,1484
+psd,128,65536,512,top level,27
+psd,129,66048,512,PSD engine,16663
+psd,129,66048,512,squarer,1141
+psd,129,66048,512,top level,14
+psd,130,66560,512,PSD engine,15212
+psd,130,66560,512,squarer,1741
+psd,130,66560,512,top level,18
+psd,131,67072,512,PSD engine,16676
+psd,131,67072,512,squarer,1295
+psd,131,67072,512,top level,29
+psd,132,67584,512,PSD engine,16256
+psd,132,67584,512,squarer,1617
+psd,132,67584,512,top level,31
+psd,133,68096,512,PSD engine,13610
+psd,133,68096,512,squarer,2163
+psd,133,68096,512,top level,20
+psd,134,68608,512,PSD engine,15990
+psd,134,68608,512,squarer,1390
+psd,134,68608,512,top level,32
+psd,135,69120,512,PSD engine,16570
+psd,135,69120,512,squarer,1500
+psd,135,69120,512,top level,24
+psd,136,69632,512,PSD engine,16103
+psd,136,69632,512,squarer,1358
+psd,136,69632,512,top level,26
+psd,137,70144,512,PSD engine,15207
+psd,137,70144,512,squarer,1540
+psd,137,70144,512,top level,32
+psd,138,70656,512,PSD engine,15873
+psd,138,70656,512,squarer,1530
+psd,138,70656,512,top level,20
+psd,139,71168,512,PSD engine,16390
+psd,139,71168,512,squarer,1502
+psd,139,71168,512,top level,25
+psd,140,71680,512,PSD engine,15709
+psd,140,71680,512,squarer,1516
+psd,140,71680,512,top level,32
+psd,141,72192,512,PSD engine,15655
+psd,141,72192,512,squarer,1786
+psd,141,72192,512,top level,26
+psd,142,72704,512,PSD engine,14430
+psd,142,72704,512,squarer,2130
+psd,142,72704,512,top level,35
+psd,143,73216,512,PSD engine,9058
+psd,143,73216,512,squarer,3160
+psd,143,73216,512,top level,19
+psd,144,73728,512,PSD engine,1605
+psd,144,73728,512,squarer,6538
+psd,144,73728,512,top level,2
+psd,145,74240,512,PSD engine,2447
+psd,145,74240,512,squarer,5106
+psd,145,74240,512,top level,4
+psd,146,74752,512,PSD engine,10403
+psd,146,74752,512,squarer,2849
+psd,146,74752,512,top level,15
+psd,147,75264,512,PSD engine,14316
+psd,147,75264,512,squarer,1868
+psd,147,75264,512,top level,31
+psd,148,75776,512,PSD engine,15573
+psd,148,75776,512,squarer,1662
+psd,148,75776,512,top level,51
+psd,149,76288,512,PSD engine,14814
+psd,149,76288,512,squarer,1674
+psd,149,76288,512,top level,56
+psd,150,76800,512,PSD engine,14736
+psd,150,76800,512,squarer,2090
+psd,150,76800,512,top level,53
+psd,151,77312,512,"FFT memory, crossbar and control",14676
+psd,151,77312,512,PSD engine,7768
+psd,151,77312,512,squarer,2650
+psd,151,77312,512,top level,660
+psd,152,77824,512,"FFT memory, crossbar and control",133100
+psd,152,77824,512,PSD engine,4922
+psd,152,77824,512,butterfly,51205
+psd,152,77824,512,rotator ROMs,7438
+psd,152,77824,512,rotators,186227
+psd,152,77824,512,top level,3861
+psd,153,78336,512,"FFT memory, crossbar and control",258980
+psd,153,78336,512,PSD engine,49282
+psd,153,78336,512,butterfly,275878
+psd,153,78336,512,rotator ROMs,4262
+psd,153,78336,512,rotators,810990
+psd,153,78336,512,top level,9229
+psd,154,78848,512,"FFT memory, crossbar and control",206254
+psd,154,78848,512,PSD engine,47259
+psd,154,78848,512,butterfly,253180
+psd,154,78848,512,rotators,712650
+psd,154,78848,512,top level,6958
+psd,155,79360,512,"FFT memory, crossbar and control",198282
+psd,155,79360,512,PSD engine,47386
+psd,155,79360,512,butterfly,244329
+psd,155,79360,512,rotators,716065
+psd,155,79360,512,top level,7154
+psd,156,79872,512,"FFT memory, crossbar and control",208308
+psd,156,79872,512,PSD engine,47536
+psd,156,79872,512,butterfly,253034
+psd,156,79872,512,rotators,718310
+psd,156,79872,512,top level,8028
+psd,157,80384,512,"FFT memory, crossbar and control",202878
+psd,157,80384,512,PSD engine,50755
+psd,157,80384,512,butterfly,247791
+psd,157,80384,512,rotators,722083
+psd,157,80384,512,top level,9086
+psd,158,80896,512,"FFT memory, crossbar and control",206036
+psd,158,80896,512,PSD engine,49099
+psd,158,80896,512,butterfly,250205
+psd,158,80896,512,rotators,726124
+psd,158,80896,512,top level,8542
+psd,159,81408,512,"FFT memory, crossbar and control",206988
+psd,159,81408,512,PSD engine,49515
+psd,159,81408,512,butterfly,252470
+psd,159,81408,512,rotators,717516
+psd,159,81408,512,top level,8836
+psd,160,81920,512,"FFT memory, crossbar and control",200268
+psd,160,81920,512,PSD engine,49529
+psd,160,81920,512,butterfly,243506
+psd,160,81920,512,rotators,712346
+psd,160,81920,512,top level,8242
+psd,161,82432,512,"FFT memory, crossbar and control",207570
+psd,161,82432,512,PSD engine,49609
+psd,161,82432,512,butterfly,253557
+psd,161,82432,512,rotators,714182
+psd,161,82432,512,top level,8728
+psd,162,82944,512,"FFT memory, crossbar and control",201316
+psd,162,82944,512,PSD engine,49767
+psd,162,82944,512,butterfly,246174
+psd,162,82944,512,rotators,722541
+psd,162,82944,512,top level,8046
+psd,163,83456,512,"FFT memory, crossbar and control",208482
+psd,163,83456,512,PSD engine,50324
+psd,163,83456,512,butterfly,251483
+psd,163,83456,512,rotators,721125
+psd,163,83456,512,top level,8290
+psd,164,83968,512,"FFT memory, crossbar and control",202574
+psd,164,83968,512,PSD engine,49528
+psd,164,83968,512,butterfly,249881
+psd,164,83968,512,rotators,725908
+psd,164,83968,512,top level,8114
+psd,165,84480,512,"FFT memory, crossbar and control",205476
+psd,165,84480,512,PSD engine,50740
+psd,165,84480,512,butterfly,248060
+psd,165,84480,512,rotators,715821
+psd,165,84480,512,top level,9238
+psd,166,84992,512,"FFT memory, crossbar and control",207848
+psd,166,84992,512,PSD engine,49657
+psd,166,84992,512,butterfly,254125
+psd,166,84992,512,rotators,716080
+psd,166,84992,512,top level,8626
+psd,167,85504,512,"FFT memory, crossbar and control",199104
+psd,167,85504,512,PSD engine,50294
+psd,167,85504,512,butterfly,242662
+psd,167,85504,512,rotators,713863
+psd,167,85504,512,top level,8788
+psd,168,86016,512,"FFT memory, crossbar and control",208756
+psd,168,86016,512,PSD engine,48665
+psd,168,86016,512,butterfly,254675
+psd,168,86016,512,rotators,716115
+psd,168,86016,512,top level,8482
+psd,169,86528,512,"FFT memory, crossbar and control",201214
+psd,169,86528,512,PSD engine,46718
+psd,169,86528,512,butterfly,245892
+psd,169,86528,512,rotators,722418
+psd,169,86528,512,top level,7464
+psd,170,87040,512,"FFT memory, crossbar and control",205398
+psd,170,87040,512,PSD engine,46540
+psd,170,87040,512,butterfly,251242
+psd,170,87040,512,rotators,722942
+psd,170,87040,512,top level,6338
+psd,171,87552,512,"FFT memory, crossbar and control",205070
+psd,171,87552,512,PSD engine,48019
+psd,171,87552,512,butterfly,250710
+psd,171,87552,512,rotators,725179
+psd,171,87552,512,top level,8312
+psd,172,88064,512,"FFT memory, crossbar and control",45582
+psd,172,88064,512,PSD engine,25600
+psd,172,88064,512,butterfly,56788
+psd,172,88064,512,rotators,164273
+psd,172,88064,512,squarer,1176
+psd,172,88064,512,top level,2442
+psd,173,88576,512,PSD engine,15796
+psd,173,88576,512,squarer,1623
+psd,173,88576,512,top level,56
+psd,174,89088,512,PSD engine,15592
+psd,174,89088,512,squarer,1734
+psd,174,89088,512,top level,53
+psd,175,89600,512,PSD engine,15805
+psd,175,89600,512,squarer,1588
+psd,175,89600,512,top level,54
+psd,176,90112,512,PSD engine,12797
+psd,176,90112,512,squarer,2032
+psd,176,90112,512,top level,50
+psd,177,90624,512,PSD engine,10419
+psd,177,90624,512,squarer,2739
+psd,177,90624,512,top level,69
+psd,178,91136,512,PSD engine,944
+psd,178,91136,512,squarer,4946
+psd,178,91136,512,top level,9
+psd,179,91648,512,PSD engine,1785
+psd,179,91648,512,squarer,4755
+psd,179,91648,512,top level,14
+psd,180,92160,512,PSD engine,9375
+psd,180,92160,512,squarer,2893
+psd,180,92160,512,top level,35
+psd,181,92672,512,PSD engine,12850
+psd,181,92672,512,squarer,2314
+psd,181,92672,512,top level,47
+psd,182,93184,512,PSD engine,14852
+psd,182,93184,512,squarer,1838
+psd,182,93184,512,top level,48
+psd,183,93696,512,PSD engine,15425
+psd,183,93696,512,squarer,1994
+psd,183,93696,512,top level,48
+psd,184,94208,512,PSD engine,16070
+psd,184,94208,512,squarer,1778
+psd,184,94208,512,top level,53
+psd,185,94720,512,PSD engine,15609
+psd,185,94720,512,squarer,1634
+psd,185,94720,512,top level,37
+psd,186,95232,512,PSD engine,15340
+psd,186,95232,512,squarer,1663
+psd,186,95232,512,top level,46
+psd,187,95744,512,PSD engine,15489
+psd,187,95744,512,squarer,1603
+psd,187,95744,512,top level,40
+psd,188,96256,512,PSD engine,16223
+psd,188,96256,512,squarer,1629
+psd,188,96256,512,top level,37
+psd,189,96768,512,PSD engine,15756
+psd,189,96768,512,squarer,1513
+psd,189,96768,512,top level,47
+psd,190,97280,512,PSD engine,15776
+psd,190,97280,512,squarer,1575
+psd,190,97280,512,top level,45
+psd,191,97792,512,PSD engine,12978
+psd,191,97792,512,squarer,2319
+psd,191,97792,512,top level,45
+psd,192,98304,512,PSD engine,16674
+psd,192,98304,512,squarer,1409
+psd,192,98304,512,top level,41
+psd,193,98816,512,PSD engine,15584
+psd,193,98816,512,squarer,1857
+psd,193,98816,512,top level,31
+psd,194,99328,512,PSD engine,15041
+psd,194,99328,512,squarer,1914
+psd,194,99328,512,top level,43
+psd,195,99840,512,PSD engine,15759
+psd,195,99840,512,squarer,1882
+psd,195,99840,512,top level,32
+psd,196,100352,512,PSD engine,14751
+psd,196,100352,512,squarer,1934
+psd,196,100352,512,top level,41
+psd,197,100864,512,PSD engine,14468
+psd,197,100864,512,squarer,2099
+psd,197,100864,512,top level,38
+psd,198,101376,512,PSD engine,16523
+psd,198,101376,512,squarer,1507
+psd,198,101376,512,top level,31
+psd,199,101888,512,PSD engine,16449
+psd,199,101888,512,squarer,1745
+psd,199,101888,512,top level,33
+psd,200,102400,512,PSD engine,16401
+psd,200,102400,512,squarer,1570
+psd,200,102400,512,top level,44
+psd,201,102912,512,PSD engine,16560
+psd,201,102912,512,squarer,1716
+psd,201,102912,512,top level,27
+psd,202,103424,512,PSD engine,15776
+psd,202,103424,512,squarer,1428
+psd,202,103424,512,top level,38
+psd,203,103936,512,PSD engine,16718
+psd,203,103936,512,squarer,1533
+psd,203,103936,512,top level,32
+psd,204,104448,512,PSD engine,16057
+psd,204,104448,512,squarer,1559
+psd,204,104448,512,top level,44
+psd,205,104960,512,PSD engine,17296
+psd,205,104960,512,squarer,1579
+psd,205,104960,512,top level,36
+psd,206,105472,512,PSD engine,16076
+psd,206,105472,512,squarer,1695
+psd,206,105472,512,top level,39
+psd,207,105984,512,PSD engine,15569
+psd,207,105984,512,squarer,1751
+psd,207,105984,512,top level,34
+psd,208,106496,512,PSD engine,15037
+psd,208,106496,512,squarer,2037
+psd,208,106496,512,top level,35
+psd,209,107008,512,PSD engine,15668
+psd,209,107008,512,squarer,1662
+psd,209,107008,512,top level,31
+psd,210,107520,512,PSD engine,14760
+psd,210,107520,512,squarer,2085
+psd,210,107520,512,top level,37
+psd,211,108032,512,PSD engine,14865
+psd,211,108032,512,squarer,1753
+psd,211,108032,512,top level,45
+psd,212,108544,512,PSD engine,17017
+psd,212,108544,512,squarer,1599
+psd,212,108544,512,top level,38
+psd,213,109056,512,PSD engine,14354
+psd,213,109056,512,squarer,1929
+psd,213,109056,512,top level,37
+psd,214,109568,512,PSD engine,15021
+psd,214,109568,512,squarer,1904
+psd,214,109568,512,top level,54
+psd,215,110080,512,PSD engine,15682
+psd,215,110080,512,squarer,1611
+psd,215,110080,512,top level,39
+psd,216,110592,512,PSD engine,16728
+psd,216,110592,512,squarer,1426
+psd,216,110592,512,top level,41
+psd,217,111104,512,PSD engine,15579
+psd,217,111104,512,squarer,1733
+psd,217,111104,512,top level,43
+psd,218,111616,512,PSD engine,16253
+psd,218,111616,512,squarer,1605
+psd,218,111616,512,top level,48
+psd,219,112128,512,PSD engine,15630
+psd,219,112128,512,squarer,1767
+psd,219,112128,512,top level,41
+psd,220,112640,512,PSD engine,15739
+psd,220,112640,512,squarer,1617
+psd,220,112640,512,top level,43
+psd,221,113152,512,PSD engine,15300
+psd,221,113152,512,squarer,1960
+psd,221,113152,512,top level,46
+psd,222,113664,512,PSD engine,15155
+psd,222,113664,512,squarer,1881
+psd,222,113664,512,top level,46
+psd,223,114176,512,PSD engine,14047
+psd,223,114176,512,squarer,2088
+psd,223,114176,512,top level,56
+psd,224,114688,512,PSD engine,10933
+psd,224,114688,512,squarer,2812
+psd,224,114688,512,top level,42
+psd,225,115200,512,PSD engine,5047
+psd,225,115200,512,squarer,3681
+psd,225,115200,512,top level,31
+psd,226,115712,512,PSD engine,918
+psd,226,115712,512,squarer,4985
+psd,226,115712,512,top level,3
+psd,227,116224,512,PSD engine,4926
+psd,227,116224,512,squarer,4012
+psd,227,116224,512,top level,42
+psd,228,116736,512,PSD engine,12655
+psd,228,116736,512,squarer,2191
+psd,228,116736,512,top level,50
+psd,229,117248,512,PSD engine,14830
+psd,229,117248,512,squarer,1807
+psd,229,117248,512,top level,70
+psd,230,117760,512,PSD engine,15064
+psd,230,117760,512,squarer,1731
+psd,230,117760,512,top level,48
+psd,231,118272,512,PSD engine,15688
+psd,231,118272,512,squarer,1720
+psd,231,118272,512,top level,51
+psd,232,118784,512,PSD engine,16104
+psd,232,118784,512,squarer,1683
+psd,232,118784,512,top level,69
+psd,233,119296,512,PSD engine,10305
+psd,233,119296,512,squarer,189
+psd,233,119296,512,top level,2292
+psd,234,119808,512,PSD engine,8751
+psd,234,119808,512,top level,2555
+psd,235,120320,512,PSD engine,1565
+psd,235,120320,512,top level,465
+bsp,0,0,256,"FFT memory, crossbar and control",1
+bsp,0,0,256,bispectrum engine,1982
+bsp,0,0,256,butterfly,141
+bsp,0,0,256,rotators,132
+bsp,0,0,256,top level,1
+bsp,1,256,256,bispectrum engine,2044
+bsp,2,512,256,bispectrum engine,2048
+bsp,3,768,256,bispectrum engine,2044
+bsp,4,1024,256,"FFT memory, crossbar and control",27790
+bsp,4,1024,256,bispectrum engine,50
+bsp,4,1024,256,butterfly,1319
+bsp,4,1024,256,rotators,5846
+bsp,4,1024,256,top level,3903
+bsp,5,1280,256,"FFT memory, crossbar and control",28496
+bsp,5,1280,256,top level,4076
+bsp,6,1536,256,"FFT memory, crossbar and control",155436
+bsp,6,1536,256,bispectrum engine,2827
+bsp,6,1536,256,butterfly,128702
+bsp,6,1536,256,rotator ROMs,11700
+bsp,6,1536,256,rotators,406730
+bsp,6,1536,256,top level,2030
+bsp,7,1792,256,"FFT memory, crossbar and control",20458
+bsp,7,1792,256,bispectrum engine,6143
+bsp,7,1792,256,butterfly,23402
+bsp,7,1792,256,rotators,50635
+bsp,7,1792,256,top level,422
+bsp,8,2048,256,"FFT memory, crossbar and control",26548
+bsp,8,2048,256,bispectrum engine,5591
+bsp,8,2048,256,butterfly,27841
+bsp,8,2048,256,rotators,66688
+bsp,8,2048,256,top level,647
+bsp,9,2304,256,"FFT memory, crossbar and control",24714
+bsp,9,2304,256,bispectrum engine,6317
+bsp,9,2304,256,butterfly,26523
+bsp,9,2304,256,rotators,65707
+bsp,9,2304,256,top level,579
+bsp,10,2560,256,"FFT memory, crossbar and control",17525
+bsp,10,2560,256,bispectrum engine,5758
+bsp,10,2560,256,butterfly,17872
+bsp,10,2560,256,rotators,46738
+bsp,10,2560,256,top level,554
+bsp,11,2816,256,bispectrum engine,4773
+bsp,12,3072,256,bispectrum engine,5021
+bsp,13,3328,256,bispectrum engine,4978
+bsp,14,3584,256,bispectrum engine,4569
+bsp,15,3840,256,bispectrum engine,5712
+bsp,16,4096,256,bispectrum engine,5081
+bsp,17,4352,256,bispectrum engine,5068
+bsp,18,4608,256,bispectrum engine,5892
+bsp,19,4864,256,bispectrum engine,5354
+bsp,20,5120,256,bispectrum engine,5029
+bsp,21,5376,256,bispectrum engine,5515
+bsp,22,5632,256,bispectrum engine,5311
+bsp,23,5888,256,bispectrum engine,5702
+bsp,24,6144,256,bispectrum engine,5292
+bsp,25,6400,256,bispectrum engine,6329
+bsp,26,6656,256,bispectrum engine,5966
+bsp,27,6912,256,"FFT memory, crossbar and control",21845
+bsp,27,6912,256,bispectrum engine,1430
+bsp,27,6912,256,top level,3512
+bsp,28,7168,256,"FFT memory, crossbar and control",29666
+bsp,28,7168,256,bispectrum engine,14
+bsp,28,7168,256,butterfly,1726
+bsp,28,7168,256,rotators,7525
+bsp,28,7168,256,top level,4216
+bsp,29,7424,256,"FFT memory, crossbar and control",161407
+bsp,29,7424,256,bispectrum engine,2000
+bsp,29,7424,256,butterfly,125556
+bsp,29,7424,256,rotator ROMs,11700
+bsp,29,7424,256,rotators,416318
+bsp,29,7424,256,top level,2976
+bsp,30,7680,256,"FFT memory, crossbar and control",47710
+bsp,30,7680,256,bispectrum engine,6564
+bsp,30,7680,256,butterfly,50242
+bsp,30,7680,256,rotators,171700
+bsp,30,7680,256,top level,466
+bsp,31,7936,256,"FFT memory, crossbar and control",50996
+bsp,31,7936,256,bispectrum engine,6622
+bsp,31,7936,256,butterfly,59461
+bsp,31,7936,256,rotators,148440
+bsp,31,7936,256,top level,793
+bsp,32,8192,256,"FFT memory, crossbar and control",50442
+bsp,32,8192,256,bispectrum engine,7332
+bsp,32,8192,256,butterfly,56183
+bsp,32,8192,256,rotators,155185
+bsp,32,8192,256,top level,1114
+bsp,33,8448,256,"FFT memory, crossbar and control",45861
+bsp,33,8448,256,bispectrum engine,6793
+bsp,33,8448,256,butterfly,48879
+bsp,33,8448,256,rotators,151449
+bsp,33,8448,256,top level,1142
+bsp,34,8704,256,"FFT memory, crossbar and control",2375
+bsp,34,8704,256,bispectrum engine,10284
+bsp,34,8704,256,butterfly,3009
+bsp,34,8704,256,rotators,12134
+bsp,34,8704,256,top level,51
+bsp,35,8960,256,bispectrum engine,10494
+bsp,36,9216,256,bispectrum engine,10172
+bsp,37,9472,256,bispectrum engine,10690
+bsp,38,9728,256,bispectrum engine,10615
+bsp,39,9984,256,bispectrum engine,11167
+bsp,40,10240,256,bispectrum engine,11138
+bsp,41,10496,256,bispectrum engine,11131
+bsp,42,10752,256,bispectrum engine,10713
+bsp,43,11008,256,bispectrum engine,10744
+bsp,44,11264,256,bispectrum engine,10997
+bsp,45,11520,256,bispectrum engine,10925
+bsp,46,11776,256,bispectrum engine,11116
+bsp,47,12032,256,bispectrum engine,11149
+bsp,48,12288,256,bispectrum engine,10897
+bsp,49,12544,256,bispectrum engine,10801
+bsp,50,12800,256,"FFT memory, crossbar and control",15793
+bsp,50,12800,256,bispectrum engine,4834
+bsp,50,12800,256,top level,2551
+bsp,51,13056,256,"FFT memory, crossbar and control",29282
+bsp,51,13056,256,bispectrum engine,11
+bsp,51,13056,256,butterfly,1949
+bsp,51,13056,256,rotators,7296
+bsp,51,13056,256,top level,4269
+bsp,52,13312,256,"FFT memory, crossbar and control",123217
+bsp,52,13312,256,bispectrum engine,1176
+bsp,52,13312,256,butterfly,92739
+bsp,52,13312,256,rotator ROMs,11700
+bsp,52,13312,256,rotators,334578
+bsp,52,13312,256,top level,2982
+bsp,53,13568,256,"FFT memory, crossbar and control",89228
+bsp,53,13568,256,bispectrum engine,6579
+bsp,53,13568,256,butterfly,87684
+bsp,53,13568,256,rotators,244036
+bsp,53,13568,256,top level,1578
+bsp,54,13824,256,"FFT memory, crossbar and control",53696
+bsp,54,13824,256,bispectrum engine,7397
+bsp,54,13824,256,butterfly,66104
+bsp,54,13824,256,rotators,176134
+bsp,54,13824,256,top level,1038
+bsp,55,14080,256,"FFT memory, crossbar and control",50922
+bsp,55,14080,256,bispectrum engine,6951
+bsp,55,14080,256,butterfly,62792
+bsp,55,14080,256,rotators,173613
+bsp,55,14080,256,top level,1104
+bsp,56,14336,256,"FFT memory, crossbar and control",49768
+bsp,56,14336,256,bispectrum engine,7597
+bsp,56,14336,256,butterfly,61691
+bsp,56,14336,256,rotators,178347
+bsp,56,14336,256,top level,1356
+bsp,57,14592,256,"FFT memory, crossbar and control",12877
+bsp,57,14592,256,bispectrum engine,12327
+bsp,57,14592,256,butterfly,15656
+bsp,57,14592,256,rotators,50475
+bsp,57,14592,256,top level,443
+bsp,58,14848,256,bispectrum engine,12790
+bsp,58,14848,256,top level,132
+bsp,59,15104,256,bispectrum engine,13357
+bsp,59,15104,256,top level,260
+bsp,60,15360,256,bispectrum engine,11913
+bsp,61,15616,256,bispectrum engine,11909
+bsp,62,15872,256,bispectrum engine,11755
+bsp,63,16128,256,bispectrum engine,11836
+bsp,64,16384,256,bispectrum engine,11648
+bsp,65,16640,256,bispectrum engine,11825
+bsp,66,16896,256,bispectrum engine,12712
+bsp,66,16896,256,top level,102
+bsp,67,17152,256,bispectrum engine,12125
+bsp,67,17152,256,top level,34
+bsp,68,17408,256,bispectrum engine,11823
+bsp,69,17664,256,bispectrum engine,12549
+bsp,69,17664,256,top level,68
+bsp,70,17920,256,bispectrum engine,13049
+bsp,70,17920,256,top level,136
+bsp,71,18176,256,bispectrum engine,13256
+bsp,71,18176,256,top level,136
+bsp,72,18432,256,bispectrum engine,12989
+bsp,72,18432,256,top level,68
+bsp,73,18688,256,"FFT memory, crossbar and control",9847
+bsp,73,18688,256,bispectrum engine,9667
+bsp,73,18688,256,top level,1750
+bsp,74,18944,256,"FFT memory, crossbar and control",26934
+bsp,74,18944,256,top level,4251
+bsp,75,19200,256,"FFT memory, crossbar and control",78448
+bsp,75,19200,256,bispectrum engine,602
+bsp,75,19200,256,butterfly,52572
+bsp,75,19200,256,rotator ROMs,7184
+bsp,75,19200,256,rotators,205702
+bsp,75,19200,256,top level,2990
+bsp,76,19456,256,"FFT memory, crossbar and control",131731
+bsp,76,19456,256,bispectrum engine,5564
+bsp,76,19456,256,butterfly,119619
+bsp,76,19456,256,rotator ROMs,4516
+bsp,76,19456,256,rotators,342041
+bsp,76,19456,256,top level,2149
+bsp,77,19712,256,"FFT memory, crossbar and control",47856
+bsp,77,19712,256,bispectrum engine,7246
+bsp,77,19712,256,butterfly,59084
+bsp,77,19712,256,rotators,159416
+bsp,77,19712,256,top level,1248
+bsp,78,19968,256,"FFT memory, crossbar and control",50028
+bsp,78,19968,256,bispectrum engine,7348
+bsp,78,19968,256,butterfly,60518
+bsp,78,19968,256,rotators,166020
+bsp,78,19968,256,top level,1201
+bsp,79,20224,256,"FFT memory, crossbar and control",51476
+bsp,79,20224,256,bispectrum engine,7432
+bsp,79,20224,256,butterfly,64544
+bsp,79,20224,256,rotators,165924
+bsp,79,20224,256,top level,995
+bsp,80,20480,256,"FFT memory, crossbar and control",24634
+bsp,80,20480,256,bispectrum engine,11004
+bsp,80,20480,256,butterfly,31107
+bsp,80,20480,256,rotators,84319
+bsp,80,20480,256,top level,575
+bsp,81,20736,256,bispectrum engine,13089
+bsp,81,20736,256,top level,219
+bsp,82,20992,256,bispectrum engine,12395
+bsp,82,20992,256,top level,161
+bsp,83,21248,256,bispectrum engine,12218
+bsp,83,21248,256,top level,132
+bsp,84,21504,256,bispectrum engine,11606
+bsp,85,21760,256,bispectrum engine,11780
+bsp,86,22016,256,bispectrum engine,11432
+bsp,87,22272,256,bispectrum engine,11721
+bsp,88,22528,256,bispectrum engine,11605
+bsp,89,22784,256,bispectrum engine,12591
+bsp,89,22784,256,top level,68
+bsp,90,23040,256,bispectrum engine,12777
+bsp,90,23040,256,top level,68
+bsp,91,23296,256,bispectrum engine,12297
+bsp,92,23552,256,bispectrum engine,12641
+bsp,92,23552,256,top level,68
+bsp,93,23808,256,bispectrum engine,13171
+bsp,93,23808,256,top level,272
+bsp,94,24064,256,bispectrum engine,13092
+bsp,94,24064,256,top level,204
+bsp,95,24320,256,bispectrum engine,13913
+bsp,95,24320,256,top level,266
+bsp,96,24576,256,"FFT memory, crossbar and control",3865
+bsp,96,24576,256,bispectrum engine,13633
+bsp,96,24576,256,top level,1153
+bsp,97,24832,256,"FFT memory, crossbar and control",25013
+bsp,97,24832,256,top level,4126
+bsp,98,25088,256,"FFT memory, crossbar and control",44014
+bsp,98,25088,256,bispectrum engine,195
+bsp,98,25088,256,butterfly,18565
+bsp,98,25088,256,rotator ROMs,2638
+bsp,98,25088,256,rotators,74509
+bsp,98,25088,256,top level,3389
+bsp,99,25344,256,"FFT memory, crossbar and control",156479
+bsp,99,25344,256,bispectrum engine,4064
+bsp,99,25344,256,butterfly,137850
+bsp,99,25344,256,rotator ROMs,9062
+bsp,99,25344,256,rotators,445949
+bsp,99,25344,256,top level,1930
+bsp,100,25600,256,"FFT memory, crossbar and control",46872
+bsp,100,25600,256,bispectrum engine,7182
+bsp,100,25600,256,butterfly,53102
+bsp,100,25600,256,rotators,139400
+bsp,100,25600,256,top level,1117
+bsp,101,25856,256,"FFT memory, crossbar and control",49608
+bsp,101,25856,256,bispectrum engine,7574
+bsp,101,25856,256,butterfly,58808
+bsp,101,25856,256,rotators,150621
+bsp,101,25856,256,top level,1160
+bsp,102,26112,256,"FFT memory, crossbar and control",47678
+bsp,102,26112,256,bispectrum engine,7400
+bsp,102,26112,256,butterfly,54440
+bsp,102,26112,256,rotators,131557
+bsp,102,26112,256,top level,1218
+bsp,103,26368,256,"FFT memory, crossbar and control",32860
+bsp,103,26368,256,bispectrum engine,9255
+bsp,103,26368,256,butterfly,38323
+bsp,103,26368,256,rotators,99741
+bsp,103,26368,256,top level,1004
+bsp,104,26624,256,bispectrum engine,12368
+bsp,104,26624,256,top level,347
+bsp,105,26880,256,bispectrum engine,10360
+bsp,105,26880,256,top level,212
+bsp,106,27136,256,bispectrum engine,10201
+bsp,106,27136,256,top level,132
+bsp,107,27392,256,bispectrum engine,10065
+bsp,108,27648,256,bispectrum engine,10610
+bsp,108,27648,256,top level,68
+bsp,109,27904,256,bispectrum engine,10155
+bsp,110,28160,256,bispectrum engine,10534
+bsp,110,28160,256,top level,68
+bsp,111,28416,256,bispectrum engine,10333
+bsp,111,28416,256,top level,66
+bsp,112,28672,256,bispectrum engine,11459
+bsp,112,28672,256,top level,336
+bsp,113,28928,256,bispectrum engine,11778
+bsp,113,28928,256,top level,336
+bsp,114,29184,256,bispectrum engine,11282
+bsp,114,29184,256,top level,200
+bsp,115,29440,256,bispectrum engine,11281
+bsp,115,29440,256,top level,202
+bsp,116,29696,256,bispectrum engine,11390
+bsp,116,29696,256,top level,173
+bsp,117,29952,256,bispectrum engine,11493
+bsp,117,29952,256,top level,277
+bsp,118,30208,256,bispectrum engine,10405
+bsp,118,30208,256,top level,374
+bsp,119,30464,256,bispectrum engine,14660
+bsp,119,30464,256,top level,942
+bsp,120,30720,256,"FFT memory, crossbar and control",24017
+bsp,120,30720,256,bispectrum engine,1040
+bsp,120,30720,256,top level,4054
+bsp,121,30976,256,"FFT memory, crossbar and control",1642
+bsp,121,30976,256,bispectrum engine,4358
+bsp,121,30976,256,top level,1459
+bsp,122,31232,256,bispectrum engine,2444
+bsp,122,31232,256,top level,647
+bsp,123,31488,256,bispectrum engine,5038
+bsp,123,31488,256,top level,1518
+bsp,124,31744,256,bispectrum engine,6802
+bsp,124,31744,256,top level,2169
+bsp,125,32000,256,bispectrum engine,1095
+bsp,125,32000,256,top level,302
+fft,0,0,64,"FFT memory, crossbar and control",17844
+fft,0,0,64,butterfly,1991
+fft,0,0,64,rotators,7524
+fft,1,64,64,"FFT memory, crossbar and control",17554
+fft,2,128,64,"FFT memory, crossbar and control",18164
+fft,3,192,64,"FFT memory, crossbar and control",18116
+fft,4,256,64,"FFT memory, crossbar and control",17162
+fft,5,320,64,"FFT memory, crossbar and control",18098
+fft,6,384,64,"FFT memory, crossbar and control",18181
+fft,7,448,64,"FFT memory, crossbar and control",17487
+fft,8,512,64,"FFT memory, crossbar and control",63088
+fft,8,512,64,butterfly,56601
+fft,8,512,64,rotator ROMs,4551
+fft,8,512,64,rotators,155596
+fft,9,576,64,"FFT memory, crossbar and control",72811
+fft,9,576,64,butterfly,67139
+fft,9,576,64,rotator ROMs,5435
+fft,9,576,64,rotators,198563
+fft,10,640,64,"FFT memory, crossbar and control",76213
+fft,10,640,64,butterfly,67028
+fft,10,640,64,rotator ROMs,1714
+fft,10,640,64,rotators,177782
+fft,11,704,64,"FFT memory, crossbar and control",51278
+fft,11,704,64,butterfly,54224
+fft,11,704,64,rotators,138457
+fft,12,768,64,"FFT memory, crossbar and control",53956
+fft,12,768,64,butterfly,67152
+fft,12,768,64,rotators,171824
+fft,13,832,64,"FFT memory, crossbar and control",53938
+fft,13,832,64,butterfly,67152
+fft,13,832,64,rotators,171824
+fft,14,896,64,"FFT memory, crossbar and control",53964
+fft,14,896,64,butterfly,67152
+fft,14,896,64,rotators,171824
+fft,15,960,64,"FFT memory, crossbar and control",53975
+fft,15,960,64,butterfly,67152
+fft,15,960,64,rotators,171824
+fft,16,1024,64,"FFT memory, crossbar and control",53938
+fft,16,1024,64,butterfly,67152
+fft,16,1024,64,rotators,171824
+fft,17,1088,64,"FFT memory, crossbar and control",53972
+fft,17,1088,64,butterfly,67152
+fft,17,1088,64,rotators,171824
+fft,18,1152,64,"FFT memory, crossbar and control",53884
+fft,18,1152,64,butterfly,67152
+fft,18,1152,64,rotators,171824
+fft,19,1216,64,"FFT memory, crossbar and control",28468
+fft,19,1216,64,butterfly,29731
+fft,19,1216,64,rotators,81537
+fft,20,1280,64,"FFT memory, crossbar and control",9157
+fft,21,1344,64,"FFT memory, crossbar and control",9120
+fft,22,1408,64,"FFT memory, crossbar and control",9122
+fft,23,1472,64,"FFT memory, crossbar and control",8747
+fft,24,1536,64,"FFT memory, crossbar and control",8834
+fft,25,1600,64,"FFT memory, crossbar and control",9086
+fft,26,1664,64,"FFT memory, crossbar and control",9343
+fft,27,1728,64,"FFT memory, crossbar and control",35620
+fft,27,1728,64,butterfly,26213
+fft,27,1728,64,rotator ROMs,2713
+fft,27,1728,64,rotators,82642
+fft,28,1792,64,"FFT memory, crossbar and control",62158
+fft,28,1792,64,butterfly,48517
+fft,28,1792,64,rotator ROMs,5543
+fft,28,1792,64,rotators,148035
+fft,29,1856,64,"FFT memory, crossbar and control",73836
+fft,29,1856,64,butterfly,60130
+fft,29,1856,64,rotator ROMs,3444
+fft,29,1856,64,rotators,160144
+fft,30,1920,64,"FFT memory, crossbar and control",56592
+fft,30,1920,64,butterfly,49706
+fft,30,1920,64,rotators,126459
+fft,31,1984,64,"FFT memory, crossbar and control",51773
+fft,31,1984,64,butterfly,64810
+fft,31,1984,64,rotators,169274
+fft,32,2048,64,"FFT memory, crossbar and control",52400
+fft,32,2048,64,butterfly,64810
+fft,32,2048,64,rotators,169274
+fft,33,2112,64,"FFT memory, crossbar and control",52448
+fft,33,2112,64,butterfly,64810
+fft,33,2112,64,rotators,169274
+fft,34,2176,64,"FFT memory, crossbar and control",52132
+fft,34,2176,64,butterfly,64810
+fft,34,2176,64,rotators,169274
+fft,35,2240,64,"FFT memory, crossbar and control",52331
+fft,35,2240,64,butterfly,64810
+fft,35,2240,64,rotators,169274
+fft,36,2304,64,"FFT memory, crossbar and control",52424
+fft,36,2304,64,butterfly,64810
+fft,36,2304,64,rotators,169274
+fft,37,2368,64,"FFT memory, crossbar and control",52092
+fft,37,2368,64,butterfly,64810
+fft,37,2368,64,rotators,169274
+fft,38,2432,64,"FFT memory, crossbar and control",37836
+fft,38,2432,64,butterfly,48670
+fft,38,2432,64,rotators,133433
+fft,39,2496,64,"FFT memory, crossbar and control",621
+fft,40,2560,64,"FFT memory, crossbar and control",639
+fft,41,2624,64,"FFT memory, crossbar and control",621
+fft,42,2688,64,"FFT memory, crossbar and control",656
+fft,43,2752,64,"FFT memory, crossbar and control",621
+fft,44,2816,64,"FFT memory, crossbar and control",639
+fft,45,2880,64,"FFT memory, crossbar and control",621
+fft,46,2944,64,"FFT memory, crossbar and control",7331
+fft,46,2944,64,butterfly,4072
+fft,46,2944,64,rotator ROMs,966
+fft,46,2944,64,rotators,15709
+fft,47,3008,64,"FFT memory, crossbar and control",15665
+fft,47,3008,64,butterfly,4870
+fft,47,3008,64,rotator ROMs,5584
+fft,47,3008,64,rotators,17922
+fft,48,3072,64,"FFT memory, crossbar and control",11342
+fft,48,3072,64,butterfly,4706
+fft,48,3072,64,rotator ROMs,5150
+fft,48,3072,64,rotators,18067
+fft,49,3136,64,"FFT memory, crossbar and control",8143
+fft,49,3136,64,butterfly,41
+fft,49,3136,64,rotators,3
+fft,50,3200,64,"FFT memory, crossbar and control",2780
+fft,50,3200,64,butterfly,282
+fft,50,3200,64,rotators,2116
+fft,51,3264,64,"FFT memory, crossbar and control",2778
+fft,51,3264,64,butterfly,282
+fft,51,3264,64,rotators,2116
+fft,52,3328,64,"FFT memory, crossbar and control",2781
+fft,52,3328,64,butterfly,282
+fft,52,3328,64,rotators,2116
+fft,53,3392,64,"FFT memory, crossbar and control",2778
+fft,53,3392,64,butterfly,282
+fft,53,3392,64,rotators,2116
+fft,54,3456,64,"FFT memory, crossbar and control",2780
+fft,54,3456,64,butterfly,282
+fft,54,3456,64,rotators,2116
+fft,55,3520,64,"FFT memory, crossbar and control",2778
+fft,55,3520,64,butterfly,282
+fft,55,3520,64,rotators,2116
+fft,56,3584,64,"FFT memory, crossbar and control",2781
+fft,56,3584,64,butterfly,282
+fft,56,3584,64,rotators,2116
+fft,57,3648,64,"FFT memory, crossbar and control",2885
+fft,57,3648,64,butterfly,241
+fft,57,3648,64,rotators,2113
+fft,58,3712,64,"FFT memory, crossbar and control",18030
+fft,59,3776,64,"FFT memory, crossbar and control",18045
+fft,60,3840,64,"FFT memory, crossbar and control",18031
+fft,61,3904,64,"FFT memory, crossbar and control",18063
+fft,62,3968,64,"FFT memory, crossbar and control",18030
+fft,63,4032,64,"FFT memory, crossbar and control",18045
+fft,64,4096,64,"FFT memory, crossbar and control",18031
+fft,65,4160,64,"FFT memory, crossbar and control",17661
+fft,65,4160,64,butterfly,295
+fft,65,4160,64,rotators,446
+fft,66,4224,64,"FFT memory, crossbar and control",47983
+fft,66,4224,64,butterfly,32021
+fft,66,4224,64,rotator ROMs,5174
+fft,66,4224,64,rotators,21491
+fft,67,4288,64,"FFT memory, crossbar and control",15480
+fft,67,4288,64,butterfly,9544
+fft,67,4288,64,rotator ROMs,5440
+fft,67,4288,64,rotators,18530
+fft,68,4352,64,"FFT memory, crossbar and control",9616
+fft,68,4352,64,butterfly,1088
+fft,68,4352,64,rotator ROMs,1086
+fft,68,4352,64,rotators,4379
+fft,69,4416,64,"FFT memory, crossbar and control",3344
+fft,69,4416,64,butterfly,230
+fft,69,4416,64,rotators,1348
+fft,70,4480,64,"FFT memory, crossbar and control",2701
+fft,70,4480,64,butterfly,230
+fft,70,4480,64,rotators,1348
+fft,71,4544,64,"FFT memory, crossbar and control",2697
+fft,71,4544,64,butterfly,230
+fft,71,4544,64,rotators,1348
+fft,72,4608,64,"FFT memory, crossbar and control",2700
+fft,72,4608,64,butterfly,230
+fft,72,4608,64,rotators,1348
+fft,73,4672,64,"FFT memory, crossbar and control",2759
+fft,73,4672,64,butterfly,230
+fft,73,4672,64,rotators,1348
+fft,74,4736,64,"FFT memory, crossbar and control",2701
+fft,74,4736,64,butterfly,230
+fft,74,4736,64,rotators,1348
+fft,75,4800,64,"FFT memory, crossbar and control",2697
+fft,75,4800,64,butterfly,230
+fft,75,4800,64,rotators,1348
+fft,76,4864,64,"FFT memory, crossbar and control",2700
+fft,76,4864,64,butterfly,230
+fft,76,4864,64,rotators,1348
+fft,77,4928,64,"FFT memory, crossbar and control",615
