@@ -40,6 +40,7 @@ def test_every_check_is_registered_once_and_documented():
     names = [n for n, _, _ in smoke.CHECKS]
     assert len(names) == len(set(names))
     assert {"environment", "layout", "generated_rtl", "golden_vectors", "schedule", "fft_model", "psd_model", "bispectrum_model",
+            "bispectrum_theory", "trispectrum_theory", "trispectrum_model", "synthetic_dataset",
             "model_composer_files", "model_composer_model", "verilog_lint", "icarus_testbenches", "xsim_testbenches",
             "figure_framework", "figures_present"} <= set(names)
     for _, _, meta in smoke.CHECKS:

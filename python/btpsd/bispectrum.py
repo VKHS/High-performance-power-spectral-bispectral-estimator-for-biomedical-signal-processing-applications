@@ -30,6 +30,7 @@ __all__ = [
     "BispecConfig",
     "bispectrum_fixed",
     "bispectrum_hw_to_float",
+    "bispectrum_linear",
 ]
 
 
@@ -175,3 +176,14 @@ def bispectrum_hw_to_float(B_re, B_im, wl: int, S: int, avg_shift: int) -> np.nd
     ``mean = B_int * 2**avg_shift / (S * 2**(2 wl - 2))``.
     """
     return (B_re + 1j * B_im) * (512.0**2) * (2.0**avg_shift) / (S * 2.0 ** (2 * wl - 2))
+
+
+def bispectrum_linear(b, a, c3w: float, f1, f2, nfft: int) -> np.ndarray:
+    """True bispectrum ``c3w H(f1) H(f2) H*(f1 + f2)`` of ``x = (b/a) * w`` with i.i.d. ``w`` (third cumulant ``c3w``),
+    on the scale of :func:`bispectrum_direct` with the rectangular window (``E[F1 F2 F3*] / L``)."""
+    from scipy import signal
+
+    _, H = signal.freqz(b, a, worN=nfft, whole=True)
+    f1 = np.asarray(f1, dtype=np.int64) % nfft
+    f2 = np.asarray(f2, dtype=np.int64) % nfft
+    return c3w * H[f1] * H[f2] * np.conj(H[(f1 + f2) % nfft])

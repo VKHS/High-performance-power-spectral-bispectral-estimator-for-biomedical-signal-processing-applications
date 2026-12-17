@@ -294,6 +294,104 @@
   "height": 502
  },
  {
+  "file": "docs/figures/panels/fig38_d_iid_levels.png",
+  "source": "docs/figures/fig38_hos_family.png",
+  "caption": "`fig38` (d): flat levels of i.i.d. noise: the bispectrum sees only the skewed exponential law, the trispectrum every non-Gaussian one (bars: measured, black ticks: skewness and excess kurtosis)",
+  "width": 662,
+  "height": 484
+ },
+ {
+  "file": "docs/figures/panels/fig39_a_bispectrum_sectors.png",
+  "source": "docs/figures/fig39_hos_domains.png",
+  "caption": "`fig39` (a): bicoherence of qpc_coupled over the whole (f1, f2) plane: one coupling, twelve images, one in each sector; blue: the inner and outer triangles",
+  "width": 684,
+  "height": 569
+ },
+ {
+  "file": "docs/figures/panels/fig39_b_trispectrum_images.png",
+  "source": "docs/figures/fig39_hos_domains.png",
+  "caption": "`fig39` (b): tricoherence above 0.5 on the whole 64\u00b3 grid: exactly the 48 images of one cubic coupling; the ring marks the one inside the inner domain",
+  "width": 573,
+  "height": 540
+ },
+ {
+  "file": "docs/figures/panels/fig39_c_inner_domain.png",
+  "source": "docs/figures/fig39_hos_domains.png",
+  "caption": "`fig39` (c): the inner principal domain of the trispectrum, a tetrahedron of volume 1/72; grey: the Gaussian face f3 = -f2",
+  "width": 566,
+  "height": 540
+ },
+ {
+  "file": "docs/figures/panels/fig39_d_points_vs_n.png",
+  "source": "docs/figures/fig39_hos_domains.png",
+  "caption": "`fig39` (d): independent points per segment against the FFT size: N/2 + 1, about N\u00b2/12 and about N\u00b3/48",
+  "width": 726,
+  "height": 522
+ },
+ {
+  "file": "docs/figures/panels/fig40_b_bicoherence_qpc.png",
+  "source": "docs/figures/fig40_hos_coupling.png",
+  "caption": "`fig40` (b1): bicoherence of qpc_coupled: the quadratic coupling at (104, 32) and its mirror",
+  "width": 667,
+  "height": 569
+ },
+ {
+  "file": "docs/figures/panels/fig40_c_tricoherence_cpc.png",
+  "source": "docs/figures/fig40_hos_coupling.png",
+  "caption": "`fig40` (c1): tricoherence of cpc_coupled on the slice k3 = 20: the cubic coupling at (56, 40) and its mirror; the bispectrum of the same record shows nothing",
+  "width": 662,
+  "height": 569
+ },
+ {
+  "file": "docs/figures/panels/fig40_d_slices.png",
+  "source": "docs/figures/fig40_hos_coupling.png",
+  "caption": "`fig40` (d): four slices of the tricoherence cube of cpc_coupled; only the slice k3 = 20 lights up",
+  "width": 581,
+  "height": 550
+ },
+ {
+  "file": "docs/figures/panels/fig40_e_detection.png",
+  "source": "docs/figures/fig40_hos_coupling.png",
+  "caption": "`fig40` (e): coherence at the coupling point against the number of segments: coupled stays at 1, uncoupled falls as 1/K",
+  "width": 774,
+  "height": 522
+ },
+ {
+  "file": "docs/figures/panels/fig41_c_resolution.png",
+  "source": "docs/figures/fig41_hos_closed_forms.png",
+  "caption": "`fig41` (c): error against the closed form for the same 40 960 samples: finer frequency resolution costs the trispectrum far more than the bispectrum",
+  "width": 733,
+  "height": 522
+ },
+ {
+  "file": "docs/figures/panels/fig42_eeg_cubic_overview.png",
+  "source": "docs/figures/fig42_trispectrum_atlas.png",
+  "caption": "`fig42`: |T| of eeg_cubic on the slice k3 = 20, fixed-point model at WL = 14 (Hann window): the third harmonic's lock at (20, 20)",
+  "width": 668,
+  "height": 568
+ },
+ {
+  "file": "docs/figures/panels/fig43_c_trispectrum_wl.png",
+  "source": "docs/figures/fig43_hos_wordlength.png",
+  "caption": "`fig43` (c): bit-accurate trispectrum against floating point: narrow partial products (dotted, the bispectrum engine's rounding) against wide ones",
+  "width": 709,
+  "height": 529
+ },
+ {
+  "file": "docs/figures/panels/fig44_d_channels.png",
+  "source": "docs/figures/fig44_trispectrum_engine.png",
+  "caption": "`fig44` (d): EEG channels at 256 Hz that one engine serves, against the band (trispectrum engine: projected)",
+  "width": 710,
+  "height": 522
+ },
+ {
+  "file": "docs/figures/panels/fig45_b_reference_vs_theory.png",
+  "source": "docs/figures/fig45_synthetic_dataset.png",
+  "caption": "`fig45` (b): reference values of data/synthetic against the closed forms: 64-point segments settle on the diagonal, 512-point ones scatter",
+  "width": 687,
+  "height": 569
+ },
+ {
   "file": "docs/paper_figures/panels/paperfig18_a_signal.jpg",
   "source": "docs/paper_figures/paperfig18_psd_eeg1.jpg",
   "caption": "Paper Fig. 18: the recorded EEG-1 signal",

@@ -1,0 +1,60 @@
+{
+ "bispectrum_engine_measured": {
+  "cycles_per_bin": 16.0,
+  "cycles_per_point": 4.0,
+  "ecp5_dp16kd_available": 208,
+  "fmax_mhz": 51.48,
+  "frames": 5,
+  "max_bin": 32,
+  "pnr_tag": "ecp5_bspeng_wl12_s6_seed1"
+ },
+ "date": "2026-12-17",
+ "files": {
+  "hos_coupling.csv": "660cfab23f3218a0e88939f0ebd1d5f188a639699f569dd44c125cfaf01ecc54",
+  "hos_domain_counts.csv": "69c2439b6aebc4b7d0d19131886bd04674cb999aa5ab92b00f8f6016b6525453",
+  "hos_engine_projection.csv": "ba18776d1725ada1d40baae790f85db243440d1af8f8af9508b8a0ef983f4355",
+  "hos_iid_levels.csv": "0734132fbb5372aed5a732260074d266512f09278e05445582bfc298ac650c79",
+  "hos_resolution.csv": "2c14ebbdcc75bc37367e7ba10e4592934ff8c1aa35cfb50d47cfb04a4195209a",
+  "hos_sqnr_vs_wordlength.csv": "598db9954e605b2aa2f0fcab404872c0ec1934b022ef97575dc9c3f43c4ffecc"
+ },
+ "note": "model on synthetic signals; the engine projection uses the measured bispectrum engine of results/hw_*",
+ "numpy": "2.5.3",
+ "parameters": {
+  "bands": [
+   16,
+   32,
+   64,
+   128
+  ],
+  "cycles_per_point_factor": 1.5,
+  "long_record": 40960,
+  "projection_frames": 64,
+  "projection_wl": 12,
+  "resolution_segments": [
+   32,
+   64,
+   128,
+   256,
+   512
+  ],
+  "seeds": 10,
+  "segments": [
+   4,
+   8,
+   16,
+   32,
+   64,
+   128
+  ],
+  "word_lengths": [
+   10,
+   12,
+   14,
+   16,
+   18
+  ]
+ },
+ "python": "3.13.18",
+ "scipy": "1.18.1",
+ "script": "python/scripts/run_hos_experiments.py"
+}

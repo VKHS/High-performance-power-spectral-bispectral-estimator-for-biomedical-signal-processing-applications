@@ -14,7 +14,7 @@ The design computes a 1024-bin power spectrum from overlapping 512-sample chunks
 memory-based radix-8 FFT, a 6-tap fractional-delay merge of the chunk spectra, a frequency-domain window and a
 sum-of-odds squarer, and a direct bispectrum `B(f1, f2) = F(f1) F(f2) F*(f1 + f2)` from the same FFT core.
 
-**Status.** The Python model is tested (593 tests). The RTL is simulated: `make -C sim all` compiles it with Icarus
+**Status.** The Python model is tested (660 tests). The RTL is simulated: `make -C sim all` compiles it with Icarus
 Verilog (`iverilog -g2005 -Wall`) and runs nine self-checking testbenches, which match the golden vectors of the model bit
 for bit: six for the estimator (rotator 9216 vectors, butterfly 2048, squarer 1024, FFT 4 chunks, PSD 1024 bins, bispectrum
 32 x 32 bins) and three for the Model Composer pack (record-and-replay wrapper, test-signal generator, in-fabric self-test).
@@ -23,7 +23,10 @@ top-level runs. GitHub Actions repeats the simulation on every push, and `make m
 The RTL is also synthesised for Xilinx 7-series cells with Yosys (23 configurations), placed and routed on a Lattice ECP5
 with nextpnr (12 runs), and the synthesised FFT core passes its testbench at gate level; clock cycles and the switching
 activity of every net were measured in simulation (section [Hardware analysis](#hardware-analysis), `docs/HARDWARE.md`).
-Thirty-seven figure sheets are drawn from the models, from the Verilog sources, from the simulation traces and from the
+`docs/TRISPECTRUM.md` takes the estimator one order further, to the trispectrum, with a model in the repository's
+arithmetic, a bit-accurate version on the memory-based FFT and a synthetic data set with known answers (`data/synthetic`;
+section [Higher-order spectra](#higher-order-spectra-the-bispectrum-and-the-trispectrum)).
+Forty-five figure sheets are drawn from the models, from the Verilog sources, from the simulation traces and from the
 hardware runs; the 32 figures of the paper are included with a manifest.
 `docs/FFT.md` explains the 512-point FFT down to its block diagram, `docs/MODEL_COMPOSER.md` drives the estimator from
 Simulink signal sources in Vitis Model Composer and from a signal generator inside the fabric, and `make smoke` checks
@@ -38,9 +41,11 @@ here is *model*, *RTL simulation* or a *hardware run* of the open-source tools, 
 | Reference RTL (rotator, butterfly, FFT core, PSD and bispectrum engines) | `rtl/` | simulated (Icarus Verilog), lint-clean; synthesised (Yosys, 7-series cells), routed block by block (nextpnr, ECP5), FFT core simulated at gate level |
 | Hardware analysis: resources per block, word-length sweep, routed timing and critical paths, clock cycles, switching activity, a crossbar experiment | `docs/HARDWARE.md`, `results/hw_*`, `fig32` to `fig37` | `make hw` (about two hours; synthesis alone seven minutes); CI job `hw-synth` resynthesises and simulates the netlist |
 | Testbenches and golden vectors | `tb/`, `sim/` | 9 of 9 pass (`make sim`, CI; the wrapper testbench runs on the sources and on the bundle); 25 of 25 configurations (`make matrix`, CI) |
-| Smoke test: files, generated sources, vectors, models, Model Composer pack, lint, testbenches, figures | `python/scripts/smoke_test.py`, `make smoke` | CI job `smoke`; the Vivado simulator script `sim/xsim_smoke.sh` is not executed |
+| Higher-order spectra: the trispectrum explained, estimated (direct, indirect, bit-accurate), its symmetry and principal domain, coupling and closed-form demonstrations, word length, an engine sketch | `docs/TRISPECTRUM.md`, `python/btpsd/trispectrum.py`, `results/hos_*`, `fig38` to `fig45` | model tested; the engine is projected from the measured bispectrum engine, not implemented |
+| Synthetic data set: 14 records with known answers, bispectrum and trispectrum references, integer golden outputs | `data/synthetic/` (`data/synthetic/README.md`) | regenerated and compared by `make smoke` |
+| Smoke test: files, generated sources, vectors, models, higher-order spectra, synthetic data set, Model Composer pack, lint, testbenches, figures | `python/scripts/smoke_test.py`, `make smoke` | CI job `smoke`; the Vivado simulator script `sim/xsim_smoke.sh` is not executed |
 | Experiments (model on synthetic signals; RTL simulation data with provenance) | `results/` (`results/README.md`) | `make experiments` |
-| Figure sheets, 37 (architecture, RTL, simulation, windows, PSD examples, bispectra, FFT, spectral study, Model Composer, hardware analysis) | `docs/figures/` (`docs/figures/README.md`) | `make figures`; byte-identical on re-runs |
+| Figure sheets, 45 (architecture, RTL, simulation, windows, PSD examples, bispectra, FFT, spectral study, Model Composer, hardware analysis, higher-order spectra) | `docs/figures/` (`docs/figures/README.md`) | `make figures`; byte-identical on re-runs |
 | The 512-point FFT: mathematics, address map, block diagram, pass snapshots, twiddles, fixed-point accuracy | `docs/FFT.md`, `docs/figures/fig24` to `fig28` | model, Verilog, simulation traces |
 | Model Composer pack: Black Box wrapper, Simulink bench with signal-generator sources, in-fabric test-signal generator and self-test | `modelcomposer/`, `docs/MODEL_COMPOSER.md`, `fig30`, `fig31` | Verilog simulated (Icarus), cycles equal the model's prediction; MATLAB, Simulink and Vivado simulator parts not executed |
 | The 32 figures of the paper, with the counterpart sheet of each | `docs/paper_figures/` | manifest and rights note in its `README.md` |
@@ -59,8 +64,9 @@ make smoke         # whole-repository check in seconds; with Icarus Verilog inst
 make sim           # RTL testbenches (Icarus Verilog); prints TB_RESULT: PASS/FAIL per testbench
 make matrix        # both top levels against the model for 25 configurations (Icarus Verilog; about ten minutes on a CI runner)
 make experiments   # results/*.csv from the models (about half a minute)
-make figures       # docs/figures/* (37 sheets; fig19, fig20, fig23, fig31 and fig32 to fig36 read results/) and the README's large plots
+make figures       # docs/figures/* (45 sheets; fig19, fig20, fig23, fig31, fig32 to fig36 and fig38 to fig45 read results/ or data/) and the README's large plots
 make hw            # synthesis, place and route, gate-level simulation, cycles, switching activity (Yosys, nextpnr, Icarus Verilog)
+make hos           # higher-order spectra: experiments, the synthetic data set, fig38 to fig45, tables (a few minutes)
 ```
 
 ```python
@@ -75,6 +81,12 @@ print(sqnr_db(E.psd_exact_welch(x, window="hann"), res.to_float()))
 x2, _ = sg.qpc(512 * 8, coupled=True, seed=0)                 # quadratic phase coupling at (f1, f2)
 re, im, S, shift = B.bispectrum_fixed(x2, B.BispecConfig(wl=12, max_bin=32))
 Bxy = B.bispectrum_hw_to_float(re, im, 12, S, shift)          # 32 x 32 bispectrum, analytic scale
+
+from btpsd import trispectrum as T
+x3, _ = sg.cpc(512 * 32, coupled=True, seed=0)                # cubic phase coupling at (56, 40, 20)
+pts, t2 = T.tricoherence(x3, L=512, f_max=64)                 # inner principal domain, k1 < 64
+cfg = T.TrispecConfig(wl=12)                                  # bit-accurate, wide partial products
+Txyz = T.trispectrum_fixed_to_float(T.trispectrum_fixed(x3, pts, cfg), "hann")
 ```
 
 The Vivado script `fpga/synth_ooc.tcl` (untested) produces out-of-context utilisation and timing reports.
@@ -239,9 +251,88 @@ The plots below are drawn large from the hardware sheets (all six sheets are in 
 
 <!-- /hw-panels -->
 
+## Higher-order spectra: the bispectrum and the trispectrum
+
+The paper estimates the power spectrum and the bispectrum. The **trispectrum** T(f1, f2, f3) is the next order: the
+Fourier transform of the fourth-order cumulant. From the FFT it averages X(f1) X(f2) X(f3) X\*(f1 + f2 + f3) over the
+segments and takes off the three products of pairs that a Gaussian signal also produces. Like the bispectrum it is zero
+for a Gaussian signal; unlike the bispectrum it is not zero for a symmetric non-Gaussian signal (surface EMG is the usual
+example), and it sees **cubic phase coupling**: four components with f1 + f2 + f3 = f4 and locked phases, such as the third
+harmonic of a non-sinusoidal rhythm. `docs/TRISPECTRUM.md` explains the concept, the estimator, the symmetry and the
+principal domain, the word length and a hardware engine; `python/btpsd/trispectrum.py` implements it in the repository's
+arithmetic, with a bit-accurate version on the memory-based FFT; `data/synthetic` holds the test records with their
+known answers, reference values and golden outputs; `make smoke` checks both orders against the theory.
+
+What the model shows (synthetic signals; `results/hos_*.csv`):
+
+1. **A coupling only the trispectrum sees.** Four lines, the fourth phase locked to the sum of the other three: tricoherence
+   0.9997 at the coupled point over 128 segments, 0.0089 with independent phases. The locked and the unlocked record have
+   the same power spectrum, and the bicoherence of neither has a peak: its largest value over the plane is 0.25 in both
+   (32 segments of `data/synthetic`).
+2. **Non-Gaussianity the bispectrum misses.** I.i.d. Laplacian and uniform noise have a bispectrum of zero (levels -0.04 and
+   -0.00 of sigma^3) and trispectrum levels of 3.08 and -1.20 of sigma^4, their excess kurtosis 3 and -1.2.
+3. **48 symmetries, one tetrahedron.** A cubic coupling estimated on the whole 64^3 cube appears at exactly its 48
+   images. The inner principal domain f1 >= f2 >= |f3|, f1 + f2 + f3 <= 1/2 holds 1 908 168 of the 2 845 697
+   independent points at N = 512 (the bispectrum has 22 102).
+4. **One more rounding breaks the fixed point.** Rounding each partial product back to WL bits, as the bispectrum engine
+   does, leaves -4.7 to 2.8 dB at WL = 12 on the coupled and EEG-like records; keeping the partial products at 2 WL bits
+   gives 40.4 to 51.3 dB.
+5. **A trispectrum engine is bound by its memory (projected).** Scaled from the measured bispectrum engine: a band of 32
+   bins (16 Hz at 256 Hz) needs 11 440 points and 0.96 Mbit of accumulators and serves 734 EEG channels at 51.48 MHz;
+   64 bins need 7.51 Mbit, about twice the block RAM of the LFE5U-85F.
+6. **Resolution costs variance.** From the same 40 960 samples, the trispectrum of the EOG-like linear process is within
+   0.16 (NMSE) of its closed form at 64-point segments; at 512-point segments the error is eighteen times the signal.
+
+<!-- hos-panels -->
+
+<img src="docs/figures/panels/fig38_d_iid_levels.png" width="662" alt="fig38 (d): flat levels of i.i.d. noise: the bispectrum sees only the skewed exponential law, the trispectrum every non-Gaussian one (bars: measured, black ticks: skewness and excess kurtosis)">\
+`fig38` (d): flat levels of i.i.d. noise: the bispectrum sees only the skewed exponential law, the trispectrum every non-Gaussian one (bars: measured, black ticks: skewness and excess kurtosis)
+
+<img src="docs/figures/panels/fig39_a_bispectrum_sectors.png" width="684" alt="fig39 (a): bicoherence of qpc_coupled over the whole (f1, f2) plane: one coupling, twelve images, one in each sector; blue: the inner and outer triangles">\
+`fig39` (a): bicoherence of qpc_coupled over the whole (f1, f2) plane: one coupling, twelve images, one in each sector; blue: the inner and outer triangles
+
+<img src="docs/figures/panels/fig39_b_trispectrum_images.png" width="573" alt="fig39 (b): tricoherence above 0.5 on the whole 64³ grid: exactly the 48 images of one cubic coupling; the ring marks the one inside the inner domain">\
+`fig39` (b): tricoherence above 0.5 on the whole 64³ grid: exactly the 48 images of one cubic coupling; the ring marks the one inside the inner domain
+
+<img src="docs/figures/panels/fig39_c_inner_domain.png" width="566" alt="fig39 (c): the inner principal domain of the trispectrum, a tetrahedron of volume 1/72; grey: the Gaussian face f3 = -f2">\
+`fig39` (c): the inner principal domain of the trispectrum, a tetrahedron of volume 1/72; grey: the Gaussian face f3 = -f2
+
+<img src="docs/figures/panels/fig39_d_points_vs_n.png" width="726" alt="fig39 (d): independent points per segment against the FFT size: N/2 + 1, about N²/12 and about N³/48">\
+`fig39` (d): independent points per segment against the FFT size: N/2 + 1, about N²/12 and about N³/48
+
+<img src="docs/figures/panels/fig40_b_bicoherence_qpc.png" width="667" alt="fig40 (b1): bicoherence of qpc_coupled: the quadratic coupling at (104, 32) and its mirror">\
+`fig40` (b1): bicoherence of qpc_coupled: the quadratic coupling at (104, 32) and its mirror
+
+<img src="docs/figures/panels/fig40_c_tricoherence_cpc.png" width="662" alt="fig40 (c1): tricoherence of cpc_coupled on the slice k3 = 20: the cubic coupling at (56, 40) and its mirror; the bispectrum of the same record shows nothing">\
+`fig40` (c1): tricoherence of cpc_coupled on the slice k3 = 20: the cubic coupling at (56, 40) and its mirror; the bispectrum of the same record shows nothing
+
+<img src="docs/figures/panels/fig40_d_slices.png" width="581" alt="fig40 (d): four slices of the tricoherence cube of cpc_coupled; only the slice k3 = 20 lights up">\
+`fig40` (d): four slices of the tricoherence cube of cpc_coupled; only the slice k3 = 20 lights up
+
+<img src="docs/figures/panels/fig40_e_detection.png" width="774" alt="fig40 (e): coherence at the coupling point against the number of segments: coupled stays at 1, uncoupled falls as 1/K">\
+`fig40` (e): coherence at the coupling point against the number of segments: coupled stays at 1, uncoupled falls as 1/K
+
+<img src="docs/figures/panels/fig41_c_resolution.png" width="733" alt="fig41 (c): error against the closed form for the same 40 960 samples: finer frequency resolution costs the trispectrum far more than the bispectrum">\
+`fig41` (c): error against the closed form for the same 40 960 samples: finer frequency resolution costs the trispectrum far more than the bispectrum
+
+<img src="docs/figures/panels/fig42_eeg_cubic_overview.png" width="668" alt="fig42: |T| of eeg_cubic on the slice k3 = 20, fixed-point model at WL = 14 (Hann window): the third harmonic&#x27;s lock at (20, 20)">\
+`fig42`: |T| of eeg_cubic on the slice k3 = 20, fixed-point model at WL = 14 (Hann window): the third harmonic's lock at (20, 20)
+
+<img src="docs/figures/panels/fig43_c_trispectrum_wl.png" width="709" alt="fig43 (c): bit-accurate trispectrum against floating point: narrow partial products (dotted, the bispectrum engine&#x27;s rounding) against wide ones">\
+`fig43` (c): bit-accurate trispectrum against floating point: narrow partial products (dotted, the bispectrum engine's rounding) against wide ones
+
+<img src="docs/figures/panels/fig44_d_channels.png" width="710" alt="fig44 (d): EEG channels at 256 Hz that one engine serves, against the band (trispectrum engine: projected)">\
+`fig44` (d): EEG channels at 256 Hz that one engine serves, against the band (trispectrum engine: projected)
+
+<img src="docs/figures/panels/fig45_b_reference_vs_theory.png" width="687" alt="fig45 (b): reference values of data/synthetic against the closed forms: 64-point segments settle on the diagonal, 512-point ones scatter">\
+`fig45` (b): reference values of data/synthetic against the closed forms: 64-point segments settle on the diagonal, 512-point ones scatter
+
+
+<!-- /hos-panels -->
+
 ## Figures
 
-The 37 sheets in `docs/figures/` (PNG for reading, SVG for editing) are drawn by `python/scripts/make_*.py`; each one is
+The 45 sheets in `docs/figures/` (PNG for reading, SVG for editing) are drawn by `python/scripts/make_*.py`; each one is
 based on the model, on the Verilog sources, on the simulation traces or on the hardware runs, never on a mixture on one number
 (`docs/figures/README.md` lists script and basis of every sheet). The paper's own figures are in `docs/paper_figures/`
 (manifest and rights note in that folder's `README.md`).
@@ -458,6 +549,41 @@ Drawn from the hardware runs (`docs/HARDWARE.md`); their plots are shown large i
 ![Table 9 of the paper](docs/figures/fig37_paper_table9.png)\
 `fig37` Table 9 of the paper, drawn (paper-reported values only)
 
+### Higher-order spectra
+
+Drawn from the model on the records of `data/synthetic` and from `results/hos_*.csv` (`docs/TRISPECTRUM.md`); their plots
+are shown large in [Higher-order spectra](#higher-order-spectra-the-bispectrum-and-the-trispectrum).
+
+![The family of spectra](docs/figures/fig38_hos_family.png)\
+`fig38` moment, cumulant and spectrum of order 2, 3 and 4 side by side; the interacting frequencies; four i.i.d. laws and
+their flat levels
+
+![Symmetry and principal domains](docs/figures/fig39_hos_domains.png)\
+`fig39` the 12 sectors of the bispectrum and the 48 images of a trispectral coupling, the inner tetrahedron, points per
+segment against N, the Gaussian face
+
+![Phase coupling](docs/figures/fig40_hos_coupling.png)\
+`fig40` quadratic coupling in the bispectrum, cubic coupling in the trispectrum, slices of the cube, detection against the
+number of segments, the EEG-like harmonics
+
+![Closed forms](docs/figures/fig41_hos_closed_forms.png)\
+`fig41` linear processes against their closed-form bispectrum and trispectrum, and the error against the frequency
+resolution
+
+![Trispectrum atlas](docs/figures/fig42_trispectrum_atlas.png)\
+`fig42` trispectrum atlas of the fixed-point model: four records, three windows (the counterpart of `fig13`)
+
+![Word length](docs/figures/fig43_hos_wordlength.png)\
+`fig43` the paper's Table 10, the model's bispectrum and trispectrum against word length, register widths, where the narrow
+datapath fails
+
+![Trispectrum engine](docs/figures/fig44_trispectrum_engine.png)\
+`fig44` a trispectrum engine on the memory-based FFT: block diagram and projected memory, cycles and channels
+
+![Synthetic data set](docs/figures/fig45_synthetic_dataset.png)\
+`fig45` the synthetic data set: the records, their references against the closed forms, coherence at the designed points,
+the files
+
 ### Recorded signals from the paper
 
 Figs. 18 to 20 and 24 to 32 of the paper: the recorded EEG-1, EOG-1 and EMG-1 signals, their PSDs and their bispectra
@@ -577,15 +703,18 @@ python/btpsd/        models: fixedpoint, windows, fdfilter, reference (Welch), c
                      squarer, estimator (PSD), bispectrum, rtlmodel (transliteration of the RTL), vectors, signals,
                      metrics, paperdata, rtlparse (reads the Verilog), viz; fftstudy, spectralstudy (the studies behind
                      fig24 to fig29); mcmodel, siggen (Model Composer wrapper and test-signal generator); smoke;
-                     hwreport (reads the Yosys and nextpnr reports)
-python/tests/        593 tests: model, RTL transliteration, structure of the Verilog, simulation results, figure data,
+                     hwreport (reads the Yosys and nextpnr reports); trispectrum (fourth order, principal domain,
+                     bit-accurate), synthetic (the data set of data/synthetic)
+python/tests/        660 tests: model, RTL transliteration, structure of the Verilog, simulation results, figure data,
                      configuration matrix, Model Composer pack and its guide, smoke test, the README's large plots,
-                     the hardware runs, the licence and the citation
+                     the hardware runs, the higher-order spectra and the synthetic data set, the licence and the citation
 python/scripts/      run_experiments; make_diagrams_a/b/c, make_plots, make_rtl_figures, make_sim_figures,
                      make_signal_figures, make_fft_figures, make_spectral_figures, make_mc_figures, make_hw_figures (the
                      figure sheets); make_readme_panels (the large single plots of this README); make_hw_tables;
                      run_hw_synth, run_hw_pnr, run_hw_gatesim, run_hw_cycles, run_hw_activity (+ vcd_activity.c),
                      run_hw_xbar_variant, hw_provenance (the hardware runs, docs/HARDWARE.md);
+                     run_hos_experiments, make_hos_figures, make_hos_tables, gen_synthetic (higher-order spectra,
+                     docs/TRISPECTRUM.md, data/synthetic);
                      run_rtl_matrix (25 configurations against the model); smoke_test;
                      ingest_ci_traces, ingest_ci_matrix (simulation output -> results/);
                      gen_mc, export_mc_stimulus, compare_mc_result (Model Composer pack);
@@ -598,11 +727,14 @@ sim/                 Makefile for Icarus Verilog (all, matrix), xsim_smoke.sh fo
                      golden vectors (sim/vectors, see its README.md)
 scripts/lint_rtl.py  structural check of the Verilog sources
 fpga/                out-of-context Vivado synthesis script (untested; the open-source runs are in results/hw*)
-data/                the ten tables of the paper as printed, values read from its figures, generated ROM tables
+data/                the ten tables of the paper as printed, values read from its figures, generated ROM tables;
+                     synthetic/: 14 test records with known answers, references and golden outputs
 results/             model experiments (provenance.json), RTL simulation data (rtl_*.csv, rtl_sim_provenance.json),
-                     hardware runs (hw_*.csv, hw/: Yosys and nextpnr reports, logs, raw activity counts; hw_provenance.json)
-docs/                ARCHITECTURE.md, FFT.md, HARDWARE.md, MODEL_COMPOSER.md, PAPER_NOTES.md, PAPER_TO_CODE.md, figures/
-                     (37 sheets; panels/: their plots drawn large), paper_figures/ (32; panels/: Figs. 18-20 and 24-32 cut into plots)
+                     hardware runs (hw_*.csv, hw/: Yosys and nextpnr reports, logs, raw activity counts; hw_provenance.json),
+                     higher-order spectra (hos_*.csv, hos_provenance.json)
+docs/                ARCHITECTURE.md, FFT.md, HARDWARE.md, MODEL_COMPOSER.md, PAPER_NOTES.md, PAPER_TO_CODE.md, TRISPECTRUM.md,
+                     figures/ (45 sheets; panels/: their plots drawn large), paper_figures/ (32; panels/: Figs. 18-20 and 24-32
+                     cut into plots)
 CITATION.cff         how to cite this repository (author: Abdolvahab Khalili Sadaghiani) and the article it implements
 LICENSE              MIT License for the repository's own files (the article's figures in docs/paper_figures/ excepted)
 legacy/              the original files of the repository, unchanged (legacy/README.md)
@@ -617,7 +749,7 @@ The original files of the repository are kept unchanged in `legacy/`; the mainta
    paper's overlapped design, verification map.
 2. `docs/PAPER_NOTES.md` - findings on the paper's claims, SQNR definitions, squarer throughput, candidate errata.
 3. `docs/PAPER_TO_CODE.md` - every section, equation, table and figure of the paper and where it lives here.
-4. `docs/figures/README.md`, `docs/paper_figures/README.md` - the 37 sheets with their basis, the paper's 32 figures.
+4. `docs/figures/README.md`, `docs/paper_figures/README.md` - the 45 sheets with their basis, the paper's 32 figures.
 5. `results/README.md` - which file is model output, which is RTL simulation output, and how each is produced.
 6. `rtl/README.md`, `sim/vectors/README.md`, `data/README.md` - RTL files, parameters, vector formats, tables.
 7. `docs/FFT.md` - the 512-point memory-based FFT: mathematics, address map, block diagram, timing, twiddles, accuracy.
@@ -625,6 +757,8 @@ The original files of the repository are kept unchanged in `legacy/`; the mainta
    expected results and the clock cycles; what was run and what was not.
 9. `docs/HARDWARE.md` - the hardware runs: resources per block, the crossbar and its experiment, routed timing and
    critical paths, gate-level simulation, clock cycles, switching activity; how to reproduce them.
+10. `docs/TRISPECTRUM.md`, `data/synthetic/README.md` - the trispectrum: concept, estimator, symmetry, demonstrations,
+    word length, an engine sketch; the synthetic data set and its files.
 
 ## Citation
 

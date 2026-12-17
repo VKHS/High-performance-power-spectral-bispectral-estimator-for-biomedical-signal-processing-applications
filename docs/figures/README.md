@@ -1,6 +1,6 @@
 # Figure sheets
 
-Thirty-seven sheets, each as PNG (for reading) and SVG (for editing). They are drawn by the scripts in `python/scripts/`
+Forty-five sheets, each as PNG (for reading) and SVG (for editing). They are drawn by the scripts in `python/scripts/`
 (`make figures` runs all of them) and share one style (`python/btpsd/viz.py`). The paper's own figures are in
 `docs/paper_figures/`; the manifest there says which sheet is the counterpart of which paper figure.
 
@@ -19,7 +19,8 @@ Values reported in the paper appear only as hollow diamonds or in text marked *p
 **Large single plots for the README (`panels/`).** GitHub shows a README at most about 880 pixels wide, where the plots of a
 sheet, several to a row, come out small. `python/scripts/make_readme_panels.py` (run by `make figures` after the sheets) draws
 every plot of signals, spectra and bispectra of `fig01` (b, c), `fig13` (the twelve maps, with the sheet's colour bar), `fig22`,
-`fig29` and `fig31` (d, e), and fourteen plots of the hardware sheets `fig32` to `fig37`, on its own, with readable type: it runs
+`fig29` and `fig31` (d, e), fourteen plots of the hardware sheets `fig32` to `fig37` and fourteen of the higher-order-spectra
+sheets `fig38` to `fig45` (3-D plots included), on its own, with readable type: it runs
 the sheet scripts again with `btpsd.viz.SAVE_HOOK` set, so the data, curves, limits, colours and labels are those of the sheet
 (the treemap, timeline, ladder and activity plots of the hardware sheets are drawn again at README size by their own function). It also cuts the paper's Figs. 18-20 and 24-32 into their
 single plots (`docs/paper_figures/panels/`). `panels/manifest.json` lists every image with its source, caption and display
@@ -96,6 +97,19 @@ width; `python/tests/test_readme_panels.py` checks it against the README.
 | `fig35_hw_cycles` | state timelines of a PSD and a bispectrum run, the PSD engine's cycles per bin by stage for six configurations, cycles per input sample of ten configurations | `make_hw_figures.py` | hardware runs (simulation); the paper's R as a hollow diamond |
 | `fig36_hw_activity` | toggles per cycle of each block over the PSD and bispectrum runs, per state, when the FFT core's blocks switch, write-port use of the RAMs | `make_hw_figures.py` | hardware runs (simulation) |
 | `fig37_paper_table9` | Table 9 of the paper drawn: LUTs, power, PDP and clock against throughput and R of the thirteen estimators | `make_hw_figures.py` | paper (hollow marks only) |
+
+## Higher-order spectra (`docs/TRISPECTRUM.md`)
+
+| Sheet | Content | Script | Basis |
+|---|---|---|---|
+| `fig38_hos_family` | moment, cumulant and spectrum of order 2, 3 and 4 side by side; a quadratic triad and a cubic quartet on the frequency axis; four i.i.d. laws and their flat bispectrum and trispectrum levels | `make_hos_figures.py` | model (`results/hos_iid_levels.csv`, `results/hos_domain_counts.csv`, `data/synthetic`) |
+| `fig39_hos_domains` | the 12 sectors of the bispectrum (bicoherence of a quadratic coupling over the whole plane), the 48 images of a cubic coupling in the 64^3 cube, the inner tetrahedron, points per segment against N, the Gaussian face | `make_hos_figures.py` | model |
+| `fig40_hos_coupling` | equal power spectra, the bicoherence of a quadratic and of a cubic coupling, tricoherence slices, four slices of the cube in 3-D, coherence against the number of segments, the EEG-like harmonics | `make_hos_figures.py` | model (`results/hos_coupling.csv`, `data/synthetic`) |
+| `fig41_hos_closed_forms` | a skewed and a symmetric linear process against their closed-form bispectrum and trispectrum, error against segment length, estimate against closed form point by point | `make_hos_figures.py` | model (`results/hos_resolution.csv`) |
+| `fig42_trispectrum_atlas` | trispectrum slices of four records with three windows, the bit-accurate model at WL = 14 against floating point | `make_hos_figures.py` | model (`data/synthetic`) |
+| `fig43_hos_wordlength` | Table 10 of the paper (hollow marks), the model's bispectrum and trispectrum (narrow and wide partial products) against word length, register widths, error maps | `make_hos_figures.py` | paper (a, hollow marks only), model (`results/hos_sqnr_vs_wordlength.csv`) |
+| `fig44_trispectrum_engine` | block diagram of a trispectrum engine on the memory-based FFT (not implemented), accumulator memory, cycles per frame and EEG channels against the band | `make_hos_figures.py` | projected from the measured bispectrum engine (`results/hos_engine_projection.csv`) |
+| `fig45_synthetic_dataset` | the records of `data/synthetic` and their ground truth, the references against the closed forms, coherence at the designed points, the files | `make_hos_figures.py` | model (`data/synthetic`) |
 
 ## Reading the RTL sheets
 

@@ -4,11 +4,12 @@ GitHub shows a README at most about 880 pixels wide.  A figure sheet puts severa
 4 to 6 pt type, so there each plot comes out a few hundred pixels wide with type of 5 to 8 pixels.  This script makes one
 image per signal plot, sized for the README column:
 
-* Sheets fig01, fig13, fig22, fig29, fig31 and the hardware sheets fig32 to fig37: the scripts that draw them run again
-  with ``btpsd.viz.SAVE_HOOK`` set.  The hook receives each finished sheet instead of writing it, shows one plot at a
+* Sheets fig01, fig13, fig22, fig29, fig31, the hardware sheets fig32 to fig37 and the higher-order-spectra sheets fig38
+  to fig45: the scripts that draw them run again with ``btpsd.viz.SAVE_HOOK`` set.  The hook receives each finished sheet instead of writing it, shows one plot at a
   time on a canvas of README size, scales its type to 10.5 pt tick labels (the other text in proportion) and its lines
   to match, and writes it at 200 dpi.  Data, curves, limits, colours and labels are those of the sheet; the maps of fig13
-  and the activity plots of fig36 get the sheet's colour bar.  A plot whose labels are placed for the size of its axes
+  and fig39 to fig42 and the activity plots of fig36 get their colour bar, and a 3-D plot its third axis at the same type
+  size.  A plot whose labels are placed for the size of its axes
   (the treemaps, timelines and critical-path ladder of the hardware sheets) carries its drawing function as
   ``ax._redraw``: the hook places the axes at README size first and lets that function draw it again there.
 * Paper Figs. 18-20 and 24-32 (the recorded EEG-1, EOG-1 and EMG-1 signals, their PSDs and bispectra): each image is
@@ -104,9 +105,53 @@ SHEETS = {
     "fig37": ("make_hw_figures", [
         (2, "fig37_b_paper_power", (6.0, 4.4), "`fig37` (b): power against throughput as printed in Table 9 of the paper (paper-reported, hollow marks)"),
     ]),
+    "fig38": ("make_hos_figures", [
+        (3, "fig38_d_iid_levels", (6.0, 4.4), "`fig38` (d): flat levels of i.i.d. noise: the bispectrum sees only the skewed exponential law, the "
+                                                "trispectrum every non-Gaussian one (bars: measured, black ticks: skewness and excess kurtosis)"),
+    ]),
+    "fig39": ("make_hos_figures", [
+        (1, "fig39_a_bispectrum_sectors", MAP, "`fig39` (a): bicoherence of qpc_coupled over the whole (f1, f2) plane: one coupling, twelve images, "
+                                                "one in each sector; blue: the inner and outer triangles"),
+        (3, "fig39_b_trispectrum_images", (6.2, 5.2), "`fig39` (b): tricoherence above 0.5 on the whole 64³ grid: exactly the 48 images of one "
+                                                       "cubic coupling; the ring marks the one inside the inner domain"),
+        (4, "fig39_c_inner_domain", (6.2, 5.2), "`fig39` (c): the inner principal domain of the trispectrum, a tetrahedron of volume 1/72; grey: "
+                                                 "the Gaussian face f3 = -f2"),
+        (5, "fig39_d_points_vs_n", (6.6, 4.6), "`fig39` (d): independent points per segment against the FFT size: N/2 + 1, about N²/12 and about N³/48"),
+    ]),
+    "fig40": ("make_hos_figures", [
+        (2, "fig40_b_bicoherence_qpc", MAP, "`fig40` (b1): bicoherence of qpc_coupled: the quadratic coupling at (104, 32) and its mirror"),
+        (6, "fig40_c_tricoherence_cpc", MAP, "`fig40` (c1): tricoherence of cpc_coupled on the slice k3 = 20: the cubic coupling at (56, 40) and its "
+                                              "mirror; the bispectrum of the same record shows nothing"),
+        (10, "fig40_d_slices", (6.8, 5.3), "`fig40` (d): four slices of the tricoherence cube of cpc_coupled; only the slice k3 = 20 lights up"),
+        (11, "fig40_e_detection", (7.0, 4.6), "`fig40` (e): coherence at the coupling point against the number of segments: coupled stays at 1, "
+                                               "uncoupled falls as 1/K"),
+    ]),
+    "fig41": ("make_hos_figures", [
+        (7, "fig41_c_resolution", (6.6, 4.6), "`fig41` (c): error against the closed form for the same 40 960 samples: finer frequency resolution "
+                                               "costs the trispectrum far more than the bispectrum"),
+    ]),
+    "fig42": ("make_hos_figures", [
+        (1, "fig42_eeg_cubic_overview", MAP, "`fig42`: |T| of eeg_cubic on the slice k3 = 20, fixed-point model at WL = 14 (Hann window): the "
+                                              "third harmonic's lock at (20, 20)"),
+    ]),
+    "fig43": ("make_hos_figures", [
+        (3, "fig43_c_trispectrum_wl", (6.4, 4.6), "`fig43` (c): bit-accurate trispectrum against floating point: narrow partial products (dotted, "
+                                                   "the bispectrum engine's rounding) against wide ones"),
+    ]),
+    "fig44": ("make_hos_figures", [
+        (3, "fig44_d_channels", (6.4, 4.6), "`fig44` (d): EEG channels at 256 Hz that one engine serves, against the band (trispectrum engine: "
+                                             "projected)"),
+    ]),
+    "fig45": ("make_hos_figures", [
+        (15, "fig45_b_reference_vs_theory", (6.0, 5.0), "`fig45` (b): reference values of data/synthetic against the closed forms: 64-point "
+                                                         "segments settle on the diagonal, 512-point ones scatter"),
+    ]),
 }
 #: axes index of the colour bar that the maps of the sheet share, and its label
 COLOURBAR = {"fig13": (13, "dB relative to the peak"), "fig36": (2, "toggles per cycle")}
+#: plots that carry a colour bar of their own (axes index on the sheet, label)
+PANEL_CBAR = {"fig39_a_bispectrum_sectors": (2, "bicoherence"), "fig40_b_bicoherence_qpc": (3, "bicoherence"),
+              "fig40_c_tricoherence_cpc": (7, "tricoherence"), "fig42_eeg_cubic_overview": (17, "dB relative to the peak")}
 REDRAW_K = TICK_PT / 6.2  # type scale of a redrawn plot: the sheets' tick labels are 6.2 pt
 
 
@@ -116,7 +161,12 @@ def _own_y_axis(ax) -> None:
     ax.set_ylabel("valley depth (dB)", fontsize=ax.xaxis.label.get_fontsize())
 
 
-FIXES = {"fig29_c_20db": _own_y_axis}  # changes a plot needs once it stands alone
+def _atlas_x_label(ax) -> None:
+    """fig42, overview of the first row: on the sheet only the last row carries the x label."""
+    ax.set_xlabel("k1 (bin)", fontsize=ax.yaxis.label.get_fontsize(), labelpad=1.0)
+
+
+FIXES = {"fig29_c_20db": _own_y_axis, "fig42_eeg_cubic_overview": _atlas_x_label}  # changes a plot needs once it stands alone
 
 # paper figure -> (number of plots, [(file stem, caption)])
 SIGNALS = {"eeg1": "EEG-1", "eog1": "EOG-1", "emg1": "EMG-1"}
@@ -234,10 +284,24 @@ def sheet_hook(manifest: list):
                 FIXES[name](ax)
             redraw = getattr(ax, "_redraw", None)
             if redraw is None:
-                _scale(ax, TICK_PT / _tick_pt(ax))
+                k = TICK_PT / _tick_pt(ax)
+                _scale(ax, k)
+                if ax.name == "3d":
+                    ax.tick_params(axis="z", labelsize=TICK_PT)
+                    ax.zaxis.label.set_fontsize(ax.zaxis.label.get_fontsize() * k)
+                    for lab in (ax.xaxis.label, ax.yaxis.label, ax.zaxis.label):
+                        lab.set_fontsize(TICK_PT * 1.05)
+                    ax.xaxis.labelpad = ax.yaxis.labelpad = ax.zaxis.labelpad = 2
             out = PANELS / f"{name}.png"
             prepare = (lambda ax=ax, redraw=redraw: redraw(ax, REDRAW_K)) if redraw else None
-            w, h = _draw_single(d, ax, box, out, cbar if pre in COLOURBAR and _uses_cbar(name) else None, prepare)
+            own = None
+            if name in PANEL_CBAR:
+                own = axes[PANEL_CBAR[name][0]]
+                if not getattr(own, "_scaled", False):
+                    _scale(own, TICK_PT / _tick_pt(own))
+                    own._scaled = True
+                own.set_ylabel(PANEL_CBAR[name][1], fontsize=TICK_PT, labelpad=6)
+            w, h = _draw_single(d, ax, box, out, own if own is not None else (cbar if pre in COLOURBAR and _uses_cbar(name) else None), prepare)
             manifest.append(dict(file=out.relative_to(ROOT).as_posix(), source=f"docs/figures/{stem.name}.png", caption=caption,
                                  width=int(round(w * 100 / DPI)), height=int(round(h * 100 / DPI))))
             print(f"wrote {out.relative_to(ROOT)}")

@@ -1,0 +1,497 @@
+{
+ "decimals": 6,
+ "files": {
+  "bispectrum_golden_wl12.csv": "cf21e547bdaa6dac30ae7eb4d20f3118532226417090625be824ec9261e0670c",
+  "bispectrum_reference.csv": "ffa3b51e5a5521cd1e1ad4bf81c0b90cea2155d6679b190df852f3aa7d51d472",
+  "records.csv": "d413630fc3f7dc3684d89f397e30c2b1fc872e905a9ac2f599b9febf0f6a4a64",
+  "trispectrum_golden_wl12.csv": "c4bdac929a075ff3045d2cb12c19afde3a6daa3b756f179e7ee1cb9b4d735efd",
+  "trispectrum_reference.csv": "45153f8f69bed280956803e05f5768f178493db5e96ab88a185db93440d306ce"
+ },
+ "generator": "python/scripts/gen_synthetic.py",
+ "golden_wl": 12,
+ "records": {
+  "cpc_coupled": {
+   "call": "signals.cpc(16384, coupled=True, seed=0)",
+   "describe": "four tones, the fourth phase-locked to the sum of the other three: cubic phase coupling, none at second order",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 23
+   },
+   "linear_filter": null,
+   "stored_statistics": {
+    "excess_kurtosis": 0.3770255810243306,
+    "mean": 8.965710449218738e-05,
+    "peak": 0.9,
+    "skewness": -0.03534003444481785,
+    "std": 0.3141837442331922
+   },
+   "truth": {
+    "bispectrum_coupling": null,
+    "phases": "p4 = p1 + p2 + p3, redrawn every 512 samples",
+    "tones_bins": [
+     56,
+     40,
+     20,
+     116
+    ],
+    "trispectrum_coupling": [
+     56,
+     40,
+     20
+    ]
+   }
+  },
+  "cpc_uncoupled": {
+   "call": "signals.cpc(16384, coupled=False, seed=0)",
+   "describe": "the same tones with independent phases",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 23
+   },
+   "linear_filter": null,
+   "stored_statistics": {
+    "excess_kurtosis": -0.22537589049165963,
+    "mean": 9.05174560546877e-05,
+    "peak": 0.9,
+    "skewness": -0.035391484849631935,
+    "std": 0.3172381687887057
+   },
+   "truth": {
+    "bispectrum_coupling": null,
+    "phases": "independent, redrawn every 512 samples",
+    "tones_bins": [
+     56,
+     40,
+     20,
+     116
+    ],
+    "trispectrum_coupling": null
+   }
+  },
+  "cubic_nonlinear": {
+   "call": "signals.cubic_nonlinear(16384, seed=0)",
+   "describe": "symmetric and non-linear: zero bispectrum, non-zero trispectrum",
+   "fs_hz": 1024.0,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 14
+   },
+   "linear_filter": null,
+   "stored_statistics": {
+    "excess_kurtosis": 21.624856840060094,
+    "mean": 0.0007768874511718752,
+    "peak": 1.696945,
+    "skewness": 1.0097241069929308,
+    "std": 0.10000000168249767
+   },
+   "truth": {
+    "process": "Gaussian band-pass process z through y = z + 0.6 z^3 (memoryless, non-linear)"
+   }
+  },
+  "eeg_coupled": {
+   "call": "signals.eeg_coupled(16384, seed=0)",
+   "describe": "1/f background, 10 Hz alpha and its phase-locked second harmonic, an independent 15 Hz tone",
+   "fs_hz": 256.0,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 25
+   },
+   "linear_filter": null,
+   "stored_statistics": {
+    "excess_kurtosis": -0.5127423197781327,
+    "mean": 0.018490693115234373,
+    "peak": 0.9,
+    "skewness": 0.5566468244856535,
+    "std": 0.2749450272454956
+   },
+   "truth": {
+    "alpha_hz": 10.0,
+    "bispectrum_coupling": [
+     20,
+     20
+    ],
+    "harmonic": "second, phase-locked (p2 = 2 p1)"
+   }
+  },
+  "eeg_cubic": {
+   "call": "signals.eeg_cubic(16384, seed=0)",
+   "describe": "1/f background, 10 Hz alpha and its phase-locked third harmonic, an independent 15 Hz tone",
+   "fs_hz": 256.0,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 25
+   },
+   "linear_filter": null,
+   "stored_statistics": {
+    "excess_kurtosis": -0.20377988831448945,
+    "mean": 0.01920272595214844,
+    "peak": 0.9,
+    "skewness": -0.015153168691286465,
+    "std": 0.26610395957113775
+   },
+   "truth": {
+    "alpha_hz": 10.0,
+    "bispectrum_coupling": null,
+    "harmonic": "third, phase-locked (p3 = 3 p1)",
+    "trispectrum_coupling": [
+     20,
+     20,
+     20
+    ]
+   }
+  },
+  "emg_like": {
+   "call": "signals.emg_like(16384, seed=0)",
+   "describe": "symmetric heavy-tailed linear process: zero bispectrum, known trispectrum",
+   "fs_hz": 1024.0,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 13
+   },
+   "linear_filter": {
+    "a": [
+     1.0,
+     -2.5027912361712197,
+     2.383544349117655,
+     -1.1298217368425656,
+     0.25949517574077186
+    ],
+    "b": [
+     0.13993928686685161,
+     0.0,
+     -0.27987857373370323,
+     0.0,
+     0.13993928686685161
+    ],
+    "c3_w": 0.0,
+    "c4_w": 0.00030000000000000003
+   },
+   "stored_statistics": {
+    "excess_kurtosis": 0.6776039315638807,
+    "mean": 1.5050109863281175e-05,
+    "peak": 0.33007,
+    "skewness": -0.008684128117095426,
+    "std": 0.056465872209689565
+   },
+   "truth": {
+    "c3_w": 0.0,
+    "c4_w": 0.00030000000000000003,
+    "process": "linear: Laplacian i.i.d. noise through a 2nd-order Butterworth band-pass 20-180 Hz",
+    "sigma": 0.1
+   }
+  },
+  "eog_like": {
+   "call": "signals.eog_like(16384, seed=0)",
+   "describe": "skewed linear process: bispectrum and trispectrum both known in closed form",
+   "fs_hz": 256.0,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 12
+   },
+   "linear_filter": {
+    "a": [
+     1.0,
+     -1.587937106312366,
+     0.6593898773190974
+    ],
+    "b": [
+     0.017863192751682862,
+     0.035726385503365723,
+     0.017863192751682862
+    ],
+    "c3_w": 0.0020000000000000005,
+    "c4_w": 0.0006000000000000001
+   },
+   "stored_statistics": {
+    "excess_kurtosis": 0.7788673564361273,
+    "mean": -0.0008208765258789063,
+    "peak": 0.156459,
+    "skewness": 0.7067917347100084,
+    "std": 0.03206800838957425
+   },
+   "truth": {
+    "c3_w": 0.0020000000000000005,
+    "c4_w": 0.0006000000000000001,
+    "process": "linear: centred exponential i.i.d. noise through a 2nd-order Butterworth low-pass at 12 Hz",
+    "sigma": 0.1
+   }
+  },
+  "iid_exponential": {
+   "call": "signals.iid(16384, 'exponential', seed=0, sigma=0.12)",
+   "describe": "i.i.d. exponential noise: flat bispectrum c3 and flat trispectrum c4",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 13
+   },
+   "linear_filter": {
+    "a": [
+     1.0
+    ],
+    "b": [
+     1.0
+    ],
+    "c3_w": 0.0034559999999999994,
+    "c4_w": 0.0012441599999999998
+   },
+   "stored_statistics": {
+    "excess_kurtosis": 5.890562032226047,
+    "mean": -0.0010220227661132814,
+    "peak": 0.987764,
+    "skewness": 2.009958086233817,
+    "std": 0.11937020049278026
+   },
+   "truth": {
+    "c3": 0.0034559999999999994,
+    "c4": 0.0012441599999999998,
+    "excess_kurtosis": 6.0,
+    "sigma": 0.12,
+    "skewness": 2.0
+   }
+  },
+  "iid_gaussian": {
+   "call": "signals.iid(16384, 'gaussian', seed=0, sigma=0.12)",
+   "describe": "i.i.d. gaussian noise: flat bispectrum c3 and flat trispectrum c4",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 13
+   },
+   "linear_filter": {
+    "a": [
+     1.0
+    ],
+    "b": [
+     1.0
+    ],
+    "c3_w": 0.0,
+    "c4_w": 0.0
+   },
+   "stored_statistics": {
+    "excess_kurtosis": 0.007028867454442089,
+    "mean": 0.0006955953979492183,
+    "peak": 0.482779,
+    "skewness": -0.03274376374298968,
+    "std": 0.11953457223240271
+   },
+   "truth": {
+    "c3": 0.0,
+    "c4": 0.0,
+    "excess_kurtosis": 0.0,
+    "sigma": 0.12,
+    "skewness": 0.0
+   }
+  },
+  "iid_laplace": {
+   "call": "signals.iid(16384, 'laplace', seed=0, sigma=0.12)",
+   "describe": "i.i.d. laplace noise: flat bispectrum c3 and flat trispectrum c4",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 13
+   },
+   "linear_filter": {
+    "a": [
+     1.0
+    ],
+    "b": [
+     1.0
+    ],
+    "c3_w": 0.0,
+    "c4_w": 0.0006220799999999999
+   },
+   "stored_statistics": {
+    "excess_kurtosis": 3.2537569907203103,
+    "mean": 0.0005997980346679687,
+    "peak": 1.013895,
+    "skewness": 0.04445083350446399,
+    "std": 0.1209943102245737
+   },
+   "truth": {
+    "c3": 0.0,
+    "c4": 0.0006220799999999999,
+    "excess_kurtosis": 3.0,
+    "sigma": 0.12,
+    "skewness": 0.0
+   }
+  },
+  "iid_uniform": {
+   "call": "signals.iid(16384, 'uniform', seed=0, sigma=0.12)",
+   "describe": "i.i.d. uniform noise: flat bispectrum c3 and flat trispectrum c4",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 13
+   },
+   "linear_filter": {
+    "a": [
+     1.0
+    ],
+    "b": [
+     1.0
+    ],
+    "c3_w": 0.0,
+    "c4_w": -0.00024883199999999994
+   },
+   "stored_statistics": {
+    "excess_kurtosis": -1.188346196915999,
+    "mean": 0.0007143046874999997,
+    "peak": 0.207845,
+    "skewness": -0.014723944352541086,
+    "std": 0.11981239868802288
+   },
+   "truth": {
+    "c3": 0.0,
+    "c4": -0.00024883199999999994,
+    "excess_kurtosis": -1.2,
+    "sigma": 0.12,
+    "skewness": 0.0
+   }
+  },
+  "pink": {
+   "call": "signals.pink(16384, seed=0)",
+   "describe": "Gaussian: bispectrum and trispectrum zero",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 17
+   },
+   "linear_filter": null,
+   "stored_statistics": {
+    "excess_kurtosis": -0.19409042447813496,
+    "mean": 0.041849041076660154,
+    "peak": 0.9,
+    "skewness": -0.008121479364534511,
+    "std": 0.2492245097984203
+   },
+   "truth": {
+    "c3": 0.0,
+    "c4": 0.0,
+    "process": "Gaussian 1/f noise"
+   }
+  },
+  "qpc_coupled": {
+   "call": "signals.qpc(16384, coupled=True, seed=0)",
+   "describe": "three tones, the third phase-locked to the sum of the first two: quadratic phase coupling",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 21
+   },
+   "linear_filter": null,
+   "stored_statistics": {
+    "excess_kurtosis": -0.5034652818667413,
+    "mean": 9.56607666015625e-05,
+    "peak": 0.9,
+    "skewness": 0.8139558805426165,
+    "std": 0.35288502368377744
+   },
+   "truth": {
+    "bispectrum_coupling": [
+     104,
+     32
+    ],
+    "phases": "p3 = p1 + p2, redrawn every 512 samples",
+    "tones_bins": [
+     32,
+     104,
+     136
+    ]
+   }
+  },
+  "qpc_uncoupled": {
+   "call": "signals.qpc(16384, coupled=False, seed=0)",
+   "describe": "the same tones with independent phases: no coupling, the same power spectrum",
+   "fs_hz": null,
+   "golden": {
+    "bispectrum_S": 63,
+    "bispectrum_shift": 6,
+    "trispectrum_S": 63,
+    "trispectrum_frac": 22,
+    "trispectrum_shift": 6,
+    "trispectrum_widest_register_bits": 22
+   },
+   "linear_filter": null,
+   "stored_statistics": {
+    "excess_kurtosis": -0.5622572543861986,
+    "mean": 9.72227172851564e-05,
+    "peak": 0.9,
+    "skewness": 0.16388835438299532,
+    "std": 0.35870347366871014
+   },
+   "truth": {
+    "bispectrum_coupling": null,
+    "phases": "independent, redrawn every 512 samples",
+    "tones_bins": [
+     32,
+     104,
+     136
+    ]
+   }
+  }
+ },
+ "samples_per_record": 16384,
+ "segments": [
+  512,
+  64
+ ],
+ "windows": [
+  "rect",
+  "hann",
+  "hamming"
+ ]
+}
