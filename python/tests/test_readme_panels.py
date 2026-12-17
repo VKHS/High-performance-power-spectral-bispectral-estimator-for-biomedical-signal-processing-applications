@@ -1,4 +1,4 @@
-"""The README's large single plots (python/scripts/make_readme_panels.py) and the repository's authorship."""
+"""The README's large single plots (python/scripts/make_readme_panels.py), the repository's authorship, licence and citation."""
 from __future__ import annotations
 
 import html
@@ -10,6 +10,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 from PIL import Image
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    tomllib = None
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python" / "scripts"))
@@ -61,8 +66,9 @@ def test_every_image_in_the_readme_exists_and_none_shares_a_row():
     assert len(paths) == len(set(paths)) == 29 + 75  # 29 sheets, 75 large single plots
     for p in paths:
         assert (ROOT / p).is_file(), p
-    for line in README.splitlines():
-        assert len(re.findall(r"!\[[^\]]*\]\([^)]+\)|<img ", line)) <= 1, line
+    for line in README.splitlines():  # the badges (remote images) share the first row; figures never share one
+        figures = [m for m in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", line) if not m.startswith("http")]
+        assert len(figures) + line.count("<img ") <= 1, line
     assert not re.search(r"(?m)^\|.*(!\[|<img)", README), "no image in a table row"
 
 
@@ -134,3 +140,65 @@ def test_the_repository_names_one_author():
     # the citation points at the same repository as the CI badge of the README
     badge = re.search(r"\(https://github.com/([^/]+/[^/]+)/actions/workflows/ci.yml/badge.svg\)", README).group(1)
     assert re.search(rf'(?m)^repository-code: "https://github.com/{re.escape(badge)}"$', top)
+
+
+DOI = "10.1016/j.vlsi.2024.102241"
+DOI_URL = f"https://doi.org/{DOI}"
+
+
+def _bibtex(kind: str) -> dict[str, str]:
+    block = re.search(rf"```bibtex\n@{kind}\{{\w+,\n(.*?)\n\}}\n```", README, re.S)
+    assert block, f"no @{kind} entry in the README"
+    return dict(re.findall(r"(?m)^  (\w+)\s*= \{(.*)\},?$", block.group(1)))
+
+
+def _flat(text: str) -> str:
+    return " ".join(text.split())
+
+
+def test_the_repository_carries_the_mit_licence():
+    paragraphs = [p for p in (ROOT / "LICENSE").read_text().split("\n\n") if p.strip()]
+    assert len(paragraphs) == 5, "the MIT text alone, so that GitHub recognises the licence"
+    assert paragraphs[0] == "MIT License"
+    assert paragraphs[1] == "Copyright (c) 2025-2026 Abdolvahab Khalili Sadaghiani"
+    assert paragraphs[2].startswith("Permission is hereby granted, free of charge, to any person obtaining a copy\n")
+    assert paragraphs[3].startswith("The above copyright notice and this permission notice shall be included in all\n")
+    assert paragraphs[4].startswith('THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n')
+    top = (ROOT / "CITATION.cff").read_text().split("\nreferences:\n")[0]
+    assert re.search(r"(?m)^license: MIT$", top)
+    assert _bibtex("software")["license"] == "MIT"
+    assert "[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)" in README.split("\n## ")[0]
+    licence = _flat(README.split("\n## License\n", 1)[1])
+    assert "released under the [MIT License](LICENSE), copyright 2025-2026 Abdolvahab Khalili Sadaghiani" in licence
+    # the article's figures stay outside the licence, in the README and next to the figures
+    assert "The figures of the article in `docs/paper_figures/`" in licence and "copyright 2024 Elsevier B.V." in licence
+    rights = _flat((ROOT / "docs" / "paper_figures" / "README.md").read_text())
+    assert "are not covered by the repository's MIT License (`LICENSE`)" in rights
+    if tomllib:
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        assert project["license"] == "MIT" and project["license-files"] == ["LICENSE"]
+
+
+def test_the_readme_cites_the_article_with_its_doi():
+    cff = (ROOT / "CITATION.cff").read_text()
+    top, refs = cff.split("\nreferences:\n")
+    article = _bibtex("article")
+    assert article["author"] == "Khalili Sadaghiani, AbdolVahab and Forouzandeh, Behjat"
+    assert article["title"].replace("{", "").replace("}", "") == re.search(r'(?m)^    title: "([^"]+)"$', refs).group(1)
+    assert article["journal"] == re.search(r'(?m)^    journal: "([^"]+)"$', refs).group(1) == "Integration, the VLSI Journal"
+    assert (article["volume"], article["pages"], article["year"], article["doi"]) == ("99", "102241", "2024", DOI)
+    for line in ('volume: "99"', 'start: "102241"', "year: 2024", f'doi: "{DOI}"', f'url: "{DOI_URL}"'):
+        assert f"\n    {line}\n" in refs + "\n", line
+    software = _bibtex("software")
+    assert software["author"] == "Khalili Sadaghiani, Abdolvahab"
+    assert software["title"].replace("{", "").replace("}", "") == re.search(r'(?m)^title: "([^"]+)"$', top).group(1)
+    assert software["url"] == re.search(r'(?m)^repository-code: "([^"]+)"$', top).group(1)
+    # the DOI is linked at the top of the README, in its citation section and wherever the docs name the article
+    link = f"[doi:{DOI}]({DOI_URL})"
+    head = README.split("\n## ")[0]
+    assert link in head and f"[![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.vlsi.2024.102241-blue)]({DOI_URL})" in head
+    assert link in README.split("\n## Citation\n", 1)[1].split("\n## ")[0]
+    for doc in ("docs/PAPER_TO_CODE.md", "docs/PAPER_NOTES.md", "docs/paper_figures/README.md"):
+        assert link in (ROOT / doc).read_text(), doc
+    if tomllib:
+        assert tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["urls"]["Article"] == DOI_URL

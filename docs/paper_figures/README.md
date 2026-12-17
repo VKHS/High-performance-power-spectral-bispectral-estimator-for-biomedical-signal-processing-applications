@@ -3,7 +3,8 @@
 These 32 images are the figures of
 
 > AbdolVahab Khalili Sadaghiani and Behjat Forouzandeh, "High-performance power spectral/bispectral estimator for biomedical signal
-> processing applications using novel memory-based FFT processor", *Integration, the VLSI Journal* 99 (2024) 102241.
+> processing applications using novel memory-based FFT processor", *Integration, the VLSI Journal* 99 (2024) 102241,
+> [doi:10.1016/j.vlsi.2024.102241](https://doi.org/10.1016/j.vlsi.2024.102241).
 
 They are **paper-reported**: they were produced by the authors for the article and were **not produced by this
 repository**. Nothing in `docs/figures/` (the sheets drawn by `python/scripts/make_*.py`) is copied from them.
@@ -11,10 +12,10 @@ The paper's plots of recorded EEG, EOG and EMG signals (Figs. 18-32) cannot be r
 recordings are not part of the repository; the model's counterparts use synthetic signals and say so in
 their titles.
 
-Rights: the repository carries no licence file, and nothing in it grants rights to these images. The published article
-carries an Elsevier B.V. copyright notice (2024) that reserves all rights, including text and data mining; the re-use of
-its figures is governed by the publisher's author-rights terms. Check them before keeping or redistributing the images in a
-public repository.
+Rights: these images, and the plots cut from them in `panels/`, are not covered by the repository's MIT License
+(`LICENSE`), which applies to the repository's own files. The published article carries an Elsevier B.V. copyright
+notice (2024) that reserves all rights, including text and data mining; the re-use of its figures is governed by the
+publisher's author-rights terms.
 
 `panels/` holds Figs. 18-20 and 24-32 cut into their single plots for the README (`paperfigNN_a_signal`, `_b_psd`;
 `_a_cumulant`, `_b_magnitude`, `_c_phase`), made by `python/scripts/make_readme_panels.py`. The bispectra are cut at the white

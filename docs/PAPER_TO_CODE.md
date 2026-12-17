@@ -3,7 +3,8 @@
 Where every section, equation, table and figure of
 
 > A. Khalili Sadaghiani, B. Forouzandeh, *High-performance power spectral/bispectral estimator for biomedical signal
-> processing applications using novel memory-based FFT processor*, Integration, the VLSI Journal 99 (2024) 102241
+> processing applications using novel memory-based FFT processor*, Integration, the VLSI Journal 99 (2024) 102241,
+> [doi:10.1016/j.vlsi.2024.102241](https://doi.org/10.1016/j.vlsi.2024.102241)
 
 lives in this repository. Columns: **Model** = `python/btpsd`, **RTL** = `rtl/` (simulated), **Data** = `data/`
 (paper-reported), **Figure** = `docs/figures/` (drawn here) or `docs/paper_figures/` (the paper's own images).

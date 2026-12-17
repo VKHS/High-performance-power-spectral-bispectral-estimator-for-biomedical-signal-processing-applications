@@ -1,19 +1,20 @@
 # Memory-based radix-8 FFT power spectral and bispectral estimator
 
-[![ci](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications/actions/workflows/ci.yml)
+[![ci](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications/actions/workflows/ci.yml/badge.svg)](https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications/actions/workflows/ci.yml) [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.vlsi.2024.102241-blue)](https://doi.org/10.1016/j.vlsi.2024.102241) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Author of this repository: Abdolvahab Khalili Sadaghiani ([ORCID 0000-0003-4870-2768](https://orcid.org/0000-0003-4870-2768)).
 
 Bit-accurate Python models, a reference RTL implementation, golden test vectors and figures for the estimator published in
 
 > A. Khalili Sadaghiani, B. Forouzandeh, *High-performance power spectral/bispectral estimator for biomedical signal
-> processing applications using novel memory-based FFT processor*, Integration, the VLSI Journal 99 (2024) 102241.
+> processing applications using novel memory-based FFT processor*, Integration, the VLSI Journal 99 (2024) 102241,
+> [doi:10.1016/j.vlsi.2024.102241](https://doi.org/10.1016/j.vlsi.2024.102241).
 
 The design computes a 1024-bin power spectrum from overlapping 512-sample chunks of EEG, EOG or EMG signals with one
 memory-based radix-8 FFT, a 6-tap fractional-delay merge of the chunk spectra, a frequency-domain window and a
 sum-of-odds squarer, and a direct bispectrum `B(f1, f2) = F(f1) F(f2) F*(f1 + f2)` from the same FFT core.
 
-**Status.** The Python model is tested (591 tests). The RTL is simulated: `make -C sim all` compiles it with Icarus
+**Status.** The Python model is tested (593 tests). The RTL is simulated: `make -C sim all` compiles it with Icarus
 Verilog (`iverilog -g2005 -Wall`) and runs nine self-checking testbenches, which match the golden vectors of the model bit
 for bit: six for the estimator (rotator 9216 vectors, butterfly 2048, squarer 1024, FFT 4 chunks, PSD 1024 bins, bispectrum
 32 x 32 bins) and three for the Model Composer pack (record-and-replay wrapper, test-signal generator, in-fabric self-test).
@@ -577,9 +578,9 @@ python/btpsd/        models: fixedpoint, windows, fdfilter, reference (Welch), c
                      metrics, paperdata, rtlparse (reads the Verilog), viz; fftstudy, spectralstudy (the studies behind
                      fig24 to fig29); mcmodel, siggen (Model Composer wrapper and test-signal generator); smoke;
                      hwreport (reads the Yosys and nextpnr reports)
-python/tests/        591 tests: model, RTL transliteration, structure of the Verilog, simulation results, figure data,
+python/tests/        593 tests: model, RTL transliteration, structure of the Verilog, simulation results, figure data,
                      configuration matrix, Model Composer pack and its guide, smoke test, the README's large plots,
-                     the hardware runs
+                     the hardware runs, the licence and the citation
 python/scripts/      run_experiments; make_diagrams_a/b/c, make_plots, make_rtl_figures, make_sim_figures,
                      make_signal_figures, make_fft_figures, make_spectral_figures, make_mc_figures, make_hw_figures (the
                      figure sheets); make_readme_panels (the large single plots of this README); make_hw_tables;
@@ -603,6 +604,7 @@ results/             model experiments (provenance.json), RTL simulation data (r
 docs/                ARCHITECTURE.md, FFT.md, HARDWARE.md, MODEL_COMPOSER.md, PAPER_NOTES.md, PAPER_TO_CODE.md, figures/
                      (37 sheets; panels/: their plots drawn large), paper_figures/ (32; panels/: Figs. 18-20 and 24-32 cut into plots)
 CITATION.cff         how to cite this repository (author: Abdolvahab Khalili Sadaghiani) and the article it implements
+LICENSE              MIT License for the repository's own files (the article's figures in docs/paper_figures/ excepted)
 legacy/              the original files of the repository, unchanged (legacy/README.md)
 ```
 
@@ -624,7 +626,47 @@ The original files of the repository are kept unchanged in `legacy/`; the mainta
 9. `docs/HARDWARE.md` - the hardware runs: resources per block, the crossbar and its experiment, routed timing and
    critical paths, gate-level simulation, clock cycles, switching activity; how to reproduce them.
 
-## Citing
+## Citation
 
-This repository is the work of Abdolvahab Khalili Sadaghiani. `CITATION.cff` holds its citation (GitHub shows it under
-"Cite this repository") and, under `references`, the article above that it implements; please cite both.
+Please cite the article that this repository implements:
+
+> A. Khalili Sadaghiani, B. Forouzandeh, *High-performance power spectral/bispectral estimator for biomedical signal
+> processing applications using novel memory-based FFT processor*, Integration, the VLSI Journal 99 (2024) 102241,
+> [doi:10.1016/j.vlsi.2024.102241](https://doi.org/10.1016/j.vlsi.2024.102241).
+
+```bibtex
+@article{KhaliliSadaghiani2024,
+  author  = {Khalili Sadaghiani, AbdolVahab and Forouzandeh, Behjat},
+  title   = {High-performance power spectral/bispectral estimator for biomedical signal processing applications using novel memory-based {FFT} processor},
+  journal = {Integration, the VLSI Journal},
+  volume  = {99},
+  pages   = {102241},
+  year    = {2024},
+  doi     = {10.1016/j.vlsi.2024.102241}
+}
+```
+
+This repository is the work of Abdolvahab Khalili Sadaghiani; where you use its models, RTL, test vectors or figures,
+please cite it as well:
+
+```bibtex
+@software{KhaliliSadaghiani2026,
+  author  = {Khalili Sadaghiani, Abdolvahab},
+  title   = {Memory-based radix-8 {FFT} power spectral and bispectral estimator: models, reference {RTL} and figures},
+  url     = {https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications},
+  year    = {2026},
+  license = {MIT}
+}
+```
+
+`CITATION.cff` holds both: the repository's citation, which GitHub shows under "Cite this repository", and the article
+under `references`.
+
+## License
+
+The code, RTL, test vectors, data files, documents and the figures drawn by this repository's scripts are released under
+the [MIT License](LICENSE), copyright 2025-2026 Abdolvahab Khalili Sadaghiani.
+
+The figures of the article in `docs/paper_figures/`, and the plots cut from them in `docs/paper_figures/panels/`, are
+not covered: they are reproduced from the published article, copyright 2024 Elsevier B.V., and their re-use follows the
+publisher's terms.

@@ -7,6 +7,7 @@ authors:
     given-names: "Abdolvahab"
     orcid: "https://orcid.org/0000-0003-4870-2768"
 repository-code: "https://github.com/VKHS/High-performance-power-spectral-bispectral-estimator-for-biomedical-signal-processing-applications"
+license: MIT
 keywords:
   - power spectrum estimation
   - bispectrum
@@ -23,6 +24,10 @@ references:
         given-names: "Behjat"
     title: "High-performance power spectral/bispectral estimator for biomedical signal processing applications using novel memory-based FFT processor"
     journal: "Integration, the VLSI Journal"
+    publisher:
+      name: "Elsevier"
     volume: "99"
+    start: "102241"
     year: 2024
     doi: "10.1016/j.vlsi.2024.102241"
+    url: "https://doi.org/10.1016/j.vlsi.2024.102241"
