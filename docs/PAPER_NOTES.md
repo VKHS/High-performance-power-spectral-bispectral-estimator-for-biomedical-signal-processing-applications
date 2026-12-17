@@ -1,7 +1,8 @@
 # Notes on the paper: findings from building the model and candidate errata
 
 Paper: A. Khalili Sadaghiani, B. Forouzandeh, *High-performance power spectral/bispectral estimator for biomedical
-signal processing applications using novel memory-based FFT processor*, Integration, the VLSI Journal 99 (2024) 102241.
+signal processing applications using novel memory-based FFT processor*, Integration, the VLSI Journal 99 (2024) 102241,
+[doi:10.1016/j.vlsi.2024.102241](https://doi.org/10.1016/j.vlsi.2024.102241).
 
 Values marked *paper* are quoted from the paper (`data/paper_*.csv`). Values marked *model* were measured in this
 repository with `python/scripts/run_experiments.py` on synthetic signals (`results/*.csv`); the paper's EEG, EOG and
